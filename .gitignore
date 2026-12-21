@@ -17,6 +17,11 @@
 /.next/
 /out/
 
+# legacy gatsby / firebase local caches
+/.cache/
+/.firebase/
+/_site/
+
 # production
 /build
 

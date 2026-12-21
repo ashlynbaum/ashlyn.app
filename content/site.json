@@ -5,10 +5,10 @@
       "Lab",
       "About",
       "Contact",
-      "Résumé ↓ (/ashlyn-baum-resume.pdf)"
+      "Résumé"
     ],
     "hero": {
-      "eyebrow": "Product leader · Founder · Engineer",
+      "eyebrow": "Product leader, founder, engineer",
       "headline": {
         "original": "I build products people love, and the teams that ship them.",
         "specific": "I ship AI products people actually use.",
@@ -41,22 +41,22 @@
       ],
       "cardsLabel": "What are you hiring for?",
       "cardCta": "See the proof →",
-      "overviewCaption": "I’m Ashlyn Baum, a product leader with 12+ years across startups and established technology companies, including two YC-backed teams."
+      "overviewCaption": "I’m Ashlyn Baum, a product leader with 13+ years across startups and established technology companies, including two YC-backed teams."
     },
     "laptopCall": {
-      "nameTag": "Ashlyn Baum · Valley AI · Austin",
-      "cta": "Book a call (mailto:hey@ashlyn.app?subject=Intro%20call — swap for booking link)",
+      "nameTag": "Ashlyn Baum · Valley AI, Austin",
+      "cta": "Book a call (mailto:hey@ashlyn.app?subject=Intro%20call - swap for booking link)",
       "pip": {
         "title": "Still on the call?",
         "link": "Book 20 min with Ashlyn →"
       }
     },
-    "workHeading": "Where I’ve worked (08)",
+    "workHeading": "Where I’ve worked",
     "about": {
       "label": "About",
       "lead": "I turn ambiguous problems into products that drive adoption, retention and revenue.",
       "body": [
-        "12+ years across startups and established technology companies: healthtech, lifecycle messaging, fintech, energy, investing and GovTech. I’ve led multi-team portfolios, built product organizations, and founded and sold a company.",
+        "13+ years across startups and established technology companies: healthtech, lifecycle messaging, fintech, energy, investing and GovTech. I’ve led multi-team portfolios, built product organizations, and founded and sold a company.",
         "I still build. Most evenings that means shipping something small with AI tools, just to see if it works."
       ]
     },
@@ -82,7 +82,7 @@
     "agents": {
       "color": "#C6FF3D",
       "label": "AI & agents",
-      "line": "Made AI chat the primary interface at Freshpaint, with agents that act on insights: 40% adoption in one quarter.",
+      "line": "Built Freshpaint’s AI marketing analysis and recommendations product, with agents that act on its advice: 40% adoption in one quarter.",
       "hi": [
         "Freshpaint",
         "Valley AI",
@@ -97,11 +97,11 @@
       "kicker": "If you’re putting AI in front of customers",
       "head": "I take AI from demo to daily habit.",
       "need": "You need AI that customers rely on every day, not another demo.",
-      "case": "Making chat the product",
+      "case": "From dashboards to recommendations",
       "pts": [
         {
           "n": "40%",
-          "what": "of Freshpaint customers adopted AI chat in one quarter, with agents that act on what it finds.",
+          "what": "of Freshpaint customers adopted the AI analysis and recommendations product in one quarter, with agents that act on what it finds.",
           "where": "Freshpaint"
         },
         {
@@ -148,7 +148,7 @@
           "where": "Gig Wage"
         },
         {
-          "n": "12B",
+          "n": "14B",
           "what": "messages a day on the platform where I shipped onboarding and deliverability.",
           "where": "OneSignal"
         }
@@ -156,8 +156,8 @@
     },
     "martech": {
       "color": "#2EE6C5",
-      "label": "Martech & lifecycle",
-      "line": "Built the tools marketers run on: OneSignal Email grew 6x in a year; Freshpaint’s AI chat reached 40% adoption in a quarter.",
+      "label": "Martech",
+      "line": "Built the tools marketers run on: OneSignal Email grew 6x in a year; Freshpaint’s AI recommendations product reached 40% adoption in a quarter.",
       "hi": [
         "OneSignal",
         "Freshpaint"
@@ -175,7 +175,7 @@
       "case": "Turning a new channel into a growth driver",
       "pts": [
         {
-          "n": "12B",
+          "n": "14B",
           "what": "messages a day on the OneSignal platform, where I shipped Email onboarding and deliverability.",
           "where": "OneSignal"
         },
@@ -186,7 +186,7 @@
         },
         {
           "n": "40%",
-          "what": "of customers adopted AI chat on Freshpaint’s marketing data platform in one quarter.",
+          "what": "of customers adopted AI analysis and recommendations on Freshpaint’s marketing data platform in one quarter.",
           "where": "Freshpaint"
         }
       ]
@@ -213,7 +213,7 @@
       "kicker": "If you work under strict rules",
       "head": "I move fast where trust and compliance matter.",
       "need": "You need to move fast without breaking trust or compliance.",
-      "case": "Making chat the product",
+      "case": "From dashboards to recommendations",
       "pts": [
         {
           "n": "HIPAA",
@@ -223,7 +223,7 @@
         {
           "n": "26x",
           "what": "revenue in payroll fintech at Gig Wage, and Forsyth Barr’s first consumer investing app.",
-          "where": "Gig Wage · Forsyth Barr · fintech"
+          "where": "Gig Wage, Forsyth Barr · fintech"
         },
         {
           "n": "Energy",
@@ -276,43 +276,43 @@
     {
       "c": "#C6FF3D",
       "name": "Valley AI",
-      "role": "Founder · 2026–now",
+      "role": "Founder · 2026-now",
       "desc": "Product and AI transformation; stood up an AI factory for Navable."
     },
     {
       "c": "#FF5C39",
       "name": "Freshpaint",
-      "role": "Principal PM, AI · 2024–26",
-      "desc": "Made AI chat the primary interface, with agents that act: 40% adoption in a quarter."
+      "role": "Principal PM, AI · 2024-26",
+      "desc": "Built the AI marketing analysis and recommendations product: 40% adoption in a quarter."
     },
     {
       "c": "#3D7BFF",
       "name": "OneSignal",
-      "role": "Senior PM · 2022–24",
+      "role": "Senior PM · 2022-24",
       "desc": "Grew Email from emerging product to 4x revenue in six months, 6x in a year."
     },
     {
       "c": "#B07CFF",
       "name": "Gig Wage",
-      "role": "Senior PM · 2021–22",
+      "role": "Senior PM · 2021-22",
       "desc": "26x revenue through experimentation; a launch that doubled the user base."
     },
     {
       "c": "#C6FF3D",
       "name": "Flux Federation",
-      "role": "Group PM · 2020–21",
+      "role": "Group PM · 2020-21",
       "desc": "Led a four-team enterprise portfolio and the company’s most successful client project."
     },
     {
       "c": "#FF5C39",
       "name": "Forsyth Barr",
-      "role": "Head of Product · 2019–20",
+      "role": "Head of Product · 2019-20",
       "desc": "Launched their first consumer product; grew the team from 2 to 15+ in nine months."
     },
     {
       "c": "#3D7BFF",
       "name": "Accreditron",
-      "role": "Founding CEO · 2016–20",
+      "role": "Founding CEO · 2016-20",
       "desc": "Founded and built to recurring revenue and a team of 15, then acquired."
     },
     {
@@ -330,7 +330,7 @@
     },
     "Freshpaint": {
       "k": "fresh",
-      "title": "Making chat the product",
+      "title": "From dashboards to recommendations",
       "image": "/assets/work/freshpaint.jpg"
     },
     "OneSignal": {
@@ -371,22 +371,25 @@
   },
   "caseSummaries": [
     {
+      "id": "freshpaint",
       "where": "Freshpaint · AI Products",
-      "title": "Making chat the product",
+      "title": "From dashboards to recommendations",
       "color": "#C6FF3D",
       "context": "Hundreds of hours with healthcare marketers surfaced the same privacy, measurement and performance problems.",
-      "did": "Led the shift to AI chat as the main interface: an AI that analyzes marketing data, recommends, and runs agents to act on it.",
+      "did": "Led an AI product that analyzes marketing data, recommends what to do next, and runs agents to act on it.",
       "result": "40% customer adoption in one quarter, and millions in retained accounts."
     },
     {
+      "id": "onesignal",
       "where": "OneSignal · Email",
       "title": "Turning a new channel into a growth driver",
       "color": "#FF5C39",
-      "context": "Email was an emerging product on a platform sending 12B messages a day, mostly push.",
+      "context": "Email was an emerging product on a platform sending 14B messages a day, mostly push.",
       "did": "Set priorities across four engineering teams and launched onboarding, deliverability and platform capabilities.",
       "result": "4x revenue in six months, 6x within a year."
     },
     {
+      "id": "accreditron",
       "where": "Accreditron · Founder",
       "title": "From first interview to acquisition",
       "color": "#3D7BFF",
@@ -399,8 +402,8 @@
     "freshpaint": {
       "color": "#C6FF3D",
       "where": "Freshpaint · AI Products",
-      "title": "Making chat the product",
-      "dek": "How a healthcare marketing platform moved its main interface to AI chat, with agents that act on what they find.",
+      "title": "From dashboards to recommendations",
+      "dek": "How a healthcare marketing platform moved from dashboards to an AI that analyzes marketing data and recommends what to do, with agents that act on it.",
       "meta": [
         {
           "k": "Role",
@@ -408,7 +411,7 @@
         },
         {
           "k": "When",
-          "v": "2024–26"
+          "v": "2024-26"
         },
         {
           "k": "Industry",
@@ -416,18 +419,18 @@
         },
         {
           "k": "Scope",
-          "v": "AI chat, agents and the AI factory"
+          "v": "AI analysis, recommendations, agents and the AI factory"
         }
       ],
-      "heroSlot": "Freshpaint AI chat: hero screenshot",
+      "heroSlot": "Freshpaint AI recommendations: hero screenshot",
       "heroImg": "/assets/work/freshpaint.jpg",
       "heroAlt": "Freshpaint website: healthcare marketing platform",
       "problem": "Hundreds of hours with healthcare marketers surfaced the same three problems: privacy, measurement and performance. Dashboards showed the data; nobody had time to act on it.",
       "did": [
         {
           "n": "01",
-          "h": "Made chat the primary interface",
-          "p": "Led the shift from dashboards to an AI that analyzes marketing data and recommends what to do next."
+          "h": "Made recommendations the product",
+          "p": "Led the shift from dashboards that show data to an AI that analyzes marketing performance and recommends what to do next."
         },
         {
           "n": "02",
@@ -443,7 +446,7 @@
       "results": [
         {
           "n": "40%",
-          "what": "of customers adopted AI chat within one quarter."
+          "what": "of customers adopted the AI product within one quarter."
         },
         {
           "n": "$M",
@@ -460,8 +463,8 @@
           "cap": "Where customers started."
         },
         {
-          "slot": "After: chat with an agent acting",
-          "cap": "The new primary interface."
+          "slot": "After: a recommendation with an agent acting",
+          "cap": "The new way customers work."
         },
         {
           "slot": "Adoption chart",
@@ -481,7 +484,7 @@
         },
         {
           "k": "When",
-          "v": "2022–24"
+          "v": "2022-24"
         },
         {
           "k": "Industry",
@@ -495,7 +498,7 @@
       "heroSlot": "OneSignal Email: product screenshot",
       "heroImg": "/assets/work/onesignal.jpg",
       "heroAlt": "OneSignal Email product tour",
-      "problem": "Email was an emerging product on a platform sending 12B messages a day, mostly push. It needed to earn its place.",
+      "problem": "Email was an emerging product on a platform sending 14B messages a day, mostly push. It needed to earn its place.",
       "did": [
         {
           "n": "01",
@@ -523,7 +526,7 @@
           "what": "revenue within a year."
         },
         {
-          "n": "12B",
+          "n": "14B",
           "what": "messages a day on the platform it grew inside."
         }
       ],
@@ -554,7 +557,7 @@
         },
         {
           "k": "When",
-          "v": "2016–20"
+          "v": "2016-20"
         },
         {
           "k": "Industry",
@@ -701,11 +704,11 @@
       "go": null
     },
     "Proof": {
-      "text": "40% of customers adopted my AI chat in its first quarter",
+      "text": "40% of customers adopted my AI product in its first quarter",
       "cta": "How"
     },
     "Case": {
-      "text": "New case study: Making chat the product",
+      "text": "New case study: From dashboards to recommendations",
       "cta": "Read it"
     },
     "Lab": {
@@ -800,19 +803,115 @@
   "extraAccent": {
     "mint": "#2EE6C5"
   },
+  "resume": {
+    "title": "Product leader for AI, growth and 0→1",
+    "location": "Austin, TX. Open to remote or Seattle.",
+    "summary": "Product leader with 13+ years across YC-backed startups, established technology companies and a company I founded and sold. I take AI from demo to daily habit, turn new channels into revenue, and stay hands-on enough to prototype the first version myself.",
+    "highlights": [
+      {
+        "n": "40%",
+        "what": "of customers adopted the AI product in its first quarter",
+        "where": "Freshpaint",
+        "c": "#C6FF3D"
+      },
+      {
+        "n": "6",
+        "what": "full AI products shipped in eight weeks",
+        "where": "Freshpaint",
+        "c": "#2EE6C5"
+      },
+      {
+        "n": "6x",
+        "what": "Email revenue in a year, 4x in the first six months",
+        "where": "OneSignal",
+        "c": "#FF5C39"
+      },
+      {
+        "n": "26x",
+        "what": "revenue growth through product experimentation",
+        "where": "Gig Wage",
+        "c": "#B07CFF"
+      }
+    ],
+    "roles": {
+      "Valley AI": [
+        "Set up AI-native development (“code factories”) and go-to-market plans for startups.",
+        "Stood up an AI factory for Navable so the team can ship AI features again and again."
+      ],
+      "Freshpaint": [
+        "Spotted churn to competitors and pitched an AI product suite to the CEO and CTO; led it from idea to launch.",
+        "Rebuilt how the team ships around AI tooling, launching 6 full products in 8 weeks.",
+        "Built an AI marketing analysis and recommendations product, with agents that act on its advice: 40% customer adoption in one quarter.",
+        "Ran a 20-customer early access program; early users saved ~500 hours of manual persona analysis.",
+        "Kept it HIPAA-compliant for healthcare marketers, bringing legal in on data and pixel compliance early."
+      ],
+      "OneSignal": [
+        "Owned the Email and SMS channels on a messaging platform used by ~25% of mobile apps worldwide.",
+        "Grew Email revenue 4x in six months and 6x in a year, leading ~20 engineers across four teams.",
+        "Shipped onboarding and deliverability at scale: DNS setup, abuse controls and rotating IP pools for billions of messages a day.",
+        "Drove a restructure from a siloed platform team to end-to-end channel teams, then managed them."
+      ],
+      "Gig Wage": [
+        "Grew revenue 26x by running the product as a series of experiments.",
+        "Led a launch that doubled the user base, working as both IC and people manager."
+      ],
+      "Flux Federation": [
+        "Led a four-team enterprise portfolio for energy retailers.",
+        "Owned the consumer experience for Powershop’s buy-in-packs model, the company’s most successful client project."
+      ],
+      "Forsyth Barr": [
+        "Launched the firm’s first consumer investing product.",
+        "Built the product team from 2 to 15+ in nine months."
+      ],
+      "Accreditron": [
+        "Founded the company and ran hundreds of customer interviews before and while building.",
+        "Took it from idea to recurring-revenue SaaS contracts with government, enterprise and nonprofit customers.",
+        "Grew the team to 15, then sold the company."
+      ],
+      "Software engineer": [
+        "Three years writing production code, full stack, mostly JavaScript."
+      ]
+    },
+    "skills": [
+      {
+        "k": "AI products",
+        "v": "LLM analysis, recommendations and agents, prompt iteration with early-access customers, AI-native development process"
+      },
+      {
+        "k": "Growth",
+        "v": "Experimentation, channel launches, onboarding and activation, conversion"
+      },
+      {
+        "k": "Domains",
+        "v": "Martech and lifecycle messaging, healthcare (HIPAA), fintech, energy, GovTech"
+      },
+      {
+        "k": "Building",
+        "v": "Full-stack JavaScript; prototypes and internal tools built with AI agents"
+      }
+    ],
+    "labels": {
+      "highlights": "Highlights",
+      "summary": "Summary",
+      "experience": "Experience",
+      "skills": "Skills",
+      "projects": "Projects & community"
+    }
+  },
   "showDraftSections": false,
   "ui": {
     "brand": "Ashlyn Baum",
-    "resume": "Résumé ↓",
-    "resumeHref": "/ashlyn-baum-resume.pdf",
+    "skipToMain": "Skip to main content",
+    "resume": "Résumé",
+    "resumeHref": "/resume/",
     "menu": "Menu",
     "closeMenu": "Close",
     "openMenu": "Open menu",
     "scrollHint": "scroll ↓",
     "steps": [
-      "01 / the keyboard",
-      "02 / on a call",
-      "03 / the work"
+      "The keyboard",
+      "On a call",
+      "The work"
     ],
     "overview": "Overview",
     "copyLink": "Copy link",
@@ -830,10 +929,10 @@
     "result": "Result",
     "backHome": "← Back to ashlyn.app",
     "back": "← Back",
-    "laptopChrome": "ashlyn.app — intro call",
+    "laptopChrome": "ashlyn.app / intro call",
     "laptopTimer": "00:42",
     "you": "You",
-    "bookCall": "Book a real call",
+    "bookCall": "Book 20 min",
     "bookCallHref": "mailto:hey@ashlyn.app?subject=Intro%20call",
     "emailLabel": "Email ↵",
     "linkedinLabel": "LinkedIn ↗",
@@ -843,15 +942,15 @@
     "githubShort": "GitHub",
     "emailDisplay": "hey@ashlyn.app",
     "pipMobile": "Book 20 min",
-    "problem": "01 · The problem",
-    "whatIDid": "02 · What I did",
-    "choseNot": "03 · What I chose not to do",
-    "resultSection": "03 · Result",
-    "artifacts": "05 · Artifacts",
-    "differently": "06 · What I’d do differently",
+    "problem": "The problem",
+    "whatIDid": "What I did",
+    "choseNot": "What I chose not to do",
+    "resultSection": "Result",
+    "artifacts": "Artifacts",
+    "differently": "What I’d do differently",
     "choseNotPlaceholder": "Your words: the option you said no to, and why. Hiring managers read this section for judgment, so one honest tradeoff beats three wins.",
     "differentlyPlaceholder": "Your words: one thing you’d change with hindsight. Two or three sentences is plenty.",
-    "caseKicker": "Case study ·",
+    "caseKicker": "Case study:",
     "deskTopAlt": "Ashlyn’s split keyboard on a wooden desk, seen from above",
     "deskTopAltMobile": "Ashlyn’s split keyboard glowing blue on a wooden desk, seen from above",
     "deskFrontAlt": "Ashlyn’s desk: monitor, laptop on a stand and split keyboard, against a violet wall",

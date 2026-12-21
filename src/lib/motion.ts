@@ -21,6 +21,7 @@ export type StageMotion = {
   frontY: number;
   frontScale: number;
   workOpacity: number;
+  workInteractive: boolean;
   dimOpacity: number;
   screenOpacity: number;
   pipOpacity: number;
@@ -32,6 +33,7 @@ export function desktopMotion(progress: number, reduce: boolean, steps: string[]
   const t2 = smoothstep(progress, 0.22, 0.45, reduce);
   const t3 = smoothstep(progress, 0.66, 0.95, reduce);
   const hero = smoothstep(progress, 0.1, 0.22, reduce);
+  const workFocus = smoothstep(progress, 0.72, 0.84, reduce);
   return {
     heroOpacity: 1 - hero,
     heroShift: reduce ? 0 : -60 * hero,
@@ -44,6 +46,7 @@ export function desktopMotion(progress: number, reduce: boolean, steps: string[]
     frontY: 174.4 * t3 - (reduce ? 0 : 520 * (1 - t2)),
     frontScale: 1 + 1.17 * t3,
     workOpacity: 1,
+    workInteractive: workFocus > 0.5,
     dimOpacity: smoothstep(progress, 0.84, 0.95, reduce),
     screenOpacity: 0,
     pipOpacity: smoothstep(progress, 0.9, 0.97, reduce),
@@ -68,6 +71,7 @@ export function mobileMotion(progress: number, reduce: boolean, steps: string[])
     frontY: 163.5 * t3 - (reduce ? 0 : 480 * (1 - t2)),
     frontScale: 1 + 0.6 * t3,
     workOpacity: 1,
+    workInteractive: false,
     dimOpacity: 0,
     screenOpacity: smoothstep(progress, 0.8, 0.95, reduce),
     pipOpacity: smoothstep(progress, 0.9, 0.98, reduce),

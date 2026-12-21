@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Martian_Mono, Schibsted_Grotesk } from "next/font/google";
 import { site } from "@/lib/site";
 import "./globals.css";
@@ -6,18 +6,40 @@ import "./globals.css";
 const schibsted = Schibsted_Grotesk({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
   variable: "--font-schibsted",
 });
 
 const martian = Martian_Mono({
   subsets: ["latin"],
-  weight: ["300", "400"],
+  weight: ["400"],
+  display: "swap",
   variable: "--font-martian",
 });
 
+export const viewport: Viewport = {
+  themeColor: "#0a0a0a",
+  colorScheme: "dark",
+};
+
 export const metadata: Metadata = {
+  metadataBase: new URL("https://ashlyn.app"),
   title: site.ui.metaTitle,
   description: site.ui.metaDescription,
+  openGraph: {
+    title: site.ui.metaTitle,
+    description: site.ui.metaDescription,
+    url: "https://ashlyn.app",
+    siteName: site.ui.metaTitle,
+    type: "website",
+    images: [{ url: "/assets/desk-front.jpg", width: 1344, height: 756, alt: site.ui.deskFrontAlt }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: site.ui.metaTitle,
+    description: site.ui.metaDescription,
+    images: ["/assets/desk-front.jpg"],
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

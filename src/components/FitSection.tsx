@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { fitRoleIds, site, type FitRoleId } from "@/lib/site";
 
 type Props = {
@@ -14,6 +15,7 @@ type Props = {
 export function FitSection({ role, fading, copied, compact, onPick, onCopy }: Props) {
   const selected = role ? site.fitRoles[role] : null;
   const tabs: (FitRoleId | null)[] = [null, ...fitRoleIds];
+  const headingId = compact ? "fit-hm" : "fit-h";
 
   const onTabKey = (event: React.KeyboardEvent<HTMLDivElement>) => {
     const index = tabs.indexOf(role);
@@ -36,25 +38,25 @@ export function FitSection({ role, fading, copied, compact, onPick, onCopy }: Pr
   } as const;
 
   return (
-    <div className={compact ? "fit-screen-inner" : "fit-inner"} style={compact ? { padding: 0, position: "relative", background: "transparent" } : undefined}>
-      <h2 id={compact ? "fit-hm" : "fit-h"} style={compact ? { margin: "8px 0 0", fontWeight: 800, fontSize: 30, letterSpacing: "-.03em", lineHeight: 1 } : undefined}>
-        {site.copy.fitIntro.heading}
-      </h2>
+    <div className={compact ? "fit-screen-inner fit-compact" : "fit-inner"}>
+      <h2 id={headingId}>{site.copy.fitIntro.heading}</h2>
 
       {selected && (
         <div
           className="tablist"
           role="tablist"
-          aria-labelledby={compact ? "fit-hm" : "fit-h"}
+          aria-labelledby={headingId}
           onKeyDown={onTabKey}
-          style={compact ? { gap: 18, marginTop: 12, overflowX: "auto", scrollbarWidth: "none" } : undefined}
         >
           {tabs.map((id, index) => {
             const on = role === id;
             const color = id ? site.fitRoles[id].color : "#D4D4D4";
+            const tabId = `tab-${compact ? "m" : "d"}-${id ?? "overview"}`;
             return (
               <button
                 key={id ?? "overview"}
+                id={tabId}
+                type="button"
                 className="tab dctab"
                 role="tab"
                 aria-selected={on}
@@ -62,10 +64,7 @@ export function FitSection({ role, fading, copied, compact, onPick, onCopy }: Pr
                 onClick={() => onPick(id)}
                 style={{
                   ["--c" as string]: color,
-                  animationDelay: `${(compact ? index : index) * 45}ms`,
-                  flex: compact ? "none" : undefined,
-                  height: compact ? 44 : 52,
-                  fontSize: compact ? 14 : 18,
+                  animationDelay: `${index * 45}ms`,
                 }}
               >
                 {id ? site.fitRoles[id].label : site.ui.overview}
@@ -75,43 +74,41 @@ export function FitSection({ role, fading, copied, compact, onPick, onCopy }: Pr
         </div>
       )}
 
-      <div className="panel" role="tabpanel" aria-label={selected ? selected.label : site.ui.overview} style={compact ? { marginTop: 14 } : undefined}>
+      <div
+        className="panel"
+        role="tabpanel"
+        aria-label={selected ? selected.label : site.ui.overview}
+      >
         {!selected && (
           <>
             <div className="dcin fade-swap" style={swapStyle}>
-              <p className="lede" style={compact ? { margin: "0 0 12px", fontSize: 14, lineHeight: 1.45, maxWidth: "none" } : undefined}>
-                {site.copy.fitIntro.lede}
-              </p>
+              <p className="lede">{site.copy.fitIntro.lede}</p>
               {compact ? (
-                site.copy.fitIntro.points.map((point) => (
-                  <div key={point.title} style={{ display: "flex", gap: 10, padding: "7px 0", borderTop: "1px solid var(--line)", fontSize: 12, lineHeight: 1.35 }}>
-                    <span style={{ flex: "none", width: 108, fontWeight: 800 }}>{point.title}</span>
-                    <span style={{ color: "var(--text2)" }}>{point.text}</span>
-                  </div>
-                ))
+                <div className="how-compact-list">
+                  {site.copy.fitIntro.points.map((point) => (
+                    <div key={point.title} className="how-compact-row">
+                      <span className="how-compact-title">{point.title}</span>
+                      <span className="how-compact-text">{point.text}</span>
+                    </div>
+                  ))}
+                </div>
               ) : (
                 <div className="how-grid">
                   {site.copy.fitIntro.points.map((point) => (
                     <div key={point.title}>
-                      <span className="kicker">{point.kicker}</span>
                       <span className="how-title">{point.title}</span>
                       <span className="how-text">{point.text}</span>
                     </div>
                   ))}
                 </div>
               )}
-              <span className="cards-label" style={compact ? { marginTop: 14, fontSize: 10 } : undefined}>
-                {site.copy.fitIntro.cardsLabel}
-              </span>
+              <span className="cards-label">{site.copy.fitIntro.cardsLabel}</span>
             </div>
             <div
               className="role-grid dcin fade-swap"
               style={{
                 ...swapStyle,
                 transformOrigin: "50% 0",
-                marginTop: compact ? 10 : 0,
-                gridTemplateColumns: compact ? "repeat(2, minmax(0, 1fr))" : undefined,
-                gap: compact ? 10 : 16,
               }}
             >
               {fitRoleIds.map((id) => {
@@ -119,18 +116,14 @@ export function FitSection({ role, fading, copied, compact, onPick, onCopy }: Pr
                 return (
                   <button
                     key={id}
+                    type="button"
                     className="fcard"
                     onClick={() => onPick(id)}
-                    style={{
-                      ["--c" as string]: item.color,
-                      borderTopWidth: compact ? 3 : 4,
-                      borderRadius: compact ? 12 : 16,
-                      padding: compact ? 12 : 22,
-                    }}
+                    style={{ ["--c" as string]: item.color }}
                   >
-                    <span className="fcard-name" style={compact ? { fontSize: 18, marginBottom: 8 } : undefined}>{item.label}</span>
+                    <span className="fcard-name">{item.label}</span>
                     {!compact && <span className="fcard-need">{item.need}</span>}
-                    <span className="fcard-cta" style={compact ? { marginTop: 6, fontSize: 10 } : undefined}>{site.copy.fitIntro.cardCta}</span>
+                    <span className="fcard-cta">{site.copy.fitIntro.cardCta}</span>
                   </button>
                 );
               })}
@@ -145,50 +138,39 @@ export function FitSection({ role, fading, copied, compact, onPick, onCopy }: Pr
               opacity: fading ? 0 : 1,
               translate: fading ? "0 10px" : "0 0",
               ["--sel" as string]: selected.color,
-              borderLeftColor: selected.color,
-              ...(compact
-                ? { border: 0, borderLeft: `4px solid ${selected.color}`, borderRadius: 0, background: "transparent", padding: "2px 0 0 14px" }
-                : {}),
             }}
           >
-            <div className="proof-top" style={compact ? { gap: 10, marginBottom: 0 } : undefined}>
-              <span style={{ fontFamily: "var(--font-mono)", fontSize: compact ? 10 : 13, color: selected.color }}>{selected.kicker}</span>
+            <div className="proof-top">
+              <span className="proof-kicker">{selected.kicker}</span>
               <span className="share">
                 {!compact && <span>{selected.url}</span>}
-                <button className="copy" onClick={onCopy} style={compact ? { height: 32, padding: "0 10px", fontSize: 10 } : undefined}>
+                <button type="button" className="copy" onClick={onCopy}>
                   {copied ? site.ui.copied : site.ui.copyLink}
                 </button>
+                <span className="sr-only" aria-live="polite">
+                  {copied ? site.ui.copied : ""}
+                </span>
               </span>
             </div>
-            {compact ? (
-              <h3 style={{ margin: "10px 0 16px", fontWeight: 800, fontSize: 24, lineHeight: 1.05, letterSpacing: "-.03em" }}>{selected.head}</h3>
-            ) : (
-              <h2>{selected.head}</h2>
-            )}
-            <div className="pts" style={compact ? { display: "block" } : undefined}>
+            {compact ? <h3>{selected.head}</h3> : <h2>{selected.head}</h2>}
+            <div className="pts">
               {selected.pts.map((point, index) => (
                 <div
                   key={point.n + point.where}
                   className="pt dcin"
-                  style={
-                    compact
-                      ? { display: "grid", gridTemplateColumns: "68px minmax(0, 1fr)", gap: 10, padding: "10px 0", borderTop: "1px solid var(--line)", animationDelay: `${90 + index * 80}ms` }
-                      : { animationDelay: `${90 + index * 80}ms` }
-                  }
+                  style={{ animationDelay: `${90 + index * 80}ms` }}
                 >
-                  <div className="pt-n" style={compact ? { fontSize: 22 } : undefined}>{point.n}</div>
+                  <div className="pt-n">{point.n}</div>
                   <div>
-                    <p style={compact ? { margin: 0, fontSize: 12.5, lineHeight: 1.4 } : undefined}>{point.what}</p>
+                    <p>{point.what}</p>
                     {!compact && <span>{point.where}</span>}
                   </div>
                 </div>
               ))}
             </div>
-            <p className="deeper" style={compact ? { marginTop: 10 } : undefined}>
+            <p className="deeper">
               {site.ui.goDeeper}{" "}
-              <a href={`/work/${selected.caseId}/`}>
-                {selected.case} →
-              </a>
+              <Link href={`/work/${selected.caseId}/`}>{selected.case} →</Link>
             </p>
           </div>
         )}
