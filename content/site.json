@@ -1,0 +1,864 @@
+{
+  "copy": {
+    "nav": [
+      "Work",
+      "Lab",
+      "About",
+      "Contact",
+      "Résumé ↓ (/ashlyn-baum-resume.pdf)"
+    ],
+    "hero": {
+      "eyebrow": "Product leader · Founder · Engineer",
+      "headline": {
+        "original": "I build products people love, and the teams that ship them.",
+        "specific": "I ship AI products people actually use.",
+        "accentWord": {
+          "original": "love",
+          "specific": "actually use"
+        }
+      },
+      "skipLink": "Skip the intro ↓"
+    },
+    "fitIntro": {
+      "heading": "Where I fit best",
+      "lede": "I work as a hands-on IC or as a people manager, whichever the team needs. I do my best work in small startups, side by side with engineering.",
+      "points": [
+        {
+          "kicker": "IC or manager",
+          "title": "I flex to the role",
+          "text": "Hands-on Principal PM, or Group PM leading a team of PMs."
+        },
+        {
+          "kicker": "Small startups",
+          "title": "I fill the gaps",
+          "text": "Two YC-backed companies and a founder seat. I pick up whatever moves the product forward."
+        },
+        {
+          "kicker": "With engineering",
+          "title": "I build alongside",
+          "text": "A former engineer, I prototype with AI tools and ship with the team, not just hand over specs."
+        }
+      ],
+      "cardsLabel": "What are you hiring for?",
+      "cardCta": "See the proof →",
+      "overviewCaption": "I’m Ashlyn Baum, a product leader with 12+ years across startups and established technology companies, including two YC-backed teams."
+    },
+    "laptopCall": {
+      "nameTag": "Ashlyn Baum · Valley AI · Austin",
+      "cta": "Book a call (mailto:hey@ashlyn.app?subject=Intro%20call — swap for booking link)",
+      "pip": {
+        "title": "Still on the call?",
+        "link": "Book 20 min with Ashlyn →"
+      }
+    },
+    "workHeading": "Where I’ve worked (08)",
+    "about": {
+      "label": "About",
+      "lead": "I turn ambiguous problems into products that drive adoption, retention and revenue.",
+      "body": [
+        "12+ years across startups and established technology companies: healthtech, lifecycle messaging, fintech, energy, investing and GovTech. I’ve led multi-team portfolios, built product organizations, and founded and sold a company.",
+        "I still build. Most evenings that means shipping something small with AI tools, just to see if it works."
+      ]
+    },
+    "casesHeading": "Three calls I’d make again",
+    "labHeading": "The lab",
+    "testimonials": {
+      "heading": "What people say",
+      "status": "hidden until real quotes exist"
+    },
+    "contact": {
+      "heading": "Building something ambitious? Let’s talk.",
+      "status": "Currently running Valley AI, and always up for a conversation about the right product leadership role. Based in Austin, open to remote or Seattle.",
+      "links": {
+        "email": "mailto:hey@ashlyn.app",
+        "linkedin": "https://www.linkedin.com/in/ashlynbaum",
+        "github": "https://github.com/ashlynbaum"
+      },
+      "footer": "© 2026 Ashlyn Baum · Austin, TX"
+    },
+    "shareLinks": "?for=ai | growth | martech | regulated | 0to1 (health → regulated) preselects a fit role"
+  },
+  "fitRoles": {
+    "agents": {
+      "color": "#C6FF3D",
+      "label": "AI & agents",
+      "line": "Made AI chat the primary interface at Freshpaint, with agents that act on insights: 40% adoption in one quarter.",
+      "hi": [
+        "Freshpaint",
+        "Valley AI",
+        "Software engineer"
+      ],
+      "url": "ashlyn.app/?for=ai",
+      "caseId": "freshpaint",
+      "proof": [
+        "40%"
+      ],
+      "caption": "I’m Ashlyn. I take AI from demo to daily habit: 40% adoption in one quarter at Freshpaint.",
+      "kicker": "If you’re putting AI in front of customers",
+      "head": "I take AI from demo to daily habit.",
+      "need": "You need AI that customers rely on every day, not another demo.",
+      "case": "Making chat the product",
+      "pts": [
+        {
+          "n": "40%",
+          "what": "of Freshpaint customers adopted AI chat in one quarter, with agents that act on what it finds.",
+          "where": "Freshpaint"
+        },
+        {
+          "n": "2",
+          "what": "AI factories launched, at Freshpaint and at Navable, so teams can ship AI work again and again.",
+          "where": "Freshpaint · Navable"
+        },
+        {
+          "n": "Daily",
+          "what": "I build with AI tools myself: my French vocab pipeline writes, renders and posts on its own.",
+          "where": "The lab"
+        }
+      ]
+    },
+    "growth": {
+      "color": "#FF5C39",
+      "label": "Growth",
+      "line": "Grew OneSignal Email 4x in six months and 6x in a year; drove 26x revenue at Gig Wage through experimentation.",
+      "hi": [
+        "OneSignal",
+        "Gig Wage",
+        "Freshpaint"
+      ],
+      "url": "ashlyn.app/?for=growth",
+      "caseId": "onesignal",
+      "proof": [
+        "6x",
+        "26x"
+      ],
+      "caption": "I’m Ashlyn. I turn new channels into revenue: 6x at OneSignal, 26x at Gig Wage.",
+      "kicker": "If growth is the goal",
+      "head": "I treat growth as product work, and it shows up in revenue.",
+      "need": "You need the product itself to drive growth, not just the marketing.",
+      "case": "Turning a new channel into a growth driver",
+      "pts": [
+        {
+          "n": "6x",
+          "what": "Email revenue in a year at OneSignal, 4x in the first six months.",
+          "where": "OneSignal"
+        },
+        {
+          "n": "26x",
+          "what": "revenue through experimentation, plus a launch that doubled the user base.",
+          "where": "Gig Wage"
+        },
+        {
+          "n": "12B",
+          "what": "messages a day on the platform where I shipped onboarding and deliverability.",
+          "where": "OneSignal"
+        }
+      ]
+    },
+    "martech": {
+      "color": "#2EE6C5",
+      "label": "Martech & lifecycle",
+      "line": "Built the tools marketers run on: OneSignal Email grew 6x in a year; Freshpaint’s AI chat reached 40% adoption in a quarter.",
+      "hi": [
+        "OneSignal",
+        "Freshpaint"
+      ],
+      "url": "ashlyn.app/?for=martech",
+      "caseId": "onesignal",
+      "proof": [
+        "6x",
+        "40%"
+      ],
+      "caption": "I’m Ashlyn. I build products marketers depend on, from messaging to data and attribution.",
+      "kicker": "If your customers are marketers",
+      "head": "I build the messaging, data and attribution tools marketers come to depend on.",
+      "need": "Your customers are marketers, and they expect tools that just work.",
+      "case": "Turning a new channel into a growth driver",
+      "pts": [
+        {
+          "n": "12B",
+          "what": "messages a day on the OneSignal platform, where I shipped Email onboarding and deliverability.",
+          "where": "OneSignal"
+        },
+        {
+          "n": "6x",
+          "what": "Email revenue within a year, 4x in the first six months.",
+          "where": "OneSignal"
+        },
+        {
+          "n": "40%",
+          "what": "of customers adopted AI chat on Freshpaint’s marketing data platform in one quarter.",
+          "where": "Freshpaint"
+        }
+      ]
+    },
+    "regulated": {
+      "color": "#B07CFF",
+      "label": "Regulated",
+      "line": "Healthcare, fintech and energy: shipping fast where compliance is strict.",
+      "hi": [
+        "Freshpaint",
+        "Gig Wage",
+        "Forsyth Barr",
+        "Flux Federation",
+        "Accreditron"
+      ],
+      "url": "ashlyn.app/?for=regulated",
+      "caseId": "freshpaint",
+      "proof": [
+        "40%",
+        "26x",
+        "2→15"
+      ],
+      "caption": "I’m Ashlyn. I ship fast where trust and compliance matter, across healthcare, fintech and energy.",
+      "kicker": "If you work under strict rules",
+      "head": "I move fast where trust and compliance matter.",
+      "need": "You need to move fast without breaking trust or compliance.",
+      "case": "Making chat the product",
+      "pts": [
+        {
+          "n": "HIPAA",
+          "what": "AI for healthcare marketers at Freshpaint, with 40% adoption in one quarter.",
+          "where": "Freshpaint · healthcare"
+        },
+        {
+          "n": "26x",
+          "what": "revenue in payroll fintech at Gig Wage, and Forsyth Barr’s first consumer investing app.",
+          "where": "Gig Wage · Forsyth Barr · fintech"
+        },
+        {
+          "n": "Energy",
+          "what": "Owned the consumer experience for energy retailers on Flux, including Powershop’s buy-in-packs model.",
+          "where": "Flux Federation · energy"
+        }
+      ]
+    },
+    "zero": {
+      "color": "#3D7BFF",
+      "label": "0→1",
+      "line": "Founded Accreditron and took it from first interviews to acquisition; launched Forsyth Barr’s first consumer product.",
+      "hi": [
+        "Accreditron",
+        "Forsyth Barr",
+        "Valley AI",
+        "Software engineer"
+      ],
+      "url": "ashlyn.app/?for=0to1",
+      "caseId": "accreditron",
+      "proof": [
+        "Exit",
+        "2→15"
+      ],
+      "caption": "I’m Ashlyn. I founded a company and sold it, and I still build new products from zero.",
+      "kicker": "If you’re starting something new",
+      "head": "I’ve been the founder, so I know what a first version has to prove.",
+      "need": "You need a blank page turned into a first version that proves something.",
+      "case": "From first interview to acquisition",
+      "pts": [
+        {
+          "n": "Exit",
+          "what": "Founded Accreditron, grew it to 15 people and recurring revenue, then sold it.",
+          "where": "Accreditron"
+        },
+        {
+          "n": "2→15",
+          "what": "Launched Forsyth Barr’s first consumer product and built the team in nine months.",
+          "where": "Forsyth Barr"
+        },
+        {
+          "n": "2",
+          "what": "side products live today, built and shipped myself: Nowthen and When Can I Quit My Job.",
+          "where": "The lab"
+        }
+      ]
+    }
+  },
+  "work": [
+    {
+      "c": "#C6FF3D",
+      "name": "Valley AI",
+      "role": "Founder · 2026–now",
+      "desc": "Product and AI transformation; stood up an AI factory for Navable."
+    },
+    {
+      "c": "#FF5C39",
+      "name": "Freshpaint",
+      "role": "Principal PM, AI · 2024–26",
+      "desc": "Made AI chat the primary interface, with agents that act: 40% adoption in a quarter."
+    },
+    {
+      "c": "#3D7BFF",
+      "name": "OneSignal",
+      "role": "Senior PM · 2022–24",
+      "desc": "Grew Email from emerging product to 4x revenue in six months, 6x in a year."
+    },
+    {
+      "c": "#B07CFF",
+      "name": "Gig Wage",
+      "role": "Senior PM · 2021–22",
+      "desc": "26x revenue through experimentation; a launch that doubled the user base."
+    },
+    {
+      "c": "#C6FF3D",
+      "name": "Flux Federation",
+      "role": "Group PM · 2020–21",
+      "desc": "Led a four-team enterprise portfolio and the company’s most successful client project."
+    },
+    {
+      "c": "#FF5C39",
+      "name": "Forsyth Barr",
+      "role": "Head of Product · 2019–20",
+      "desc": "Launched their first consumer product; grew the team from 2 to 15+ in nine months."
+    },
+    {
+      "c": "#3D7BFF",
+      "name": "Accreditron",
+      "role": "Founding CEO · 2016–20",
+      "desc": "Founded and built to recurring revenue and a team of 15, then acquired."
+    },
+    {
+      "c": "#FF5C39",
+      "name": "Software engineer",
+      "role": "Full-stack engineer · pre-2016",
+      "desc": "Three years writing production code, full stack, mostly JavaScript, before founding Accreditron."
+    }
+  ],
+  "workPreviews": {
+    "Valley AI": {
+      "k": "valley",
+      "title": "An AI factory for Navable",
+      "image": "/assets/work/valley-ai.jpg"
+    },
+    "Freshpaint": {
+      "k": "fresh",
+      "title": "Making chat the product",
+      "image": "/assets/work/freshpaint.jpg"
+    },
+    "OneSignal": {
+      "k": "one",
+      "title": "Turning a new channel into a growth driver",
+      "image": "/assets/work/onesignal.jpg"
+    },
+    "Gig Wage": {
+      "k": "gig",
+      "title": "26x through experimentation",
+      "image": null
+    },
+    "Flux Federation": {
+      "k": "flux",
+      "title": "Powershop: energy bought in packs",
+      "image": "/assets/work/flux.jpg"
+    },
+    "Forsyth Barr": {
+      "k": "fb",
+      "title": "A first consumer product",
+      "image": "/assets/work/forsyth-barr.jpg"
+    },
+    "Accreditron": {
+      "k": "acc",
+      "title": "From first interview to acquisition",
+      "image": null
+    },
+    "Software engineer": {
+      "k": "eng",
+      "title": "Three years shipping production code",
+      "image": "/assets/work/github.jpg"
+    }
+  },
+  "caseFor": {
+    "Freshpaint": "freshpaint",
+    "OneSignal": "onesignal",
+    "Accreditron": "accreditron"
+  },
+  "caseSummaries": [
+    {
+      "where": "Freshpaint · AI Products",
+      "title": "Making chat the product",
+      "color": "#C6FF3D",
+      "context": "Hundreds of hours with healthcare marketers surfaced the same privacy, measurement and performance problems.",
+      "did": "Led the shift to AI chat as the main interface: an AI that analyzes marketing data, recommends, and runs agents to act on it.",
+      "result": "40% customer adoption in one quarter, and millions in retained accounts."
+    },
+    {
+      "where": "OneSignal · Email",
+      "title": "Turning a new channel into a growth driver",
+      "color": "#FF5C39",
+      "context": "Email was an emerging product on a platform sending 12B messages a day, mostly push.",
+      "did": "Set priorities across four engineering teams and launched onboarding, deliverability and platform capabilities.",
+      "result": "4x revenue in six months, 6x within a year."
+    },
+    {
+      "where": "Accreditron · Founder",
+      "title": "From first interview to acquisition",
+      "color": "#3D7BFF",
+      "context": "GovTech and social-sector organizations with complex, many-stakeholder needs.",
+      "did": "Ran hundreds of customer interviews, built a team of up to 15, and won government, enterprise and nonprofit contracts.",
+      "result": "Recurring revenue, then an acquisition."
+    }
+  ],
+  "caseStudies": {
+    "freshpaint": {
+      "color": "#C6FF3D",
+      "where": "Freshpaint · AI Products",
+      "title": "Making chat the product",
+      "dek": "How a healthcare marketing platform moved its main interface to AI chat, with agents that act on what they find.",
+      "meta": [
+        {
+          "k": "Role",
+          "v": "Principal PM, AI"
+        },
+        {
+          "k": "When",
+          "v": "2024–26"
+        },
+        {
+          "k": "Industry",
+          "v": "Healthcare marketing, inside HIPAA"
+        },
+        {
+          "k": "Scope",
+          "v": "AI chat, agents and the AI factory"
+        }
+      ],
+      "heroSlot": "Freshpaint AI chat: hero screenshot",
+      "heroImg": "/assets/work/freshpaint.jpg",
+      "heroAlt": "Freshpaint website: healthcare marketing platform",
+      "problem": "Hundreds of hours with healthcare marketers surfaced the same three problems: privacy, measurement and performance. Dashboards showed the data; nobody had time to act on it.",
+      "did": [
+        {
+          "n": "01",
+          "h": "Made chat the primary interface",
+          "p": "Led the shift from dashboards to an AI that analyzes marketing data and recommends what to do next."
+        },
+        {
+          "n": "02",
+          "h": "Gave the AI hands",
+          "p": "Shipped agents that act on those recommendations instead of leaving them as insights."
+        },
+        {
+          "n": "03",
+          "h": "Built the system behind it",
+          "p": "Launched an AI factory: a repeatable way for the team to ship AI features again and again."
+        }
+      ],
+      "results": [
+        {
+          "n": "40%",
+          "what": "of customers adopted AI chat within one quarter."
+        },
+        {
+          "n": "$M",
+          "what": "in retained accounts."
+        },
+        {
+          "n": "HIPAA",
+          "what": "compliant throughout, for healthcare marketers."
+        }
+      ],
+      "artifacts": [
+        {
+          "slot": "Before: the dashboard",
+          "cap": "Where customers started."
+        },
+        {
+          "slot": "After: chat with an agent acting",
+          "cap": "The new primary interface."
+        },
+        {
+          "slot": "Adoption chart",
+          "cap": "The first quarter after launch."
+        }
+      ]
+    },
+    "onesignal": {
+      "color": "#FF5C39",
+      "where": "OneSignal · Email",
+      "title": "Turning a new channel into a growth driver",
+      "dek": "Growing Email from an emerging product to a real revenue line on a platform built for push.",
+      "meta": [
+        {
+          "k": "Role",
+          "v": "Senior PM"
+        },
+        {
+          "k": "When",
+          "v": "2022–24"
+        },
+        {
+          "k": "Industry",
+          "v": "Lifecycle messaging"
+        },
+        {
+          "k": "Scope",
+          "v": "Four engineering teams"
+        }
+      ],
+      "heroSlot": "OneSignal Email: product screenshot",
+      "heroImg": "/assets/work/onesignal.jpg",
+      "heroAlt": "OneSignal Email product tour",
+      "problem": "Email was an emerging product on a platform sending 12B messages a day, mostly push. It needed to earn its place.",
+      "did": [
+        {
+          "n": "01",
+          "h": "Set priorities across four teams",
+          "p": "Turned a broad channel into a focused roadmap the teams could ship against."
+        },
+        {
+          "n": "02",
+          "h": "Fixed the first mile",
+          "p": "Launched onboarding so new customers could start sending email quickly."
+        },
+        {
+          "n": "03",
+          "h": "Earned trust in the inbox",
+          "p": "Shipped deliverability and platform capabilities that made email dependable at scale."
+        }
+      ],
+      "results": [
+        {
+          "n": "4x",
+          "what": "revenue in the first six months."
+        },
+        {
+          "n": "6x",
+          "what": "revenue within a year."
+        },
+        {
+          "n": "12B",
+          "what": "messages a day on the platform it grew inside."
+        }
+      ],
+      "artifacts": [
+        {
+          "slot": "Email onboarding flow",
+          "cap": "The first-run experience."
+        },
+        {
+          "slot": "Deliverability dashboard",
+          "cap": "What customers watched."
+        },
+        {
+          "slot": "Revenue curve",
+          "cap": "Six months, then a year."
+        }
+      ]
+    },
+    "accreditron": {
+      "color": "#3D7BFF",
+      "where": "Accreditron · Founder",
+      "title": "From first interview to acquisition",
+      "dek": "Founding and running a company for GovTech and social-sector organizations, through to an exit.",
+      "meta": [
+        {
+          "k": "Role",
+          "v": "Founding CEO"
+        },
+        {
+          "k": "When",
+          "v": "2016–20"
+        },
+        {
+          "k": "Industry",
+          "v": "GovTech and social sector"
+        },
+        {
+          "k": "Team",
+          "v": "Up to 15 people"
+        }
+      ],
+      "heroSlot": "Accreditron: product or team photo",
+      "problem": "GovTech and social-sector organizations had complex, many-stakeholder needs that off-the-shelf tools didn’t meet.",
+      "did": [
+        {
+          "n": "01",
+          "h": "Started with interviews",
+          "p": "Ran hundreds of customer interviews before and while building."
+        },
+        {
+          "n": "02",
+          "h": "Built the team",
+          "p": "Grew the company to up to 15 people."
+        },
+        {
+          "n": "03",
+          "h": "Won the contracts",
+          "p": "Closed government, enterprise and nonprofit customers."
+        }
+      ],
+      "results": [
+        {
+          "n": "15",
+          "what": "people on the team at its largest."
+        },
+        {
+          "n": "ARR",
+          "what": "recurring revenue from government, enterprise and nonprofit customers."
+        },
+        {
+          "n": "Exit",
+          "what": "acquired."
+        }
+      ],
+      "artifacts": [
+        {
+          "slot": "The product",
+          "cap": "What customers used."
+        },
+        {
+          "slot": "The team",
+          "cap": "Accreditron at its largest."
+        },
+        {
+          "slot": "Acquisition announcement",
+          "cap": "The exit."
+        }
+      ]
+    }
+  },
+  "lab": [
+    {
+      "kind": "App",
+      "name": "Nowthen",
+      "line": "A health habit tracker for routines, protocols and wellbeing data.",
+      "link": "nowthenapp.com",
+      "href": "https://nowthenapp.com",
+      "color": "#C6FF3D"
+    },
+    {
+      "kind": "Calculator",
+      "name": "When Can I Quit My Job",
+      "line": "A financial-independence calculator that makes retirement math approachable.",
+      "link": "whencaniquitmyjob.com",
+      "href": "https://whencaniquitmyjob.com",
+      "color": "#C6FF3D"
+    },
+    {
+      "kind": "AI pipeline",
+      "name": "French vocab, daily",
+      "line": "Writes, renders and posts a French vocab video to TikTok every day, on its own.",
+      "link": "TikTok",
+      "href": "#",
+      "color": "#C6FF3D"
+    },
+    {
+      "kind": "App",
+      "name": "Minimum Viable Ceremonies",
+      "line": "An app for designing better team rituals, built around a deck of ceremony cards.",
+      "link": "minimal.cards",
+      "href": "https://minimal.cards",
+      "color": "#3D7BFF"
+    },
+    {
+      "kind": "Writing",
+      "name": "Product Handbooks",
+      "line": "Wrote shared playbooks for building good digital products.",
+      "link": "Handbooks",
+      "href": "#",
+      "color": "#3D7BFF"
+    },
+    {
+      "kind": "Mentoring",
+      "name": "COLAB Cohorts",
+      "line": "Mentored 100+ product managers through cohort-based training, with a 9+ NPS.",
+      "link": "colabcohorts.com",
+      "href": "https://colabcohorts.com",
+      "color": "#3D7BFF"
+    },
+    {
+      "kind": "Editing",
+      "name": "Aligned",
+      "line": "Reviewed and edited “Aligned: Stakeholder Management for Product Leaders”; named in the thanks.",
+      "link": "Book",
+      "href": "#",
+      "color": "#B07CFF"
+    }
+  ],
+  "aboutKeys": [
+    {
+      "label": "Strategy",
+      "line": "Find the problem worth solving and the bet worth making.",
+      "glow": "#C6FF3D80"
+    },
+    {
+      "label": "Commercial",
+      "line": "Tie every roadmap to how the business wins.",
+      "glow": "#FF5C3980"
+    },
+    {
+      "label": "Design",
+      "line": "Care about the details people feel.",
+      "glow": "#B07CFF80"
+    },
+    {
+      "label": "Build",
+      "line": "Prototype and ship with AI tools, not just write the spec.",
+      "glow": "#3D7BFF80"
+    }
+  ],
+  "heroCallouts": {
+    "Now": {
+      "text": "Now: building AI factories with product teams at Valley AI",
+      "cta": "See the work",
+      "go": null
+    },
+    "Proof": {
+      "text": "40% of customers adopted my AI chat in its first quarter",
+      "cta": "How"
+    },
+    "Case": {
+      "text": "New case study: Making chat the product",
+      "cta": "Read it"
+    },
+    "Lab": {
+      "text": "Today’s French word was posted by a pipeline I built",
+      "cta": "See the lab",
+      "go": null
+    }
+  },
+  "palettes": {
+    "Signal": {
+      "bg": "#0A0A0A",
+      "surf": "#141414",
+      "surf2": "#222222",
+      "line": "#262626",
+      "line2": "#404040",
+      "muted": "#A3A3A3",
+      "text2": "#D4D4D4",
+      "text": "#FAFAFA",
+      "term": "#0E0E0E",
+      "chip": "#2E2E2E",
+      "key": "#F5F5F5",
+      "keyshadow": "#BDBDBD",
+      "termtext": "#EDEDED",
+      "keytext": "#0A0A0A",
+      "a1": "#C6FF3D",
+      "a2": "#FF5C39",
+      "a3": "#3D7BFF",
+      "a4": "#B07CFF"
+    },
+    "Terminal": {
+      "bg": "#0A0A0A",
+      "surf": "#141414",
+      "surf2": "#222222",
+      "line": "#262626",
+      "line2": "#404040",
+      "muted": "#A3A3A3",
+      "text2": "#D4D4D4",
+      "text": "#FAFAFA",
+      "term": "#0E0E0E",
+      "chip": "#2E2E2E",
+      "key": "#F5F5F5",
+      "keyshadow": "#BDBDBD",
+      "termtext": "#EDEDED",
+      "keytext": "#0A0A0A",
+      "a1": "#39FF88",
+      "a2": "#FFB000",
+      "a3": "#00E5FF",
+      "a4": "#FF3DCB"
+    },
+    "Riso": {
+      "bg": "#0A0A0A",
+      "surf": "#141414",
+      "surf2": "#222222",
+      "line": "#262626",
+      "line2": "#404040",
+      "muted": "#A3A3A3",
+      "text2": "#D4D4D4",
+      "text": "#FAFAFA",
+      "term": "#0E0E0E",
+      "chip": "#2E2E2E",
+      "key": "#F5F5F5",
+      "keyshadow": "#BDBDBD",
+      "termtext": "#EDEDED",
+      "keytext": "#0A0A0A",
+      "a1": "#FF48B0",
+      "a2": "#FFE800",
+      "a3": "#00B3B3",
+      "a4": "#3D8BFF"
+    },
+    "Hi-vis": {
+      "bg": "#0A0A0A",
+      "surf": "#141414",
+      "surf2": "#222222",
+      "line": "#262626",
+      "line2": "#404040",
+      "muted": "#A3A3A3",
+      "text2": "#D4D4D4",
+      "text": "#FAFAFA",
+      "term": "#0E0E0E",
+      "chip": "#2E2E2E",
+      "key": "#F5F5F5",
+      "keyshadow": "#BDBDBD",
+      "termtext": "#EDEDED",
+      "keytext": "#0A0A0A",
+      "a1": "#FF6A00",
+      "a2": "#E4FF1A",
+      "a3": "#2B5BFF",
+      "a4": "#FAFAFA"
+    }
+  },
+  "chosenPalette": "Signal",
+  "extraAccent": {
+    "mint": "#2EE6C5"
+  },
+  "showDraftSections": false,
+  "ui": {
+    "brand": "Ashlyn Baum",
+    "resume": "Résumé ↓",
+    "resumeHref": "/ashlyn-baum-resume.pdf",
+    "menu": "Menu",
+    "closeMenu": "Close",
+    "openMenu": "Open menu",
+    "scrollHint": "scroll ↓",
+    "steps": [
+      "01 / the keyboard",
+      "02 / on a call",
+      "03 / the work"
+    ],
+    "overview": "Overview",
+    "copyLink": "Copy link",
+    "copied": "Copied ✓",
+    "showAll": "Show all",
+    "highlightedFor": "Highlighted for",
+    "goDeeper": "Go deeper:",
+    "caseStudy": "Case study →",
+    "caseStudyHint": "  · case study →",
+    "readCase": "Read the case study →",
+    "casesLabel": "Case studies",
+    "labLabel": "Side projects, mostly for fun",
+    "context": "Context",
+    "did": "What I did",
+    "result": "Result",
+    "backHome": "← Back to ashlyn.app",
+    "back": "← Back",
+    "laptopChrome": "ashlyn.app — intro call",
+    "laptopTimer": "00:42",
+    "you": "You",
+    "bookCall": "Book a real call",
+    "bookCallHref": "mailto:hey@ashlyn.app?subject=Intro%20call",
+    "emailLabel": "Email ↵",
+    "linkedinLabel": "LinkedIn ↗",
+    "githubLabel": "GitHub ↗",
+    "emailShort": "Email",
+    "linkedinShort": "LinkedIn",
+    "githubShort": "GitHub",
+    "emailDisplay": "hey@ashlyn.app",
+    "pipMobile": "Book 20 min",
+    "problem": "01 · The problem",
+    "whatIDid": "02 · What I did",
+    "choseNot": "03 · What I chose not to do",
+    "resultSection": "03 · Result",
+    "artifacts": "05 · Artifacts",
+    "differently": "06 · What I’d do differently",
+    "choseNotPlaceholder": "Your words: the option you said no to, and why. Hiring managers read this section for judgment, so one honest tradeoff beats three wins.",
+    "differentlyPlaceholder": "Your words: one thing you’d change with hindsight. Two or three sentences is plenty.",
+    "caseKicker": "Case study ·",
+    "deskTopAlt": "Ashlyn’s split keyboard on a wooden desk, seen from above",
+    "deskTopAltMobile": "Ashlyn’s split keyboard glowing blue on a wooden desk, seen from above",
+    "deskFrontAlt": "Ashlyn’s desk: monitor, laptop on a stand and split keyboard, against a violet wall",
+    "avatarAlt": "Ashlyn’s 3D avatar: long brown hair, round tortoiseshell glasses, smiling",
+    "avatarCanvas": "Ashlyn’s 3D avatar, lit by your cursor",
+    "quotesKicker": "From people I’ve worked with",
+    "metaTitle": "Ashlyn Baum",
+    "metaDescription": "Product leader, founder, and engineer. I build products people love, and the teams that ship them."
+  }
+}

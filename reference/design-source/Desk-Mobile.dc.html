@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Desk — Mobile scroll prototype</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&amp;family=Martian+Mono:wght@300;400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0A0A}
+a{color:#F2E8DC;text-decoration:none}a:hover{opacity:.7}
+.scr::-webkit-scrollbar{width:0}
+
+@keyframes dcin{from{filter:opacity(0);translate:0 12px}}
+.dcin{animation:dcin .38s cubic-bezier(.2,.7,.2,1)}
+@keyframes tabin{from{filter:opacity(0);translate:0 40px;scale:1.25}}
+.dctab{animation:tabin .5s cubic-bezier(.2,.8,.2,1) backwards}
+@media (prefers-reduced-motion: reduce){.dcin,.dctab{animation:none}}
+
+@keyframes avbob{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -5px;rotate:-1.2deg}}
+.avbob{animation:avbob 5.5s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.avbob{animation:none}}
+</style>
+</helmet>
+<div data-desk style="position: relative; width: 390px; height: 844px; overflow: hidden; background: {{ t.bg }}; color: {{ t.text }}; font-family: 'Schibsted Grotesk', sans-serif">
+<div class="scr" onScroll="{{ onScroll }}" style="position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: none">
+<div style="position: relative; height: 2400px">
+<div style="position: sticky; top: 0; height: 844px; overflow: hidden">
+
+<img src="/_blob/3c7b7c2d95db548afccfe619eeeea0b3" alt="Ashlyn’s split keyboard glowing blue on a wooden desk, seen from above" style="position: absolute; left: -218px; top: 0; width: 1500px; height: 844px; max-width: none; object-fit: cover; filter: brightness(.62); transform: {{ aT }}; opacity: {{ aO }}; transform-origin: 13% 0%">
+
+<div style="position: absolute; left: -283px; top: 0; width: 1500px; height: 844px; transform-origin: 485px 258.5px; transform: {{ bT }}; opacity: {{ bO }}; filter: {{ bF }}">
+<img src="/_blob/72ed8cec9fd94c00ace5dae2327da1ae" alt="Ashlyn’s desk: monitor, laptop on a stand and split keyboard, against a violet wall" style="width: 100%; height: 100%; display: block; filter: brightness(.92)">
+<div style="position: absolute; left: 8.93%; top: 7.41%; width: 46.80%; height: 46.43%; overflow: hidden; background: {{ t.bg }}; clip-path: polygon(0% 0%, 99.52% 4.27%, 100% 98.58%, 0.32% 100%)">
+<div style="position: relative; width: 1440px; height: 804px; transform: scale(0.4875); transform-origin: 0 0; background: {{ t.surf }}">
+<div style="position: absolute; left: 380px; right: 380px; top: 40px; height: 640px; border-radius: 22px; overflow: hidden; background: #050505">
+<img class="avbob" src="/_blob/3be17da1aceb168c56401c3e6a61a51e" alt="Ashlyn’s 3D avatar: long brown hair, round tortoiseshell glasses, smiling" style="position: absolute; left: 50%; top: -210px; width: 1000px; margin-left: -500px; transform-origin: 50% 70%">
+<div style="position: absolute; left: 28px; top: 28px; padding: 10px 16px; border-radius: 10px; background: rgba(20,17,15,.75); font-size: 26px; font-weight: 600">Ashlyn Baum</div>
+</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 30px; display: flex; justify-content: center"><span style="height: 70px; padding: 0 36px; border-radius: 35px; background: {{ accent }}; color: {{ t.bg }}; display: flex; align-items: center; font-weight: 700; font-size: 26px">Book a real call</span></div>
+</div>
+</div>
+
+
+</div>
+<div style="position: absolute; inset: 0; background: {{ t.bg }}; padding: 76px 20px 0; box-sizing: border-box; opacity: {{ scrO }}; pointer-events: {{ scrPE }}">
+<h2 id="fit-hm" style="margin: 8px 0 0; font-weight: 800; font-size: 30px; letter-spacing: -.03em; line-height: 1">Where I fit best</h2>
+<sc-if value="{{ noSel }}" hint-placeholder-val="{{ true }}">
+<div class="dcin" style="margin-top: 14px; opacity: {{ fadeO }}; translate: {{ cardsTr }}; transition: opacity .17s ease, translate .17s ease">
+<p style="margin: 0 0 12px; font-size: 14px; line-height: 1.45; color: {{ t.text }}">I work as a hands-on IC or as a people manager, whichever the team needs. I do my best work in small startups, side by side with engineering.</p>
+<sc-for list="{{ howI }}" as="w" hint-placeholder-count="3">
+<div style="display: flex; gap: 10px; padding: 7px 0; border-top: 1px solid {{ t.line }}; font-size: 12px; line-height: 1.35">
+<span style="flex: none; width: 108px; font-weight: 800; color: {{ t.text }}">{{ w.h }}</span>
+<span style="color: {{ t.text2 }}">{{ w.d }}</span>
+</div>
+</sc-for>
+<span style="display: block; margin-top: 14px; font-family: 'Martian Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: {{ t.text2 }}">What are you hiring for?</span>
+</div>
+<div class="dcin" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; opacity: {{ fadeO }}; translate: {{ cardsTr }}; scale: {{ cardsScale }}; transform-origin: 50% 0; transition: opacity .17s ease, translate .17s ease, scale .17s ease">
+<sc-for list="{{ roles }}" as="r" hint-placeholder-count="4">
+<button onClick="{{ r.pick }}" style="text-align: left; border: 1px solid {{ t.line }}; border-top: 3px solid {{ r.color }}; border-radius: 12px; background: {{ t.surf }}; color: {{ t.text }}; padding: 12px 12px 12px; font: inherit; cursor: pointer; min-height: 0">
+<span style="display: block; font-weight: 800; font-size: 18px; letter-spacing: -.02em; margin-bottom: 8px">{{ r.label }}</span>
+<span style="display: block; margin-top: 6px; font-family: 'Martian Mono', monospace; font-size: 10px; color: {{ r.color }}">See the proof →</span>
+</button>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ hasSel }}" hint-placeholder-val="{{ false }}">
+<div role="tablist" aria-labelledby="fit-hm" style="display: flex; gap: 18px; margin-top: 12px; border-bottom: 1px solid {{ t.line }}; overflow-x: auto; scrollbar-width: none">
+<sc-for list="{{ tabs }}" as="tb" hint-placeholder-count="5">
+<button class="dctab" role="tab" aria-selected="{{ tb.sel }}" onClick="{{ tb.pick }}" style="animation-delay: {{ tb.delay }}; flex: none; height: 44px; padding: 0 1px; margin-bottom: -1px; border: 0; border-bottom: 3px solid {{ tb.under }}; background: transparent; color: {{ tb.fg }}; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer">{{ tb.label }}</button>
+</sc-for>
+</div>
+<div class="dcin" style="margin-top: 16px; border-left: 4px solid {{ selColor }}; padding: 2px 0 0 14px; opacity: {{ fadeO }}; translate: {{ fadeTr }}; transition: opacity .17s ease, translate .17s ease">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px"><span style="font-family: 'Martian Mono', monospace; font-size: 10px; color: {{ selColor }}">{{ bKicker }}</span><button onClick="{{ copyLink }}" style="height: 32px; padding: 0 10px; border-radius: 8px; border: 1px solid {{ t.line2 }}; background: transparent; color: {{ t.text }}; font-family: 'Martian Mono', monospace; font-size: 10px; cursor: pointer">{{ copyLabel }}</button></div>
+<h3 style="margin: 10px 0 16px; font-weight: 800; font-size: 24px; line-height: 1.05; letter-spacing: -.03em">{{ bHead }}</h3>
+<sc-for list="{{ bPts }}" as="b" hint-placeholder-count="3">
+<div class="dcin" style="display: grid; grid-template-columns: 68px minmax(0, 1fr); gap: 10px; padding: 10px 0; border-top: 1px solid {{ t.line }}; animation-delay: {{ b.delay }}; animation-fill-mode: backwards">
+<span style="font-weight: 800; font-size: 22px; line-height: 1; color: {{ selColor }}">{{ b.n }}</span>
+<span style="font-size: 12.5px; line-height: 1.4; color: {{ t.text }}">{{ b.what }}</span>
+</div>
+</sc-for>
+<button onClick="{{ openSelCase }}" style="margin-top: 10px; padding: 0; border: 0; background: transparent; font: inherit; font-size: 13px; color: {{ selColor }}; font-weight: 600; cursor: pointer">Go deeper: {{ bCase }} →</button>
+</div>
+</sc-if>
+</div>
+
+<div style="position: absolute; left: 20px; right: 20px; top: 112px; opacity: {{ heroO }}; transform: {{ heroT }}; pointer-events: none">
+<p style="margin: 0 0 18px; font-family: 'Martian Mono', monospace; font-size: 11px; color: {{ t.text2 }}">Product leader · Founder · Engineer</p>
+<sc-if value="{{ hlOrig }}" hint-placeholder-val="{{ true }}">
+<h1 style="margin: 0; font-weight: 800; font-size: 50px; line-height: .95; letter-spacing: -.045em">I build products people <span style="color: {{ accent }}">l</span><span style="color: {{ accent }}">o</span><span style="color: {{ accent }}">v</span><span style="color: {{ accent }}">e</span>, and the teams that ship them.</h1>
+</sc-if>
+<sc-if value="{{ hlSpec }}" hint-placeholder-val="{{ false }}">
+<h1 style="margin: 0; font-weight: 800; font-size: 50px; line-height: .95; letter-spacing: -.045em">I ship AI products people <span style="color: {{ accent }}">actually use</span>.</h1>
+</sc-if>
+<sc-if value="{{ pillOn }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; align-items: center; gap: 10px; margin-top: 22px; padding: 8px 8px 8px 14px; border-radius: 16px; background: rgba(10,10,10,.75); backdrop-filter: blur(8px); pointer-events: {{ heroPE }}">
+<span style="flex: none; width: 7px; height: 7px; border-radius: 50%; background: {{ accent }}; box-shadow: 0 0 8px {{ accent }}"></span>
+<span style="flex: 1; font-size: 13px; line-height: 1.35">{{ pill.text }}</span>
+<button onClick="{{ pill.go }}" style="flex: none; height: 40px; padding: 0 14px; border: 0; border-radius: 20px; background: {{ accent }}; color: {{ t.bg }}; font: inherit; font-weight: 700; font-size: 13px; cursor: pointer">{{ pill.cta }}</button>
+</div>
+</sc-if>
+<button onClick="{{ nav.fit }}" style="margin-top: 14px; padding: 4px 0; border: 0; background: transparent; color: {{ t.text2 }}; font-family: 'Martian Mono', monospace; font-size: 11px; cursor: pointer; pointer-events: {{ heroPE }}">Skip the intro ↓</button>
+</div>
+
+<header style="position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: space-between; align-items: center; padding: 12px 20px">
+<button onClick="{{ nav.top }}" style="padding: 0; border: 0; background: transparent; color: {{ t.text }}; font: inherit; font-weight: 700; font-size: 17px; cursor: pointer">Ashlyn Baum</button>
+<button aria-label="Open menu" aria-expanded="{{ menuExp }}" onClick="{{ toggleMenu }}" style="height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(243,239,232,.4); background: rgba(20,17,15,.4); color: {{ t.text }}; font: inherit; font-size: 14px">Menu</button>
+</header>
+
+<div style="position: absolute; left: 20px; right: 20px; bottom: 28px; font-family: 'Martian Mono', monospace; font-size: 10px; color: {{ t.text2 }}; opacity: {{ progO }}; pointer-events: none">
+<div style="display: flex; justify-content: space-between; margin-bottom: 6px"><span>{{ stepLabel }}</span><span>scroll ↓</span></div>
+<div style="height: 2px; background: {{ t.line }}"><div style="height: 2px; width: {{ progW }}; background: {{ accent }}"></div></div>
+</div>
+</div>
+</div>
+
+<section data-sec="work" style="padding: 56px 20px 8px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 12px; border-bottom: 1px solid {{ t.line }}"><span style="font-family: 'Martian Mono', monospace; font-size: 11px; color: {{ t.muted }}">Where I’ve worked (08)</span><sc-if value="{{ hasSel }}" hint-placeholder-val="{{ false }}"><button onClick="{{ clearRole }}" style="padding: 0; border: 0; background: transparent; font-family: 'Martian Mono', monospace; font-size: 10px; color: {{ selColor }}; text-decoration: underline; cursor: pointer">{{ workNote }} · Show all</button></sc-if></div>
+<sc-for list="{{ work }}" as="w" hint-placeholder-count="5">
+<div onClick="{{ w.open }}" style="padding: 12px 0; border-bottom: 1px solid {{ t.line }}; opacity: {{ w.op }}; transition: opacity .2s ease; cursor: {{ w.cursor }}">
+<div style="display: flex; align-items: baseline; gap: 8px"><span style="width: 9px; height: 9px; border-radius: 3px; background: {{ w.dot }}; flex: none; transition: background .3s ease"></span><span style="font-weight: 700; font-size: 22px; letter-spacing: -.03em; line-height: 1.1; flex: 1">{{ w.name }}</span><span style="font-family: 'Martian Mono', monospace; font-size: 10px; color: {{ t.muted }}; white-space: nowrap">{{ w.years }}</span></div>
+<div style="margin: 3px 0 0 17px; font-family: 'Martian Mono', monospace; font-size: 10px; color: {{ t.text2 }}">{{ w.title }}<span style="color: {{ w.dot }}">{{ w.caseHint }}</span></div>
+<div style="margin: 4px 0 0 17px; font-size: 13px; line-height: 1.4; color: {{ t.text2 }}">{{ w.desc }}</div>
+</div>
+</sc-for>
+</section>
+
+
+
+<section data-sec="about" style="padding: 16px 20px 48px">
+<p style="margin: 0 0 16px; font-family: 'Martian Mono', monospace; font-size: 11px; color: {{ t.muted }}">About</p>
+<p style="margin: 0 0 16px; font-weight: 500; font-size: 24px; line-height: 1.22; letter-spacing: -.015em">I turn ambiguous problems into products that drive adoption, retention and revenue.</p>
+<p style="margin: 0 0 12px; font-size: 15px; line-height: 1.55; color: {{ t.text2 }}">12+ years across healthtech, lifecycle messaging, fintech, energy, investing and GovTech. I’ve led multi-team portfolios, built product orgs, and founded and sold a company.</p>
+<p style="margin: 0 0 28px; font-size: 15px; line-height: 1.55; color: {{ t.text2 }}">I still build. Most evenings that means shipping something small with AI tools.</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{ keys }}" as="k" hint-placeholder-count="4">
+<div style="aspect-ratio: 1 / 1; background: {{ t.key }}; color: {{ t.keytext }}; border-radius: 12px; padding: 14px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 5px 0 {{ t.keyshadow }}, 0 12px 26px {{ k.glow }}">
+<span style="font-weight: 800; font-size: 19px">{{ k.label }}</span>
+<span style="font-size: 12px; line-height: 1.35; color: {{ t.line2 }}">{{ k.line }}</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="padding: 0 20px 48px">
+<h2 style="margin: 0 0 16px; font-weight: 800; font-size: 34px; letter-spacing: -.035em; line-height: 1">Three calls I’d make again</h2>
+<sc-for list="{{ cases }}" as="cs" hint-placeholder-count="3">
+<a href="#" onClick="{{ cs.open }}" style="display: block; padding: 20px 0; border-top: 1px solid {{ t.line }}">
+<span style="display: block; font-family: 'Martian Mono', monospace; font-size: 10px; color: {{ cs.color }}">{{ cs.where }}</span>
+<span style="display: block; margin-top: 6px; font-weight: 700; font-size: 22px; line-height: 1.15; letter-spacing: -.02em">{{ cs.title }}</span>
+<span style="display: block; margin-top: 8px; font-size: 14px; line-height: 1.45; color: {{ t.text2 }}">{{ cs.did }}</span>
+<span style="display: block; margin-top: 8px; font-size: 15px; line-height: 1.4; font-weight: 600">{{ cs.result }}</span>
+<span style="display: block; margin-top: 8px; font-size: 13px; color: {{ cs.color }}">Read the case study →</span>
+</a>
+</sc-for>
+</section>
+
+<sc-if value="{{ hasQuotes }}" hint-placeholder-val="{{ false }}">
+<section style="padding: 0 20px 48px">
+<h2 style="margin: 0 0 16px; font-weight: 800; font-size: 30px; letter-spacing: -.03em">What people say</h2>
+<sc-for list="{{ quotes }}" as="q" hint-placeholder-count="3">
+<figure style="margin: 0 0 12px; padding: 18px; border-radius: 14px; border: 1.5px dashed {{ t.line2 }}">
+<blockquote style="margin: 0; font-size: 15px; line-height: 1.45; color: {{ t.muted }}">“{{ q.text }}”</blockquote>
+<figcaption style="margin-top: 12px; font-family: 'Martian Mono', monospace; font-size: 10px; color: {{ q.color }}">{{ q.who }}</figcaption>
+</figure>
+</sc-for>
+</section>
+</sc-if>
+
+<section data-sec="lab" style="padding: 0 20px 48px">
+<h2 style="margin: 0 0 4px; font-weight: 800; font-size: 34px; letter-spacing: -.035em; line-height: 1">The lab</h2>
+<p style="margin: 0 0 16px; font-family: 'Martian Mono', monospace; font-size: 11px; color: {{ t.muted }}">Side projects, mostly for fun</p>
+<sc-for list="{{ lab }}" as="lb" hint-placeholder-count="7">
+<a href="{{ lb.href }}" target="_blank" rel="noopener" style="display: block; padding: 14px 0; border-top: 1px solid {{ t.line }}">
+<span style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-weight: 700; font-size: 18px; letter-spacing: -.02em">{{ lb.name }}</span><span style="flex: none; padding: 3px 9px; border-radius: 999px; border: 1px solid {{ lb.color }}; color: {{ lb.color }}; font-family: 'Martian Mono', monospace; font-size: 9px">{{ lb.kind }}</span></span>
+<span style="display: block; margin-top: 4px; font-size: 13px; line-height: 1.4; color: {{ t.text2 }}">{{ lb.line }}</span>
+</a>
+</sc-for>
+</section>
+
+<section data-sec="contact" style="padding: 48px 20px 32px; border-top: 1px solid {{ t.line }}">
+<h2 style="margin: 0; font-weight: 800; font-size: 46px; line-height: .95; letter-spacing: -.045em">Building something ambitious? Let’s talk.</h2>
+<p style="margin: 16px 0 0; font-size: 14px; line-height: 1.45; color: {{ t.text2 }}"><span style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: {{ accent }}; margin-right: 8px"></span>Currently running Valley AI, and always up for a conversation about the right product leadership role. Based in Austin, open to remote or Seattle.</p>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 28px">
+<a href="mailto:hey@ashlyn.app" style="padding: 16px 10px; text-align: center; background: {{ t.key }}; color: {{ t.keytext }}; border-radius: 10px; font-weight: 700; font-size: 15px; box-shadow: 0 5px 0 {{ t.keyshadow }}">Email</a>
+<a href="https://www.linkedin.com/in/ashlynbaum" target="_blank" rel="noopener" style="padding: 16px 10px; text-align: center; background: {{ t.key }}; color: {{ t.keytext }}; border-radius: 10px; font-weight: 700; font-size: 15px; box-shadow: 0 5px 0 {{ t.keyshadow }}">LinkedIn</a>
+<a href="https://github.com/ashlynbaum" target="_blank" rel="noopener" style="padding: 16px 10px; text-align: center; background: {{ t.key }}; color: {{ t.keytext }}; border-radius: 10px; font-weight: 700; font-size: 15px; box-shadow: 0 5px 0 {{ t.keyshadow }}">GitHub</a>
+</div>
+<p style="margin: 20px 0 0; font-family: 'Martian Mono', monospace; font-size: 13px; color: {{ t.text2 }}">hey@ashlyn.app</p>
+<p style="margin: 32px 0 0; font-family: 'Martian Mono', monospace; font-size: 10px; color: {{ t.muted }}">© 2026 Ashlyn Baum · Austin, TX</p>
+</section>
+</div>
+<sc-if value="{{ menuOn }}" hint-placeholder-val="{{ false }}">
+<nav class="dcin" aria-label="Primary" style="position: absolute; inset: 0; z-index: 30; background: {{ t.bg }}; padding: 72px 20px 24px; box-sizing: border-box">
+<button onClick="{{ toggleMenu }}" aria-label="Close menu" style="position: absolute; right: 20px; top: 12px; height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid {{ t.line2 }}; background: transparent; color: {{ t.text }}; font: inherit; font-size: 14px; cursor: pointer">Close</button>
+<button onClick="{{ nav.work }}" style="display: block; width: 100%; padding: 14px 0; border: 0; border-bottom: 1px solid {{ t.line }}; background: transparent; color: {{ t.text }}; font: inherit; font-weight: 800; font-size: 32px; letter-spacing: -.03em; text-align: left; cursor: pointer">Work</button>
+<button onClick="{{ nav.lab }}" style="display: block; width: 100%; padding: 14px 0; border: 0; border-bottom: 1px solid {{ t.line }}; background: transparent; color: {{ t.text }}; font: inherit; font-weight: 800; font-size: 32px; letter-spacing: -.03em; text-align: left; cursor: pointer">Lab</button>
+<button onClick="{{ nav.about }}" style="display: block; width: 100%; padding: 14px 0; border: 0; border-bottom: 1px solid {{ t.line }}; background: transparent; color: {{ t.text }}; font: inherit; font-weight: 800; font-size: 32px; letter-spacing: -.03em; text-align: left; cursor: pointer">About</button>
+<button onClick="{{ nav.contact }}" style="display: block; width: 100%; padding: 14px 0; border: 0; border-bottom: 1px solid {{ t.line }}; background: transparent; color: {{ t.text }}; font: inherit; font-weight: 800; font-size: 32px; letter-spacing: -.03em; text-align: left; cursor: pointer">Contact</button>
+<a href="/ashlyn-baum-resume.pdf" style="display: block; margin-top: 24px; font-family: 'Martian Mono', monospace; font-size: 13px; color: {{ accent }}">Résumé ↓</a>
+</nav>
+</sc-if>
+<sc-if value="{{ caseOn }}" hint-placeholder-val="{{ false }}">
+<div class="dcin" role="dialog" aria-modal="true" aria-label="Case study" style="position: absolute; inset: 0; z-index: 30; background: {{ t.bg }}; overflow-y: auto; overflow-x: hidden; scrollbar-width: none">
+<div style="position: sticky; top: 0; z-index: 2; padding: 12px 20px 0; background: rgba(10,10,10,.92); backdrop-filter: blur(10px); border-bottom: 1px solid {{ t.line }}">
+<button onClick="{{ closeCase }}" style="height: 40px; padding: 0; border: 0; background: transparent; color: {{ t.text }}; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer">← Back</button>
+<div style="display: flex; gap: 18px">
+<sc-for list="{{ caseTabs }}" as="ct" hint-placeholder-count="3">
+<button onClick="{{ ct.pick }}" aria-current="{{ ct.cur }}" style="height: 40px; padding: 0 1px; border: 0; border-bottom: 2px solid {{ ct.under }}; background: transparent; color: {{ ct.fg }}; font: inherit; font-weight: 600; font-size: 13px; cursor: pointer">{{ ct.label }}</button>
+</sc-for>
+</div>
+</div>
+<dc-import name="Desk-Case" caseid="{{ caseId }}" palette="{{ palName }}" narrow="{{ true }}"></dc-import>
+</div>
+</sc-if>
+<a href="mailto:hey@ashlyn.app?subject=Intro%20call" style="position: absolute; right: 16px; bottom: 16px; display: flex; align-items: center; gap: 10px; padding: 6px 16px 6px 6px; border-radius: 40px; background: {{ t.surf }}; border: 1px solid {{ t.line }}; box-shadow: 0 12px 30px rgba(0,0,0,.5); opacity: {{ pipO }}; pointer-events: {{ pipPE }}">
+<span style="position: relative; width: 48px; height: 48px; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 2px {{ accent }}; background: {{ t.surf2 }}; flex: none">
+<img src="/_blob/df96cb988577e0be3fab63e6b4362361" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #2a2a2a">
+</span>
+<span style="font-weight: 700; font-size: 13px">Book 20 min <span style="color: {{ accent }}">→</span></span>
+</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"palette":{"editor":"enum","default":"Signal","options":["Signal","Terminal","Riso","Hi-vis"]},"headline":{"editor":"enum","default":"Original","options":["Original","Specific"]},"callout":{"editor":"enum","default":"Now","options":["Now","Proof","Case","Lab","Off"]},"at":{"editor":null},"role":{"editor":null},"caseOpen":{"editor":null},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p){ super(p); this.state = { hi: false, p: 0, reduce: false, role: this.props.role || null, fade: false, copied: false, caseId: this.props.caseOpen || null, menu: false }; }
+componentDidMount(){
+if (window.matchMedia) {
+this.mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+this.onMq = (e) => this.setState({ reduce: e.matches });
+this.setState({ reduce: this.mq.matches });
+this.mq.addEventListener && this.mq.addEventListener('change', this.onMq);
+}
+}
+swap(next){ if (this.state.reduce) { this.setState(next); return; } clearTimeout(this.ft); this.setState({ fade: true }); this.ft = setTimeout(() => this.setState(Object.assign({}, next, { fade: false })), 170); }
+componentWillUnmount(){ clearTimeout(this.ft); clearTimeout(this.ct); if (this.mq && this.mq.removeEventListener) this.mq.removeEventListener('change', this.onMq); }
+renderVals() {
+const PALS = {
+'Signal': { bg: '#0A0A0A', surf: '#141414', surf2: '#222222', line: '#262626', line2: '#404040', muted: '#A3A3A3', text2: '#D4D4D4', text: '#FAFAFA', term: '#0E0E0E', chip: '#2E2E2E', key: '#F5F5F5', keyshadow: '#BDBDBD', termtext: '#EDEDED', keytext: '#0A0A0A', a1: '#C6FF3D', a2: '#FF5C39', a3: '#3D7BFF', a4: '#B07CFF' },
+'Terminal': { bg: '#0A0A0A', surf: '#141414', surf2: '#222222', line: '#262626', line2: '#404040', muted: '#A3A3A3', text2: '#D4D4D4', text: '#FAFAFA', term: '#0E0E0E', chip: '#2E2E2E', key: '#F5F5F5', keyshadow: '#BDBDBD', termtext: '#EDEDED', keytext: '#0A0A0A', a1: '#39FF88', a2: '#FFB000', a3: '#00E5FF', a4: '#FF3DCB' },
+'Riso': { bg: '#0A0A0A', surf: '#141414', surf2: '#222222', line: '#262626', line2: '#404040', muted: '#A3A3A3', text2: '#D4D4D4', text: '#FAFAFA', term: '#0E0E0E', chip: '#2E2E2E', key: '#F5F5F5', keyshadow: '#BDBDBD', termtext: '#EDEDED', keytext: '#0A0A0A', a1: '#FF48B0', a2: '#FFE800', a3: '#00B3B3', a4: '#3D8BFF' },
+'Hi-vis': { bg: '#0A0A0A', surf: '#141414', surf2: '#222222', line: '#262626', line2: '#404040', muted: '#A3A3A3', text2: '#D4D4D4', text: '#FAFAFA', term: '#0E0E0E', chip: '#2E2E2E', key: '#F5F5F5', keyshadow: '#BDBDBD', termtext: '#EDEDED', keytext: '#0A0A0A', a1: '#FF6A00', a2: '#E4FF1A', a3: '#2B5BFF', a4: '#FAFAFA' }
+};
+const t = PALS[this.props.palette] || PALS['Signal'];
+const C = { terra: t.a1, ochre: t.a2, sage: t.a3, rose: t.a4, mint: ({ 'Signal': '#2EE6C5', 'Terminal': '#B6FF3D', 'Riso': '#FF7A1A', 'Hi-vis': '#FF3DCB' })[this.props.palette || 'Signal'] || '#2EE6C5' };
+const accent = t.a1, glow = accent + '80';
+const fixed = typeof this.props.at === 'number';
+const p = fixed ? this.props.at : this.state.p, rd = fixed ? false : this.state.reduce;
+const cl = (x) => Math.max(0, Math.min(1, x));
+const sm = (a, b) => { if (rd) return p >= (a + b) / 2 ? 1 : 0; const t = cl((p - a) / (b - a)); return t * t * (3 - 2 * t); };
+const t1 = sm(0.08, 0.45), t2 = sm(0.22, 0.45), t3 = sm(0.66, 0.9), h = sm(0.10, 0.22);
+const scrO = sm(0.8, 0.95), pipO = sm(0.9, 0.98);
+const R = {
+agents: { color: C.terra, label: 'AI & agents', line: 'Made AI chat the primary interface at Freshpaint, with agents that act on insights: 40% adoption in one quarter.', hi: ['Freshpaint', 'Valley AI', 'Software engineer'], url: 'ashlyn.app/?for=ai', caseId: 'freshpaint', proof: ['40%'],
+ caption: 'I’m Ashlyn. I take AI from demo to daily habit: 40% adoption in one quarter at Freshpaint.',
+ kicker: 'If you’re putting AI in front of customers', head: 'I take AI from demo to daily habit.', need: 'You need AI that customers rely on every day, not another demo.', case: 'Making chat the product',
+ pts: [ { n: '40%', what: 'of Freshpaint customers adopted AI chat in one quarter, with agents that act on what it finds.', where: 'Freshpaint' }, { n: '2', what: 'AI factories launched, at Freshpaint and at Navable, so teams can ship AI work again and again.', where: 'Freshpaint · Navable' }, { n: 'Daily', what: 'I build with AI tools myself: my French vocab pipeline writes, renders and posts on its own.', where: 'The lab' } ] },
+growth: { color: C.ochre, label: 'Growth', line: 'Grew OneSignal Email 4x in six months and 6x in a year; drove 26x revenue at Gig Wage through experimentation.', hi: ['OneSignal', 'Gig Wage', 'Freshpaint'], url: 'ashlyn.app/?for=growth', caseId: 'onesignal', proof: ['6x', '26x'],
+ caption: 'I’m Ashlyn. I turn new channels into revenue: 6x at OneSignal, 26x at Gig Wage.',
+ kicker: 'If growth is the goal', head: 'I treat growth as product work, and it shows up in revenue.', need: 'You need the product itself to drive growth, not just the marketing.', case: 'Turning a new channel into a growth driver',
+ pts: [ { n: '6x', what: 'Email revenue in a year at OneSignal, 4x in the first six months.', where: 'OneSignal' }, { n: '26x', what: 'revenue through experimentation, plus a launch that doubled the user base.', where: 'Gig Wage' }, { n: '12B', what: 'messages a day on the platform where I shipped onboarding and deliverability.', where: 'OneSignal' } ] },
+martech: { color: C.mint, label: 'Martech & lifecycle', line: 'Built the tools marketers run on: OneSignal Email grew 6x in a year; Freshpaint’s AI chat reached 40% adoption in a quarter.', hi: ['OneSignal', 'Freshpaint'], url: 'ashlyn.app/?for=martech', caseId: 'onesignal', proof: ['6x', '40%'],
+ caption: 'I’m Ashlyn. I build products marketers depend on, from messaging to data and attribution.',
+ kicker: 'If your customers are marketers', head: 'I build the messaging, data and attribution tools marketers come to depend on.', need: 'Your customers are marketers, and they expect tools that just work.', case: 'Turning a new channel into a growth driver',
+ pts: [ { n: '12B', what: 'messages a day on the OneSignal platform, where I shipped Email onboarding and deliverability.', where: 'OneSignal' }, { n: '6x', what: 'Email revenue within a year, 4x in the first six months.', where: 'OneSignal' }, { n: '40%', what: 'of customers adopted AI chat on Freshpaint’s marketing data platform in one quarter.', where: 'Freshpaint' } ] },
+regulated: { color: C.rose, label: 'Regulated', line: 'Healthcare, fintech and energy: shipping fast where compliance is strict.', hi: ['Freshpaint', 'Gig Wage', 'Forsyth Barr', 'Flux Federation', 'Accreditron'], url: 'ashlyn.app/?for=regulated', caseId: 'freshpaint', proof: ['40%', '26x', '2→15'],
+ caption: 'I’m Ashlyn. I ship fast where trust and compliance matter, across healthcare, fintech and energy.',
+ kicker: 'If you work under strict rules', head: 'I move fast where trust and compliance matter.', need: 'You need to move fast without breaking trust or compliance.', case: 'Making chat the product',
+ pts: [ { n: 'HIPAA', what: 'AI for healthcare marketers at Freshpaint, with 40% adoption in one quarter.', where: 'Freshpaint · healthcare' }, { n: '26x', what: 'revenue in payroll fintech at Gig Wage, and Forsyth Barr’s first consumer investing app.', where: 'Gig Wage · Forsyth Barr · fintech' }, { n: 'Energy', what: 'Owned the consumer experience for energy retailers on Flux, including Powershop’s buy-in-packs model.', where: 'Flux Federation · energy' } ] },
+zero: { color: C.sage, label: '0→1', line: 'Founded Accreditron and took it from first interviews to acquisition; launched Forsyth Barr’s first consumer product.', hi: ['Accreditron', 'Forsyth Barr', 'Valley AI', 'Software engineer'], url: 'ashlyn.app/?for=0to1', caseId: 'accreditron', proof: ['Exit', '2→15'],
+ caption: 'I’m Ashlyn. I founded a company and sold it, and I still build new products from zero.',
+ kicker: 'If you’re starting something new', head: 'I’ve been the founder, so I know what a first version has to prove.', need: 'You need a blank page turned into a first version that proves something.', case: 'From first interview to acquisition',
+ pts: [ { n: 'Exit', what: 'Founded Accreditron, grew it to 15 people and recurring revenue, then sold it.', where: 'Accreditron' }, { n: '2→15', what: 'Launched Forsyth Barr’s first consumer product and built the team in nine months.', where: 'Forsyth Barr' }, { n: '2', what: 'side products live today, built and shipped myself: Nowthen and When Can I Quit My Job.', where: 'The lab' } ] }
+};
+const sel = this.state.role ? R[this.state.role] : null;
+const CASEOF = { 'Freshpaint': 'freshpaint', 'OneSignal': 'onesignal', 'Accreditron': 'accreditron' };
+const openCase = (id) => this.setState({ caseId: id, menu: false });
+const base = [
+{ c: C.terra, name: 'Valley AI', role: 'Founder · 2026–now', desc: 'Product and AI transformation; stood up an AI factory for Navable.' },
+{ c: C.ochre, name: 'Freshpaint', role: 'Principal PM, AI · 2024–26', desc: 'Made AI chat the primary interface, with agents that act: 40% adoption in a quarter.' },
+{ c: C.sage, name: 'OneSignal', role: 'Senior PM · 2022–24', desc: 'Grew Email from emerging product to 4x revenue in six months, 6x in a year.' },
+{ c: C.rose, name: 'Gig Wage', role: 'Senior PM · 2021–22', desc: '26x revenue through experimentation; a launch that doubled the user base.' },
+{ c: C.terra, name: 'Flux Federation', role: 'Group PM · 2020–21', desc: 'Led a four-team enterprise portfolio and the company’s most successful client project.' },
+{ c: C.ochre, name: 'Forsyth Barr', role: 'Head of Product · 2019–20', desc: 'Launched their first consumer product; grew the team from 2 to 15+ in nine months.' },
+{ c: C.sage, name: 'Accreditron', role: 'Founding CEO · 2016–20', desc: 'Founded and built to recurring revenue and a team of 15, then acquired.' },
+{ c: C.ochre, name: 'Software engineer', role: 'Full-stack engineer · pre-2016', desc: 'Three years writing production code, full stack, mostly JavaScript, before founding Accreditron.' }
+];
+return {
+t: t, accent: accent, glow: glow, sage: C.sage, ochre: C.ochre, sageGlow: C.sage + '80', ochreGlow: C.ochre + '80', terraGlow: accent + '80', showSlot: true,
+onScroll: (e) => { const v = Math.min(1, e.currentTarget.scrollTop / 1556); if (Math.abs(v - this.state.p) > 0.002) this.setState({ p: v }); },
+vidOn: !rd, vidOff: rd, hiOn: !rd && !!this.state.hi,
+sayHi: () => { if (rd) return; this.setState({ hi: false }); clearTimeout(this.hit); this.hit = setTimeout(() => this.setState({ hi: true }), 30); },
+hiEnd: () => this.setState({ hi: false }),
+heroO: 1 - h, heroT: rd ? 'none' : 'translateY(' + (-40 * h) + 'px)',
+aT: rd ? 'none' : 'translateY(' + (t1 * 560) + 'px) scale(' + (1 + 0.1 * t1) + ')',
+aO: 1 - sm(0.28, 0.45),
+bT: 'translate(' + (-7 * t3) + 'px, ' + (163.5 * t3 - (rd ? 0 : 480 * (1 - t2))) + 'px) scale(' + (1 + 0.6 * t3) + ')',
+bO: t2, bF: rd ? 'none' : 'blur(' + ((1 - t2) * 10).toFixed(2) + 'px)',
+scrO: scrO, scrPE: scrO > 0.5 ? 'auto' : 'none', pipO: pipO, progO: 1 - pipO, pipPE: pipO > 0.5 ? 'auto' : 'none',
+heroPE: h < 0.5 ? 'auto' : 'none', hasQuotes: false, pillOn: this.props.callout !== 'Off',
+pill: (() => { const sc = (id) => (e) => { const root = e.currentTarget.closest('[data-desk]'); if (!root) return; const el = root.querySelector('.scr'); const target = root.querySelector('[data-sec="' + id + '"]'); if (el && target) el.scrollTo({ top: target.offsetTop, behavior: this.state.reduce ? 'auto' : 'smooth' }); };
+const P = { Now: { text: 'Now: building AI factories with product teams at Valley AI', cta: 'See work', go: sc('work') }, Proof: { text: '40% of customers adopted my AI chat in its first quarter', cta: 'How', go: () => openCase('freshpaint') }, Case: { text: 'New case study: Making chat the product', cta: 'Read', go: () => openCase('freshpaint') }, Lab: { text: 'Today’s French word was posted by a pipeline I built', cta: 'The lab', go: sc('lab') } };
+return P[this.props.callout] || P.Now; })(),
+hlOrig: this.props.headline !== 'Specific', hlSpec: this.props.headline === 'Specific', palName: this.props.palette || 'Signal',
+howI: [ { k: 'IC or manager', h: 'I flex to the role', d: 'Hands-on Principal PM, or Group PM leading a team of PMs.' }, { k: 'Small startups', h: 'I fill the gaps', d: 'Two YC-backed companies and a founder seat. I pick up whatever moves the product forward.' }, { k: 'With engineering', h: 'I build alongside', d: 'A former engineer, I prototype with AI tools and ship with the team, not just hand over specs.' } ],
+hasSel: !!sel, noSel: !sel, selColor: sel ? sel.color : accent, fadeO: this.state.fade ? 0 : 1, fadeTr: this.state.fade ? '0 10px' : '0 0', cardsTr: this.state.fade ? '0 -30px' : '0 0', cardsScale: this.state.fade ? '.92' : '1',
+bKicker: sel ? sel.kicker : '', bHead: sel ? sel.head : '', bCase: sel ? sel.case : '', bPts: sel ? sel.pts.map((x, i) => Object.assign({}, x, { delay: (90 + i * 80) + 'ms' })) : [],
+workNote: sel ? 'Highlighted for ' + sel.label : '', clearRole: () => this.swap({ role: null, copied: false }),
+copyLabel: this.state.copied ? 'Copied ✓' : 'Copy link',
+copyLink: () => { try { navigator.clipboard.writeText('https://' + sel.url); } catch (e) {} this.setState({ copied: true }); clearTimeout(this.ct); this.ct = setTimeout(() => this.setState({ copied: false }), 1600); },
+openSelCase: () => { if (sel) openCase(sel.caseId); },
+caseOn: !!this.state.caseId, caseId: this.state.caseId || 'freshpaint', closeCase: () => this.setState({ caseId: null }),
+caseTabs: [['freshpaint', 'Freshpaint', C.terra], ['onesignal', 'OneSignal', C.ochre], ['accreditron', 'Accreditron', C.sage]].map((x) => { const on = this.state.caseId === x[0]; return { label: x[1], cur: on ? 'page' : 'false', under: on ? x[2] : 'transparent', fg: on ? t.text : t.muted, pick: () => this.setState({ caseId: x[0] }) }; }),
+menuOn: !!this.state.menu, menuExp: this.state.menu ? 'true' : 'false', toggleMenu: () => this.setState({ menu: !this.state.menu }),
+nav: (() => { const go = (id) => (e) => { const root = e.currentTarget.closest('[data-desk]'); this.setState({ menu: false }); if (!root) return; const sc = root.querySelector('.scr'); if (!sc) return; const el = id ? root.querySelector('[data-sec="' + id + '"]') : null; sc.scrollTo({ top: el ? el.offsetTop : 0, behavior: this.state.reduce ? 'auto' : 'smooth' }); }; return { fit: (e) => { const root = e.currentTarget.closest('[data-desk]'); const sc = root && root.querySelector('.scr'); if (sc) sc.scrollTo({ top: 1556, behavior: this.state.reduce ? 'auto' : 'smooth' }); }, top: go(null), work: go('work'), lab: go('lab'), about: go('about'), contact: go('contact') }; })(),
+quotes: [ { text: 'Add a line from a former manager: what changed because Ashlyn was there.', who: 'Name · Role, Company', color: C.terra }, { text: 'Add a line from an engineer or designer: what it was like to build with her.', who: 'Name · Role, Company', color: C.ochre }, { text: 'Add a line from a customer or founder you advised.', who: 'Name · Role, Company', color: C.sage } ],
+stepLabel: p < 0.28 ? '01 / the keyboard' : (p < 0.7 ? '02 / on a call' : '03 / the work'),
+progW: (p * 100).toFixed(1) + '%',
+roles: Object.keys(R).map((k) => ({ label: R[k].label, head: R[k].head, color: R[k].color, pick: () => this.swap({ role: k, copied: false }) })),
+tabs: [null].concat(Object.keys(R)).map((k, i) => { const on = (this.state.role || null) === k; return { delay: i * 45 + 'ms', label: k ? R[k].label : 'Overview', sel: on ? 'true' : 'false', fg: on ? t.text : t.muted, under: on ? (k ? R[k].color : t.text2) : 'transparent', pick: () => { if (!on) this.swap({ role: k, copied: false }); } }; }),
+work: base.map((w) => { const on = !sel || sel.hi.indexOf(w.name) >= 0; return Object.assign({}, w, { title: w.role.split(' · ')[0], years: w.role.split(' · ')[1], op: on ? 1 : 0.3, dot: on ? (sel ? sel.color : w.c) : t.line2, open: () => { if (CASEOF[w.name]) openCase(CASEOF[w.name]); }, cursor: CASEOF[w.name] ? 'pointer' : 'default', caseHint: CASEOF[w.name] ? '  · case study →' : '' }); }),
+proofs: ((ps) => { if (!sel) return ps; const on = ps.filter((x) => sel.proof.indexOf(x.n) >= 0), off = ps.filter((x) => sel.proof.indexOf(x.n) < 0); return on.concat(off); })([
+{ n: '40%', what: 'of customers adopted AI chat within one quarter', where: 'Freshpaint', color: C.terra },
+{ n: '6x', what: 'Email revenue in a year, 4x in the first six months', where: 'OneSignal', color: C.ochre },
+{ n: '26x', what: 'revenue growth through product experimentation', where: 'Gig Wage', color: C.sage },
+{ n: '2→15', what: 'product and engineering team built in nine months', where: 'Forsyth Barr', color: C.rose },
+{ n: 'Exit', what: 'founded, grew to 15 people, acquired', where: 'Accreditron', color: t.text }
+]),
+cases: [
+{ open: (e) => { e.preventDefault(); openCase('freshpaint'); }, where: 'Freshpaint · AI Products', title: 'Making chat the product', color: C.terra, context: 'Hundreds of hours with healthcare marketers surfaced the same privacy, measurement and performance problems.', did: 'Led the shift to AI chat as the main interface: an AI that analyzes marketing data, recommends, and runs agents to act on it.', result: '40% customer adoption in one quarter, and millions in retained accounts.' },
+{ open: (e) => { e.preventDefault(); openCase('onesignal'); }, where: 'OneSignal · Email', title: 'Turning a new channel into a growth driver', color: C.ochre, context: 'Email was an emerging product on a platform sending 12B messages a day, mostly push.', did: 'Set priorities across four engineering teams and launched onboarding, deliverability and platform capabilities.', result: '4x revenue in six months, 6x within a year.' },
+{ open: (e) => { e.preventDefault(); openCase('accreditron'); }, where: 'Accreditron · Founder', title: 'From first interview to acquisition', color: C.sage, context: 'GovTech and social-sector organizations with complex, many-stakeholder needs.', did: 'Ran hundreds of customer interviews, built a team of up to 15, and won government, enterprise and nonprofit contracts.', result: 'Recurring revenue, then an acquisition.' }
+],
+lab: [
+{ kind: 'App', name: 'Nowthen', line: 'A health habit tracker for routines, protocols and wellbeing data.', link: 'nowthenapp.com', href: 'https://nowthenapp.com', color: C.terra },
+{ kind: 'Calculator', name: 'When Can I Quit My Job', line: 'A financial-independence calculator that makes retirement math approachable.', link: 'whencaniquitmyjob.com', href: 'https://whencaniquitmyjob.com', color: C.terra },
+{ kind: 'AI pipeline', name: 'French vocab, daily', line: 'Writes, renders and posts a French vocab video to TikTok every day, on its own.', link: 'TikTok', href: '#', color: C.terra },
+{ kind: 'App', name: 'Minimum Viable Ceremonies', line: 'An app for designing better team rituals, built around a deck of ceremony cards.', link: 'minimal.cards', href: 'https://minimal.cards', color: C.sage },
+{ kind: 'Writing', name: 'Product Handbooks', line: 'Wrote shared playbooks for building good digital products.', link: 'Handbooks', href: '#', color: C.sage },
+{ kind: 'Mentoring', name: 'COLAB Cohorts', line: 'Mentored 100+ product managers through cohort-based training, with a 9+ NPS.', link: 'colabcohorts.com', href: 'https://colabcohorts.com', color: C.sage },
+{ kind: 'Editing', name: 'Aligned', line: 'Reviewed and edited “Aligned: Stakeholder Management for Product Leaders”; named in the thanks.', link: 'Book', href: '#', color: C.rose }
+],
+keys: [
+{ label: 'Strategy', line: 'Find the problem worth solving and the bet worth making.', glow: C.terra + '80' },
+{ label: 'Commercial', line: 'Tie every roadmap to how the business wins.', glow: C.ochre + '80' },
+{ label: 'Design', line: 'Care about the details people feel.', glow: C.rose + '80' },
+{ label: 'Build', line: 'Prototype and ship with AI tools, not just write the spec.', glow: C.sage + '80' }
+]
+};
+}
+}
+</script>
+</body>
+</html>
