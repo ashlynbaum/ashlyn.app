@@ -111,7 +111,7 @@ export function HomeClient() {
         : desktopMotion(progress, reduce, site.ui.steps);
 
       if (topImgRef.current) {
-        topImgRef.current.style.transform = `translateY(${m.topShift}px) scale(${m.topScale})`;
+        topImgRef.current.style.transform = `translate(${m.topX}px, ${m.topY}px) scale(${m.topScale})`;
         topImgRef.current.style.opacity = String(m.topOpacity);
       }
       if (frontWrapRef.current) {

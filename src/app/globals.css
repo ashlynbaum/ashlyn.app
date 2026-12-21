@@ -134,10 +134,10 @@ button, input {
   pointer-events: none;
 }
 
-.photo-top-desktop { left: -80px; width: 1600px; height: 900px; filter: brightness(0.62); transform-origin: 50% 0%; }
-.photo-front-desktop { left: -80px; width: 1600px; height: 900px; transform-origin: 517.3px 275.6px; }
-.photo-top-mobile { left: -218px; width: 1500px; height: 844px; max-width: none; filter: brightness(0.62); transform-origin: 13% 0%; }
-.photo-front-mobile { left: -283px; width: 1500px; height: 844px; transform-origin: 485px 258.5px; }
+.photo-top-desktop { left: -80px; width: 1600px; height: 900px; filter: brightness(0.62); transform-origin: 50% 42%; will-change: transform, opacity; }
+.photo-front-desktop { left: -80px; width: 1600px; height: 900px; transform-origin: 517.3px 275.6px; will-change: transform, opacity; }
+.photo-top-mobile { left: -218px; width: 1500px; height: 844px; max-width: none; filter: brightness(0.62); transform-origin: 42% 46%; will-change: transform, opacity; }
+.photo-front-mobile { left: -283px; width: 1500px; height: 844px; transform-origin: 485px 258.5px; will-change: transform, opacity; }
 
 .front-img { width: 100%; height: 100%; display: block; filter: brightness(0.92); }
 

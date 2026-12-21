@@ -27,9 +27,10 @@ All content lives in `content/site.json`. Exact styles live in `reference/design
 | Value | Formula | Drives |
 |---|---|---|
 | `h` | `sm(.10, .22)` | Hero text fades out (`opacity 1-h`, `translateY(-60h)`) |
-| `t1` | `sm(.08, .45)` | Top-down photo slides down (`translateY(620·t1) scale(1+.1·t1)`, origin top center) |
-| `aO` | `1 - sm(.28, .45)` | Top-down photo opacity |
-| `t2` | `sm(.22, .45)` | Front photo comes in: opacity `t2`, blur `(1-t2)·10px`, rises from `+520px` |
+| `t1` | `sm(0, .44)` | First frame camera pan: top-down photo drifts and eases scale while it stays on screen |
+| `aO` | `1 - sm(.28, .48)` | Top-down photo opacity |
+| `t2` | `sm(.18, .50)` | Last frame pans in from above as the camera tilts up: front photo opacity, light blur, and a matching move into the desk view |
+| `t2b` | `sm(.48, .66)` | Last frame keeps panning, drifting down and easing in, until the push begins |
 | `t3` | `sm(.66, .95)` | Camera push into the monitor (below) |
 | `workO` | `sm(.72, .84)` | Fit section inside the monitor fades in |
 | `dimO` | `sm(.84, .95)` | A black layer over the front photo hides the room at the end |
@@ -39,7 +40,8 @@ All content lives in `content/site.json`. Exact styles live in `reference/design
 - **Top-down photo** (`desk-top.jpg`): 1600×900 at `left: -80px`, `object-fit: cover`, `brightness(.62)`.
 - **Front photo** (`desk-front.jpg`, screens already blacked out): 1600×900 at `left: -80px`, `brightness(.92)`.
   - `transform-origin: 517.3px 275.6px`.
-  - Transform: `translate(282.7·t3 px, 174.4·t3 − 520·(1−t2) px) scale(1 + 1.17·t3)`.
+  - Transform: `translate(42·(1−t2) − 28·t2b·(1−t3) + 282.7·t3 px, −72·(1−t2) + 18·t2b·(1−t3) + 174.4·t3 px) scale(1 + 0.16·(1−t2) + 0.1·t2b·(1−t3) + 1.17·t3)`.
+  - The first frame pans with `translate(-78·t1 px, 86·t1 px) scale(1 + 0.28·t1)`.
 - **Screens inside the front-photo layer** (so they move with it). Positions are percentages of the 1600×900 layer:
   - **Monitor:**
     - Position: `left 8.93%; top 7.41%; width 46.80%; height 46.43%`.
@@ -135,7 +137,8 @@ The section has two states.
 
 - **Stage:** progress = `scrollTop / 1556`.
   - Front layer `transform-origin: 485px 258.5px`.
-  - Transform: `translate(-7·t3 px, 163.5·t3 − 480·(1−t2) px) scale(1 + 0.6·t3)`.
+  - The same pan runs on mobile, with shorter travel: first frame `translate(-52·t1 px, 70·t1 px) scale(1 + 0.24·t1)`, last frame arriving from `-58px` and continuing a short pan before the push.
+  - Push transform: `translate(-7·t3 px, 163.5·t3 px) scale(1 + 0.6·t3)`, composed with the pan above.
   - Monitor content scale `0.4875`.
 - **Fit section:** at the end of the move, a native full-screen layer takes over with the fit section, rather than reading it through the monitor:
   - Intro as compact rows.
