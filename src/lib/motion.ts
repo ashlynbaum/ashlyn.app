@@ -25,11 +25,13 @@ function stepLabel(progress: number, steps: string[]) {
 
 export function desktopMotion(progress: number, reduce: boolean, steps: string[]): StageMotion {
   const hero = smoothstep(progress, 0.1, 0.22, reduce);
+  // Desk-Desktop.dc.html keeps monitor content at opacity 1 for the whole stage;
+  // the 0.72–0.84 ease only unlocks pointer-events.
   const settled = smoothstep(progress, 0.72, 0.84, reduce);
   return {
     heroOpacity: 1 - hero,
     heroShift: reduce ? 0 : -60 * hero,
-    workOpacity: settled,
+    workOpacity: 1,
     workInteractive: settled > 0.5,
     screenOpacity: 0,
     pipOpacity: smoothstep(progress, 0.9, 0.97, reduce),

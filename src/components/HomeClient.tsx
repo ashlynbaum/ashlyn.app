@@ -554,7 +554,7 @@ export function HomeClient() {
                   ref={workWrapRef}
                   inert={!stageFlags.workActive}
                   style={{
-                    opacity: 0,
+                    opacity: narrow ? 0 : 1,
                     pointerEvents: stageFlags.workActive ? "auto" : "none",
                     height: "100%",
                   }}
