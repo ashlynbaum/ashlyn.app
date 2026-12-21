@@ -172,7 +172,8 @@ button, input {
   position: absolute;
   inset: 0;
   background: var(--bg);
-  padding: 132px 188px 0;
+  /* The screen sits a little right of centre in the final shot, so the left inset is smaller to match the nav. */
+  padding: 132px 120px 0 80px;
 }
 
 .fit-inner h2 {
