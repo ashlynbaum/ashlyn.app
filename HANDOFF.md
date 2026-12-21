@@ -26,39 +26,22 @@ All content lives in `content/site.json`. Exact styles live in `reference/design
 
 | Value | Formula | Drives |
 |---|---|---|
-| `h` | `sm(.10, .22)` | Hero text fades out (`opacity 1-h`, `translateY(-60h)`) |
-| `t1` | `sm(0, .44)` | First frame camera pan: top-down photo drifts and eases scale while it stays on screen |
-| `aO` | `1 - sm(.28, .48)` | Top-down photo opacity |
-| `t2` | `sm(.18, .50)` | Last frame pans in from above as the camera tilts up: front photo opacity, light blur, and a matching move into the desk view |
-| `t2b` | `sm(.48, .66)` | Last frame keeps panning, drifting down and easing in, until the push begins |
-| `t3` | `sm(.66, .95)` | Camera push into the monitor (below) |
-| `workO` | `sm(.72, .84)` | Fit section inside the monitor fades in |
-| `dimO` | `sm(.84, .95)` | A black layer over the front photo hides the room at the end |
-| `pipO` | `sm(.90, .97)` | "Still on the call?" bubble appears; progress label fades |
+| `h` | `sm(.08, .20)` | Hero text fades out (`opacity 1-h`, `translateY(-60h)`) |
+| video time | tilt `0–7.3s` over `p 0–.40`, brief hold to `10.4s` by `p .48`, push into the monitor through `20s` by `p .94` | Scroll scrubs the camera move. The short hold is a small part of the stage; the last 6% holds the close-up. |
+| settled | `sm(.94, .98)` | Fit section inside the monitor becomes interactive after the push |
+| `pipO` | `sm(.97, 1)` | "Still on the call?" bubble appears; progress label fades |
 
 **Layers**, all inside the stage:
-- **Top-down photo** (`desk-top.jpg`): 1600×900 at `left: -80px`, `object-fit: cover`, `brightness(.62)`.
-- **Front photo** (`desk-front.jpg`, screens already blacked out): 1600×900 at `left: -80px`, `brightness(.92)`.
-  - `transform-origin: 517.3px 275.6px`.
-  - Transform: `translate(42·(1−t2) − 28·t2b·(1−t3) + 282.7·t3 px, −72·(1−t2) + 18·t2b·(1−t3) + 174.4·t3 px) scale(1 + 0.16·(1−t2) + 0.1·t2b·(1−t3) + 1.17·t3)`.
-  - The first frame pans with `translate(-78·t1 px, 86·t1 px) scale(1 + 0.28·t1)`.
-- **Screens inside the front-photo layer** (so they move with it). Positions are percentages of the 1600×900 layer:
-  - **Monitor:**
-    - Position: `left 8.93%; top 7.41%; width 46.80%; height 46.43%`.
-    - Clip: `clip-path: polygon(0% 0%, 99.52% 4.27%, 100% 98.58%, 0.32% 100%)`.
-    - Content: a 1440×804 page scaled `0.52` from the top-left, which renders the fit section.
-  - **Laptop:**
-    - Position: `left 62.95%; top 26.72%; width 23.21%; height 26.85%`, background `#050505`.
-    - Clip: `clip-path: polygon(4.81% 1.97%, 100% 0%, 98.40% 100%, 0% 96.06%)`.
-    - Content: an 860×560 video-call UI scaled `0.4319`.
+- **Camera video** (`desk-camera-pan.mp4`): silent, no audio track, the full 20s camera move. The shot tilts from overhead to the front desk, holds briefly, then pushes into the monitor. Desktop covers the 1440×900 frame (1600×900 at `left: -80px`). Mobile shows the full 16:9 frame, letterboxed in the 390×844 stage, so both screens stay visible.
+- **Screen overlays**, tracked to the monitor and laptop with a 4-point transform as the camera moves. The video's own screen content stays covered.
+  - **Monitor:** the fit section. Overlay box 720×402, content is the 1440×804 fit page scaled to that box.
+  - **Laptop:** the avatar call. Overlay box 430×280, content is the 860×560 call UI scaled to that box.
 - **Header:** sticky, with nav buttons that smooth-scroll to sections and a "Résumé ↓" link.
 - **Progress label:** bottom-right ("01 / the keyboard … scroll ↓").
 
 **After the stage:** Where I've worked → About → Case studies → (Testimonials, hidden) → The lab → Contact.
 
-**Upgrade path:** swap the two stills for a ~120-frame image sequence scrubbed by the same progress value. See `reference/screens/05-motion-spec.png`.
-
-## 3. Hero (over the top-down photo)
+## 3. Hero (over the opening desk frame)
 
 - **Text:** eyebrow, headline and accent word (`copy.hero`).
 - **Callout pill:** `heroCallouts.Now`, with a lime CTA that scrolls to the work.
@@ -135,11 +118,7 @@ The section has two states.
 
 ## 9. Mobile (390×844)
 
-- **Stage:** progress = `scrollTop / 1556`.
-  - Front layer `transform-origin: 485px 258.5px`.
-  - The same pan runs on mobile, with shorter travel: first frame `translate(-52·t1 px, 70·t1 px) scale(1 + 0.24·t1)`, last frame arriving from `-58px` and continuing a short pan before the push.
-  - Push transform: `translate(-7·t3 px, 163.5·t3 px) scale(1 + 0.6·t3)`, composed with the pan above.
-  - Monitor content scale `0.4875`.
+- **Stage:** progress = `scrollTop / 1556`. The same silent camera video is scrubbed by scroll. The full frame stays visible so the monitor and laptop can both carry overlays: fit section on the monitor, avatar call on the laptop.
 - **Fit section:** at the end of the move, a native full-screen layer takes over with the fit section, rather than reading it through the monitor:
   - Intro as compact rows.
   - Cards in 2 columns, name and "See the proof" only.
@@ -149,8 +128,9 @@ The section has two states.
 ## 10. Reduced motion and accessibility
 
 - **`prefers-reduced-motion: reduce`:**
-  - Every `sm()` becomes a hard cut at its midpoint, so the stage steps through three stills.
-  - No blur, no tab or card animation, no avatar motion or 3D.
+  - The stage shows the settled desk still (`desk-camera-pan.jpg`, the frame at 9s) with the screen overlays in place. Scroll does not scrub the video.
+  - Every `sm()` becomes a hard cut at its midpoint.
+  - No tab or card animation, no avatar motion or 3D.
 - **Accessibility:**
   - All photos need alt text (see the design source).
   - The canvas gets `aria-label`.

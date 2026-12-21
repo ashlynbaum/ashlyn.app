@@ -1,11 +1,27 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Avatar } from "@/components/Avatar";
 import { FitSection } from "@/components/FitSection";
+import {
+  LAPTOP_H,
+  LAPTOP_W,
+  MONITOR_H,
+  MONITOR_W,
+  PAN_END,
+  STILL_TIME,
+  desktopVideoBox,
+  mapQuad,
+  matrixForQuad,
+  mobileVideoBox,
+  panTime,
+  screensAt,
+  type Quad,
+  type VideoBox,
+} from "@/lib/deskTrack";
 import { desktopMotion, mobileMotion } from "@/lib/motion";
 import { forParam, site, splitRole, type FitRoleId } from "@/lib/site";
 
@@ -44,6 +60,41 @@ type StageFlags = {
   avatarShouldLoad: boolean;
   avatarPaused: boolean;
 };
+
+function mediaBox(media: HTMLElement | null, mobile: boolean): VideoBox {
+  if (media && media.offsetWidth > 0) {
+    return { left: media.offsetLeft, top: media.offsetTop, width: media.offsetWidth, height: media.offsetHeight };
+  }
+  return mobile ? mobileVideoBox() : desktopVideoBox();
+}
+
+function placeOverlay(el: HTMLElement | null, quad: Quad | null, box: VideoBox, width: number, height: number) {
+  if (!el) return;
+  if (!quad) {
+    el.style.visibility = "hidden";
+    return;
+  }
+  el.style.visibility = "visible";
+  el.style.transform = matrixForQuad(width, height, mapQuad(quad, box));
+}
+
+function placeScreens(
+  time: number,
+  mobile: boolean,
+  monitor: HTMLElement | null,
+  laptop: HTMLElement | null,
+  media: HTMLElement | null,
+) {
+  const box = mediaBox(media, mobile);
+  const screens = screensAt(time);
+  placeOverlay(monitor, screens.monitor, box, MONITOR_W, MONITOR_H);
+  placeOverlay(laptop, screens.laptop, box, LAPTOP_W, LAPTOP_H);
+}
+
+function overlayTransform(quad: Quad | null, box: VideoBox, width: number, height: number) {
+  if (!quad) return undefined;
+  return matrixForQuad(width, height, mapQuad(quad, box));
+}
 
 // Splits the trailing glyph (↵ ↗) off a key label so it can animate on hover.
 function KeyLabel({ label }: { label: string }) {
@@ -84,10 +135,12 @@ export function HomeClient() {
   });
 
   const stageRef = useRef<HTMLDivElement>(null);
+  const frameRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const stillRef = useRef<HTMLImageElement>(null);
+  const monitorRef = useRef<HTMLDivElement>(null);
+  const laptopRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef(0);
-  const topImgRef = useRef<HTMLImageElement>(null);
-  const frontWrapRef = useRef<HTMLDivElement>(null);
-  const dimRef = useRef<HTMLDivElement>(null);
   const workWrapRef = useRef<HTMLDivElement>(null);
   const fitScreenRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLDivElement>(null);
@@ -110,18 +163,13 @@ export function HomeClient() {
         ? mobileMotion(progress, reduce, site.ui.steps)
         : desktopMotion(progress, reduce, site.ui.steps);
 
-      if (topImgRef.current) {
-        topImgRef.current.style.transform = `translate(${m.topX}px, ${m.topY}px) scale(${m.topScale})`;
-        topImgRef.current.style.opacity = String(m.topOpacity);
+      const video = videoRef.current;
+      const duration = video && Number.isFinite(video.duration) && video.duration > 0 ? video.duration : PAN_END;
+      const time = panTime(progress, reduce, duration);
+      if (video && !reduce && video.readyState >= 1 && Math.abs(video.currentTime - time) > 0.02) {
+        video.currentTime = time;
       }
-      if (frontWrapRef.current) {
-        frontWrapRef.current.style.opacity = String(m.frontOpacity);
-        frontWrapRef.current.style.filter = m.frontBlur ? `blur(${m.frontBlur.toFixed(2)}px)` : "none";
-        frontWrapRef.current.style.transform = `translate(${m.frontX}px, ${m.frontY}px) scale(${m.frontScale})`;
-      }
-      if (dimRef.current) {
-        dimRef.current.style.opacity = String(m.dimOpacity);
-      }
+      placeScreens(time, mobile, monitorRef.current, laptopRef.current, video ?? stillRef.current);
       if (workWrapRef.current) {
         workWrapRef.current.style.opacity = String(m.workOpacity);
       }
@@ -149,7 +197,7 @@ export function HomeClient() {
       const workActive = m.workInteractive;
       const screenActive = m.screenOpacity > 0.5;
       const pipActive = m.pipOpacity > 0.5;
-      const avatarPaused = mobile || reduce || m.frontOpacity < 0.02 || m.dimOpacity > 0.98 || progress >= 1;
+      const avatarPaused = mobile || reduce || progress >= 1;
 
       setStageFlags((prev) => {
         const avatarShouldLoad = prev.avatarShouldLoad || (!mobile && !reduce && progress > 0.04);
@@ -184,6 +232,10 @@ export function HomeClient() {
     window.addEventListener("resize", fit);
     return () => window.removeEventListener("resize", fit);
   }, [mobile]);
+
+  useLayoutEffect(() => {
+    applyMotion(progressRef.current);
+  }, [applyMotion, mobile, reduce, scale]);
 
   useEffect(() => {
     applyMotion(progressRef.current);
@@ -382,6 +434,7 @@ export function HomeClient() {
       <div className="stage-scroll" ref={stageRef} style={{ height: stageHeight }}>
         <div className="stage">
           <div
+            ref={frameRef}
             className={mobile ? "frame frame-mobile" : "frame frame-desktop"}
             style={
               {
@@ -391,112 +444,131 @@ export function HomeClient() {
               } as React.CSSProperties
             }
           >
-            <img
-              ref={topImgRef}
-              className={mobile ? "photo-top photo-top-mobile" : "photo-top photo-top-desktop"}
-              src="/assets/desk-top.jpg"
-              alt={mobile ? site.ui.deskTopAltMobile : site.ui.deskTopAlt}
-              width={1344}
-              height={756}
-              fetchPriority="high"
-              decoding="async"
-            />
-
-            <div
-              ref={frontWrapRef}
-              className={mobile ? "photo-front photo-front-mobile" : "photo-front photo-front-desktop"}
-              style={{ opacity: 0 }}
-            >
+            {reduce ? (
               <img
-                className="front-img"
-                src="/assets/desk-front.jpg"
+                ref={stillRef}
+                className="desk-video"
+                src="/assets/desk-camera-pan.jpg"
                 alt={site.ui.deskFrontAlt}
-                width={1344}
-                height={756}
-                fetchPriority="high"
+                width={640}
+                height={360}
                 decoding="async"
               />
-              {!mobile && <div ref={dimRef} className="dim" aria-hidden="true" style={{ opacity: 0 }} />}
+            ) : (
+              <video
+                ref={videoRef}
+                className="desk-video"
+                src="/assets/desk-camera-pan.mp4"
+                muted
+                playsInline
+                preload="auto"
+                disablePictureInPicture
+                aria-label={site.ui.deskFrontAlt}
+                onLoadedMetadata={() => applyMotion(progressRef.current)}
+              />
+            )}
 
-              <div className="monitor">
-                {mobile ? (
-                  <div className="mobile-call" style={{ transform: "scale(0.4875)" }}>
-                    <div className="mobile-call-tile">
-                      <img
-                        className={reduce ? undefined : "avbob"}
-                        src="/assets/avatar-fallback.png"
-                        alt={site.ui.avatarAlt}
-                        width={1200}
-                        height={1200}
-                        decoding="async"
-                      />
-                      <div className="name-tag">{site.ui.brand}</div>
-                    </div>
-                    <div className="call-controls">
-                      <a className="book" href={site.ui.bookCallHref}>
-                        {site.ui.bookCall}
-                      </a>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="fit-page" style={{ transform: "scale(0.52)" }}>
-                    <div
-                      ref={workWrapRef}
-                      inert={!stageFlags.workActive}
-                      style={{
-                        opacity: 1,
-                        pointerEvents: stageFlags.workActive ? "auto" : "none",
-                        height: "100%",
-                      }}
-                    >
-                      <FitSection role={role} fading={fading} copied={copied} onPick={pickRole} onCopy={copyLink} />
-                    </div>
-                  </div>
-                )}
+            <div
+              ref={monitorRef}
+              className="screen-overlay monitor-overlay"
+              style={{
+                width: MONITOR_W,
+                height: MONITOR_H,
+                visibility: screensAt(reduce ? STILL_TIME : 0).monitor ? "visible" : "hidden",
+                transform: overlayTransform(
+                  screensAt(reduce ? STILL_TIME : 0).monitor,
+                  mobile ? mobileVideoBox() : desktopVideoBox(),
+                  MONITOR_W,
+                  MONITOR_H,
+                ),
+              }}
+            >
+              <div className="fit-page" style={{ transform: `scale(${MONITOR_W / 1440})` }}>
+                <div
+                  ref={workWrapRef}
+                  inert={!stageFlags.workActive}
+                  style={{
+                    opacity: 1,
+                    pointerEvents: stageFlags.workActive ? "auto" : "none",
+                    height: "100%",
+                  }}
+                >
+                  <FitSection
+                    compact={mobile}
+                    role={role}
+                    fading={fading}
+                    copied={copied}
+                    onPick={pickRole}
+                    onCopy={copyLink}
+                  />
+                </div>
               </div>
+            </div>
 
-              {!mobile && (
-                <div className="laptop">
-                  <div className="call" style={{ transform: "scale(0.4319)" }}>
-                    <div className="call-bar">
-                      <span>{site.ui.laptopChrome}</span>
-                      <span>
-                        <span className="live" />
-                        {site.ui.laptopTimer}
-                      </span>
-                    </div>
-                    <div className="call-tile">
-                      <Avatar
-                        reduce={reduce}
-                        shouldLoad={stageFlags.avatarShouldLoad}
-                        paused={stageFlags.avatarPaused}
-                      />
-                      <div className="you">{site.ui.you}</div>
-                      <div className="name-tag">
-                        {site.ui.brand}{" "}
-                        <span>· {site.copy.laptopCall.nameTag.split(" · ").slice(1).join(" · ")}</span>
-                      </div>
-                    </div>
-                    <div className="call-controls" inert={stageFlags.workActive}>
-                      <span className="ctrl" aria-hidden="true">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FAFAFA" strokeWidth="1.8" strokeLinecap="round">
-                          <rect x="9" y="3" width="6" height="11" rx="3" />
-                          <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
-                        </svg>
-                      </span>
-                      <span className="ctrl" aria-hidden="true">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FAFAFA" strokeWidth="1.8" strokeLinejoin="round">
-                          <rect x="3" y="6" width="13" height="12" rx="2" />
-                          <path d="M16 10l5-3v10l-5-3z" />
-                        </svg>
-                      </span>
-                      <a className="book" href={site.ui.bookCallHref}>
-                        {site.ui.bookCall}
-                      </a>
-                    </div>
+            <div
+              ref={laptopRef}
+              className="screen-overlay laptop-overlay"
+              style={{
+                width: LAPTOP_W,
+                height: LAPTOP_H,
+                visibility: screensAt(reduce ? STILL_TIME : 0).laptop ? "visible" : "hidden",
+                transform: overlayTransform(
+                  screensAt(reduce ? STILL_TIME : 0).laptop,
+                  mobile ? mobileVideoBox() : desktopVideoBox(),
+                  LAPTOP_W,
+                  LAPTOP_H,
+                ),
+              }}
+            >
+              <div className="call" style={{ transform: `scale(${LAPTOP_W / 860})` }}>
+                <div className="call-bar">
+                  <span>{site.ui.laptopChrome}</span>
+                  <span>
+                    <span className="live" />
+                    {site.ui.laptopTimer}
+                  </span>
+                </div>
+                <div className="call-tile">
+                  {mobile ? (
+                    <img
+                      className={reduce ? "call-fallback" : "call-fallback avbob"}
+                      src="/assets/avatar-fallback.png"
+                      alt={site.ui.avatarAlt}
+                      width={1200}
+                      height={1200}
+                      decoding="async"
+                    />
+                  ) : (
+                    <Avatar
+                      reduce={reduce}
+                      shouldLoad={stageFlags.avatarShouldLoad}
+                      paused={stageFlags.avatarPaused}
+                    />
+                  )}
+                  <div className="you">{site.ui.you}</div>
+                  <div className="name-tag">
+                    {site.ui.brand}{" "}
+                    <span>· {site.copy.laptopCall.nameTag.split(" · ").slice(1).join(" · ")}</span>
                   </div>
                 </div>
-              )}
+                <div className="call-controls" inert={stageFlags.workActive}>
+                  <span className="ctrl" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FAFAFA" strokeWidth="1.8" strokeLinecap="round">
+                      <rect x="9" y="3" width="6" height="11" rx="3" />
+                      <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
+                    </svg>
+                  </span>
+                  <span className="ctrl" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FAFAFA" strokeWidth="1.8" strokeLinejoin="round">
+                      <rect x="3" y="6" width="13" height="12" rx="2" />
+                      <path d="M16 10l5-3v10l-5-3z" />
+                    </svg>
+                  </span>
+                  <a className="book" href={site.ui.bookCallHref}>
+                    {site.ui.bookCall}
+                  </a>
+                </div>
+              </div>
             </div>
 
             {mobile && (

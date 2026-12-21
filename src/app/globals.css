@@ -122,46 +122,46 @@ button, input {
   left: 50%;
   top: 50%;
   transform-origin: center center;
+  overflow: hidden;
+  background: #050505;
 }
 
 .frame-desktop { width: 1440px; height: 900px; }
 .frame-mobile { width: 390px; height: 844px; }
 
-.photo-top, .photo-front {
+.desk-video {
   position: absolute;
-  top: 0;
-  object-fit: cover;
+  display: block;
+  object-fit: fill;
   pointer-events: none;
-}
-
-.photo-top-desktop { left: -80px; width: 1600px; height: 900px; filter: brightness(0.62); transform-origin: 50% 42%; will-change: transform, opacity; }
-.photo-front-desktop { left: -80px; width: 1600px; height: 900px; transform-origin: 517.3px 275.6px; will-change: transform, opacity; }
-.photo-top-mobile { left: -218px; width: 1500px; height: 844px; max-width: none; filter: brightness(0.62); transform-origin: 42% 46%; will-change: transform, opacity; }
-.photo-front-mobile { left: -283px; width: 1500px; height: 844px; transform-origin: 485px 258.5px; will-change: transform, opacity; }
-
-.front-img { width: 100%; height: 100%; display: block; filter: brightness(0.92); }
-
-.monitor {
-  position: absolute;
-  left: 8.93%;
-  top: 7.41%;
-  width: 46.8%;
-  height: 46.43%;
-  overflow: hidden;
-  background: var(--bg);
-  clip-path: polygon(0% 0%, 99.52% 4.27%, 100% 98.58%, 0.32% 100%);
-}
-
-.laptop {
-  position: absolute;
-  left: 62.95%;
-  top: 26.72%;
-  width: 23.21%;
-  height: 26.85%;
-  overflow: hidden;
   background: #050505;
-  clip-path: polygon(4.81% 1.97%, 100% 0%, 98.4% 100%, 0% 96.06%);
 }
+
+.frame-desktop .desk-video {
+  left: -80px;
+  top: 0;
+  width: 1600px;
+  height: 900px;
+}
+
+.frame-mobile .desk-video {
+  left: 0;
+  top: 312.375px;
+  width: 390px;
+  height: 219.375px;
+}
+
+.screen-overlay {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: hidden;
+  transform-origin: 0 0;
+  z-index: 2;
+}
+
+.monitor-overlay { background: var(--bg); }
+.laptop-overlay { background: #050505; }
 
 .dim {
   position: absolute;
@@ -498,6 +498,7 @@ button, input {
   top: 138px;
   text-align: center;
   pointer-events: none;
+  z-index: 3;
 }
 
 .eyebrow {
@@ -639,6 +640,7 @@ button, input {
 
 .progress {
   position: absolute;
+  z-index: 3;
   right: calc(120px + var(--crop-x, 0px));
   bottom: calc(40px + var(--crop-y, 0px));
   width: 220px;
@@ -1237,6 +1239,7 @@ button, input {
 .fit-screen {
   position: absolute;
   inset: 0;
+  z-index: 3;
   background: var(--bg);
   padding: 76px 20px 24px;
   overflow: auto;
