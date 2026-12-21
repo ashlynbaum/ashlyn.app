@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     url: "https://ashlyn.app",
     siteName: site.ui.metaTitle,
     type: "website",
-    images: [{ url: "/assets/desk-front.jpg", width: 1344, height: 756, alt: site.ui.deskFrontAlt }],
+    images: [{ url: "/assets/desk-front.jpg", width: 3840, height: 2160, alt: site.ui.deskFrontAlt }],
   },
   twitter: {
     card: "summary_large_image",
@@ -45,6 +45,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${schibsted.variable} ${martian.variable}`}>
+      <head>
+        <link rel="preload" as="image" href="/assets/desk-top.jpg" />
+        <link rel="preload" as="image" href="/assets/desk-front.jpg" />
+      </head>
       <body>{children}</body>
     </html>
   );

@@ -1,166 +1,156 @@
-export type Point = [number, number];
-export type Quad = [Point, Point, Point, Point];
+import corners from "../../content/screen-corners.json";
 
-export const VIDEO_W = 640;
-export const VIDEO_H = 360;
-/** End of the shipped clip. Scroll scrubs the whole camera move, including the push into the monitor. */
-export const PAN_END = 20;
-/** Settled front view, used as the reduced-motion still. Both screens are visible. */
-export const STILL_TIME = 9;
+export const VIDEO_W = 1920;
+export const VIDEO_H = 1080;
+export const FRAME_COUNT = 186;
+export const FPS = 24;
+export const LAST_FRAME = FRAME_COUNT - 1;
 
-export const MONITOR_W = 720;
-export const MONITOR_H = 402;
-export const LAPTOP_W = 430;
-export const LAPTOP_H = 280;
+export const MONITOR_W = 1440;
+export const MONITOR_H = 804;
+export const LAPTOP_W = 860;
+export const LAPTOP_H = 560;
 
-type ScreenKey = {
-  t: number;
-  monitor: Quad | null;
-  laptop: Quad | null;
+export const MCX = corners.mc[0];
+export const MCY = corners.mc[1];
+export const MONITOR_GLASS_W = corners.mw;
+export const MONITOR_GLASS_H = corners.mh;
+
+const MON = corners.mon.split(",").map(Number);
+const LAP = corners.lap.split(",").map(Number);
+
+export type StageKind = "desktop" | "tablet" | "phone";
+
+export type CameraLayout = {
+  kind: StageKind;
+  transform: string;
+  mon: string;
+  lap: string;
+  showLaptop: boolean;
 };
 
-// Corners are video pixels, order TL, TR, BR, BL. Quads sit slightly outside the glass so screen content cannot leak.
-const KEYS: ScreenKey[] = [
-  { t: 0, monitor: null, laptop: [[446, -6], [642, -6], [634, 58], [428, 66]] },
-  { t: 0.5, monitor: null, laptop: [[430, -6], [642, -6], [632, 68], [412, 76]] },
-  { t: 1, monitor: null, laptop: [[416, -6], [642, -6], [630, 74], [398, 82]] },
-  { t: 1.5, monitor: [[-4, -4], [70, -4], [62, 28], [-4, 32]], laptop: [[408, -6], [642, -6], [628, 82], [390, 90]] },
-  { t: 2, monitor: [[-4, -4], [208, -4], [192, 54], [-4, 58]], laptop: [[396, -6], [642, -6], [630, 90], [380, 98]] },
-  { t: 2.5, monitor: [[-4, -4], [310, -4], [294, 86], [-4, 92]], laptop: [[400, -6], [642, -6], [626, 112], [382, 120]] },
-  { t: 3, monitor: [[-4, -4], [384, -4], [370, 120], [-4, 126]], laptop: [[404, -6], [642, -6], [624, 132], [390, 140]] },
-  { t: 3.5, monitor: [[0, -4], [386, -4], [372, 142], [4, 148]], laptop: [[410, 4], [632, 0], [614, 150], [398, 156]] },
-  { t: 4, monitor: [[2, -2], [380, -2], [368, 164], [8, 170]], laptop: [[414, 16], [610, 12], [588, 170], [404, 176]] },
-  { t: 4.5, monitor: [[16, -2], [374, -2], [364, 180], [20, 186]], laptop: [[410, 42], [592, 36], [572, 182], [402, 188]] },
-  { t: 5, monitor: [[26, -2], [370, -2], [362, 192], [30, 196]], laptop: [[406, 64], [580, 60], [568, 194], [398, 198]] },
-  { t: 5.5, monitor: [[32, 4], [366, 2], [360, 196], [34, 200]], laptop: [[404, 74], [574, 70], [562, 196], [398, 200]] },
-  { t: 6, monitor: [[36, 8], [364, 6], [358, 198], [38, 202]], laptop: [[402, 80], [572, 76], [560, 198], [396, 202]] },
-  { t: 7, monitor: [[40, 14], [362, 12], [358, 202], [42, 206]], laptop: [[402, 86], [570, 82], [558, 200], [396, 204]] },
-  { t: 8, monitor: [[40, 16], [362, 14], [358, 204], [42, 208]], laptop: [[402, 86], [570, 82], [558, 200], [396, 204]] },
-  { t: 11, monitor: [[40, 16], [362, 14], [358, 204], [42, 208]], laptop: [[402, 86], [570, 82], [558, 200], [396, 204]] },
-  { t: 11.5, monitor: [[34, 12], [370, 10], [364, 210], [34, 214]], laptop: [[400, 84], [578, 80], [566, 206], [394, 210]] },
-  { t: 12, monitor: [[28, 8], [378, 6], [372, 214], [24, 218]], laptop: [[406, 82], [590, 78], [580, 210], [400, 214]] },
-  { t: 12.5, monitor: [[16, 2], [390, 0], [384, 224], [12, 228]], laptop: [[414, 80], [610, 76], [600, 214], [408, 218]] },
-  { t: 13, monitor: [[4, -2], [404, -2], [396, 232], [2, 236]], laptop: [[424, 78], [644, 74], [644, 220], [418, 224]] },
-  { t: 13.5, monitor: [[-2, -4], [428, -4], [420, 244], [-2, 248]], laptop: [[442, 78], [644, 74], [644, 228], [436, 232]] },
-  { t: 14, monitor: [[-4, -4], [450, -4], [442, 256], [-4, 260]], laptop: [[468, 80], [644, 76], [644, 240], [462, 244]] },
-  { t: 14.5, monitor: [[-4, -4], [478, -4], [470, 270], [-4, 274]], laptop: [[496, 84], [644, 80], [644, 255], [490, 260]] },
-  { t: 15, monitor: [[-4, -4], [508, -4], [500, 282], [-4, 288]], laptop: [[528, 88], [644, 84], [644, 270], [522, 274]] },
-  { t: 15.5, monitor: [[-4, -4], [534, -4], [526, 298], [-4, 304]], laptop: [[556, 92], [644, 88], [644, 280], [550, 284]] },
-  { t: 16, monitor: [[-4, -4], [560, -4], [552, 310], [-4, 316]], laptop: [[588, 96], [644, 92], [644, 290], [582, 294]] },
-  { t: 16.5, monitor: [[-4, -4], [586, -4], [580, 324], [-4, 330]], laptop: [[618, 148], [644, 144], [644, 268], [614, 272]] },
-  { t: 17, monitor: [[-4, -4], [612, -4], [606, 336], [-4, 342]], laptop: null },
-  { t: 18, monitor: [[-6, -6], [646, -6], [646, 366], [-6, 366]], laptop: null },
-  { t: 20, monitor: [[-6, -6], [646, -6], [646, 366], [-6, 366]], laptop: null },
-];
-
-function lerp(a: number, b: number, u: number) {
-  return a + (b - a) * u;
+export function stageKind(width: number, height: number): StageKind {
+  if (width >= 1024 && width > height) return "desktop";
+  if (width >= 600) return "tablet";
+  return "phone";
 }
 
-function lerpQuad(a: Quad, b: Quad, u: number): Quad {
-  return a.map((point, i) => [lerp(point[0], b[i][0], u), lerp(point[1], b[i][1], u)]) as Quad;
+export function scrollSpan(kind: StageKind) {
+  return kind === "desktop" ? 2500 : 1556;
 }
 
-function blendQuad(a: Quad | null, b: Quad | null, u: number): Quad | null {
-  if (a && b) return lerpQuad(a, b, u);
-  return u < 0.5 ? a : b;
+export function frameTime(frame: number) {
+  const f = Math.max(0, Math.min(LAST_FRAME, frame));
+  return (f + 0.5) / FPS;
 }
 
-export function screensAt(time: number): { monitor: Quad | null; laptop: Quad | null } {
-  const t = Math.max(0, Math.min(PAN_END, time));
-  if (t <= KEYS[0].t) return { monitor: KEYS[0].monitor, laptop: KEYS[0].laptop };
-  const last = KEYS[KEYS.length - 1];
-  if (t >= last.t) return { monitor: last.monitor, laptop: last.laptop };
-  for (let i = 0; i < KEYS.length - 1; i++) {
-    const a = KEYS[i];
-    const b = KEYS[i + 1];
-    if (t < a.t || t > b.t) continue;
-    const u = (t - a.t) / (b.t - a.t);
-    return { monitor: blendQuad(a.monitor, b.monitor, u), laptop: blendQuad(a.laptop, b.laptop, u) };
+/** Scroll progress to the video frame. Reduced motion holds frame 0, then the last frame. */
+export function frameOf(progress: number, reduce: boolean) {
+  if (reduce) return progress < 0.3 ? 0 : LAST_FRAME;
+  if (progress < 0.05) return 0;
+  const t = Math.max(0, Math.min(1, (progress - 0.05) / 0.45));
+  return Math.round(t * LAST_FRAME);
+}
+
+function smooth(progress: number, start: number, end: number, reduce: boolean) {
+  if (reduce) return progress >= (start + end) / 2 ? 1 : 0;
+  const t = Math.max(0, Math.min(1, (progress - start) / (end - start)));
+  return t * t * (3 - 2 * t);
+}
+
+function clamp(value: number, min: number, max: number) {
+  return Math.max(min, Math.min(max, value));
+}
+
+/** Maps a w×h rectangle onto the four corners stored for one frame. Same maths as quadM in the prototype. */
+export function quadM(tab: number[], frame: number, w: number, h: number) {
+  const o = frame * 8;
+  const x0 = tab[o];
+  const y0 = tab[o + 1];
+  const x1 = tab[o + 2];
+  const y1 = tab[o + 3];
+  const x2 = tab[o + 4];
+  const y2 = tab[o + 5];
+  const x3 = tab[o + 6];
+  const y3 = tab[o + 7];
+  const dx1 = x1 - x2;
+  const dx2 = x3 - x2;
+  const dy1 = y1 - y2;
+  const dy2 = y3 - y2;
+  const sx = x0 - x1 + x2 - x3;
+  const sy = y0 - y1 + y2 - y3;
+  const den = dx1 * dy2 - dx2 * dy1;
+  if (Math.abs(den) < 1e-6) return "scale(0)";
+  const g = (sx * dy2 - dx2 * sy) / den;
+  const hh = (dx1 * sy - sx * dy1) / den;
+  const a = x1 - x0 + g * x1;
+  const b = x3 - x0 + hh * x3;
+  const d = y1 - y0 + g * y1;
+  const e = y3 - y0 + hh * y3;
+  return `matrix3d(${[a / w, d / w, 0, g / w, b / h, e / h, 0, hh / h, 0, 0, 1, 0, x0, y0, 0, 1]
+    .map((value) => +value.toFixed(6))
+    .join(",")})`;
+}
+
+export function monitorMatrix(frame: number) {
+  return quadM(MON, frame, MONITOR_W, MONITOR_H);
+}
+
+export function laptopMatrix(frame: number) {
+  return quadM(LAP, frame, LAPTOP_W, LAPTOP_H);
+}
+
+export function cameraLayout(
+  width: number,
+  height: number,
+  progress: number,
+  frame: number,
+  reduce: boolean,
+): CameraLayout {
+  const kind = stageKind(width, height);
+  const scale = Math.max(width / VIDEO_W, height / VIDEO_H);
+  const pushStart = kind === "desktop" ? 0.62 : 0.66;
+  const pushEnd = kind === "desktop" ? 0.95 : 0.9;
+  const ez = smooth(progress, pushStart, pushEnd, reduce);
+
+  let fx = 0.5;
+  if (kind === "phone") fx = 0.28 + (0.325 - 0.28) * ez;
+  if (kind === "tablet") fx = 0.3 + (0.325 - 0.3) * ez;
+
+  const x = clamp(width / 2 - fx * VIDEO_W * scale, width - VIDEO_W * scale, 0);
+  const y = (height - VIDEO_H * scale) / 2;
+
+  let pzEnd = 1.6;
+  if (kind === "desktop") pzEnd = width / (MONITOR_GLASS_W * scale);
+  if (kind === "tablet") pzEnd = (1.1 * width) / (MONITOR_GLASS_W * scale);
+  const pz = 1 + ez * (pzEnd - 1);
+
+  let px = 0;
+  let py = 0;
+  if (kind === "desktop") {
+    px = ez * (width / 2 - (x + MCX * scale));
+    py = ez * (height / 2 + 40 - (y + MCY * scale));
   }
-  return { monitor: last.monitor, laptop: last.laptop };
+
+  return {
+    kind,
+    transform: `translate(${(x + px).toFixed(2)}px, ${(y + py).toFixed(2)}px) scale(${scale.toFixed(5)}) translate(${MCX}px, ${MCY}px) scale(${pz.toFixed(4)}) translate(${-MCX}px, ${-MCY}px)`,
+    mon: monitorMatrix(frame),
+    lap: laptopMatrix(frame),
+    showLaptop: kind === "desktop",
+  };
 }
 
-/**
- * Scroll follows the clip's own timing.
- * 0–.40 tilts from overhead to the front view (0–7.3s).
- * .40–.48 holds that view briefly (7.3–10.4s).
- * .48–.94 pushes into the monitor (10.4–20s).
- * The last 6% of the stage holds the close-up.
- */
-export function panTime(progress: number, reduce: boolean, duration = PAN_END) {
-  if (reduce) return Math.min(STILL_TIME, duration);
-  const end = Math.min(PAN_END, duration);
-  const p = Math.max(0, Math.min(1, progress));
-  const tiltEnd = Math.min(7.3, end);
-  const holdEnd = Math.min(10.4, end);
-  if (p <= 0.4) return (p / 0.4) * tiltEnd;
-  if (p <= 0.48) return tiltEnd + ((p - 0.4) / 0.08) * (holdEnd - tiltEnd);
-  if (p <= 0.94) return holdEnd + ((p - 0.48) / 0.46) * (end - holdEnd);
-  return end;
+export function videoBrightness(progress: number, reduce: boolean) {
+  return 0.62 + 0.3 * smooth(progress, 0.2, 0.5, reduce);
 }
 
-export type VideoBox = { left: number; top: number; width: number; height: number };
-
-export function desktopVideoBox(): VideoBox {
-  return { left: -80, top: 0, width: 1600, height: 900 };
+export function stillOpacity(progress: number, reduce: boolean) {
+  if (reduce) return progress < 0.3 ? 0 : 1;
+  return progress >= 0.5 ? 1 : 0;
 }
 
-export function mobileVideoBox(): VideoBox {
-  const width = 390;
-  const height = (390 * VIDEO_H) / VIDEO_W;
-  return { left: 0, top: (844 - height) / 2, width, height };
-}
-
-export function mapQuad(quad: Quad, box: VideoBox): Quad {
-  const sx = box.width / VIDEO_W;
-  const sy = box.height / VIDEO_H;
-  return quad.map(([x, y]) => [box.left + x * sx, box.top + y * sy]) as Quad;
-}
-
-/** CSS matrix3d that maps the overlay rectangle onto a screen quad. */
-export function matrixForQuad(width: number, height: number, quad: Quad) {
-  const src: Quad = [
-    [0, 0],
-    [width, 0],
-    [width, height],
-    [0, height],
-  ];
-  const h = homography(src, quad);
-  return `matrix3d(${h[0]}, ${h[3]}, 0, ${h[6]}, ${h[1]}, ${h[4]}, 0, ${h[7]}, 0, 0, 1, 0, ${h[2]}, ${h[5]}, 0, ${h[8]})`;
-}
-
-function homography(src: Quad, dst: Quad) {
-  const a: number[][] = [];
-  const b: number[] = [];
-  for (let i = 0; i < 4; i++) {
-    const [x, y] = src[i];
-    const [u, v] = dst[i];
-    a.push([x, y, 1, 0, 0, 0, -u * x, -u * y]);
-    b.push(u);
-    a.push([0, 0, 0, x, y, 1, -v * x, -v * y]);
-    b.push(v);
-  }
-  const h = solve(a, b);
-  return [...h, 1];
-}
-
-function solve(matrix: number[][], rhs: number[]) {
-  const n = rhs.length;
-  const m = matrix.map((row, i) => [...row, rhs[i]]);
-  for (let col = 0; col < n; col++) {
-    let pivot = col;
-    for (let row = col + 1; row < n; row++) {
-      if (Math.abs(m[row][col]) > Math.abs(m[pivot][col])) pivot = row;
-    }
-    [m[col], m[pivot]] = [m[pivot], m[col]];
-    const div = m[col][col] || 1e-12;
-    for (let j = col; j <= n; j++) m[col][j] /= div;
-    for (let row = 0; row < n; row++) {
-      if (row === col) continue;
-      const factor = m[row][col];
-      for (let j = col; j <= n; j++) m[row][j] -= factor * m[col][j];
-    }
-  }
-  return m.map((row) => row[n]);
+export function roomDim(progress: number, reduce: boolean, kind: StageKind) {
+  if (kind !== "desktop") return 0;
+  return smooth(progress, 0.8, 0.93, reduce);
 }

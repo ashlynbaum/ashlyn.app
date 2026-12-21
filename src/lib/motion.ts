@@ -24,27 +24,28 @@ function stepLabel(progress: number, steps: string[]) {
 }
 
 export function desktopMotion(progress: number, reduce: boolean, steps: string[]): StageMotion {
-  const hero = smoothstep(progress, 0.08, 0.2, reduce);
-  const settled = smoothstep(progress, 0.94, 0.98, reduce);
+  const hero = smoothstep(progress, 0.1, 0.22, reduce);
+  const settled = smoothstep(progress, 0.72, 0.84, reduce);
   return {
     heroOpacity: 1 - hero,
     heroShift: reduce ? 0 : -60 * hero,
-    workOpacity: 1,
+    workOpacity: settled,
     workInteractive: settled > 0.5,
     screenOpacity: 0,
-    pipOpacity: smoothstep(progress, 0.97, 1, reduce),
+    pipOpacity: smoothstep(progress, 0.9, 0.97, reduce),
     stepLabel: stepLabel(progress, steps),
   };
 }
 
 export function mobileMotion(progress: number, reduce: boolean, steps: string[]): StageMotion {
-  const hero = smoothstep(progress, 0.08, 0.2, reduce);
+  const hero = smoothstep(progress, 0.1, 0.22, reduce);
+  const screen = smoothstep(progress, 0.9, 0.98, reduce);
   return {
     heroOpacity: 1 - hero,
     heroShift: reduce ? 0 : -40 * hero,
-    workOpacity: 1,
+    workOpacity: 0,
     workInteractive: false,
-    screenOpacity: smoothstep(progress, 0.94, 0.99, reduce),
+    screenOpacity: screen,
     pipOpacity: smoothstep(progress, 0.97, 1, reduce),
     stepLabel: stepLabel(progress, steps),
   };

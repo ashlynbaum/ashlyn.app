@@ -11,25 +11,22 @@ import {
   LAPTOP_W,
   MONITOR_H,
   MONITOR_W,
-  PAN_END,
-  STILL_TIME,
-  desktopVideoBox,
-  mapQuad,
-  matrixForQuad,
-  mobileVideoBox,
-  panTime,
-  screensAt,
-  type Quad,
-  type VideoBox,
+  cameraLayout,
+  frameOf,
+  frameTime,
+  roomDim,
+  scrollSpan as spanFor,
+  stageKind,
+  stillOpacity,
+  videoBrightness,
 } from "@/lib/deskTrack";
 import { desktopMotion, mobileMotion } from "@/lib/motion";
 import { forParam, site, splitRole, type FitRoleId } from "@/lib/site";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const DESKTOP_SCROLL = 2500;
-const MOBILE_SCROLL = 1556;
 const DESKTOP_SKIP = 2450;
+const MOBILE_SKIP = 1556;
 
 function subscribeSearch(onStoreChange: () => void) {
   window.addEventListener("popstate", onStoreChange);
@@ -61,41 +58,16 @@ type StageFlags = {
   avatarPaused: boolean;
 };
 
-function mediaBox(media: HTMLElement | null, mobile: boolean): VideoBox {
-  if (media && media.offsetWidth > 0) {
-    return { left: media.offsetLeft, top: media.offsetTop, width: media.offsetWidth, height: media.offsetHeight };
+function seekVideo(video: HTMLVideoElement, time: number, seeking: { current: boolean }, want: { current: number }) {
+  want.current = time;
+  if (seeking.current) return;
+  seeking.current = true;
+  try {
+    video.currentTime = time;
+  } catch {
+    seeking.current = false;
   }
-  return mobile ? mobileVideoBox() : desktopVideoBox();
 }
-
-function placeOverlay(el: HTMLElement | null, quad: Quad | null, box: VideoBox, width: number, height: number) {
-  if (!el) return;
-  if (!quad) {
-    el.style.visibility = "hidden";
-    return;
-  }
-  el.style.visibility = "visible";
-  el.style.transform = matrixForQuad(width, height, mapQuad(quad, box));
-}
-
-function placeScreens(
-  time: number,
-  mobile: boolean,
-  monitor: HTMLElement | null,
-  laptop: HTMLElement | null,
-  media: HTMLElement | null,
-) {
-  const box = mediaBox(media, mobile);
-  const screens = screensAt(time);
-  placeOverlay(monitor, screens.monitor, box, MONITOR_W, MONITOR_H);
-  placeOverlay(laptop, screens.laptop, box, LAPTOP_W, LAPTOP_H);
-}
-
-function overlayTransform(quad: Quad | null, box: VideoBox, width: number, height: number) {
-  if (!quad) return undefined;
-  return matrixForQuad(width, height, mapQuad(quad, box));
-}
-
 // Splits the trailing glyph (↵ ↗) off a key label so it can animate on hover.
 function KeyLabel({ label }: { label: string }) {
   const i = label.lastIndexOf(" ");
@@ -113,9 +85,7 @@ function KeyLabel({ label }: { label: string }) {
 export function HomeClient() {
   const mobile = useMedia("(max-width: 767px)");
   const reduce = useMedia("(prefers-reduced-motion: reduce)");
-  const [scale, setScale] = useState(1);
-  // How much of the cover-scaled frame is cut off each side, in frame px.
-  const [crop, setCrop] = useState({ x: 0, y: 0 });
+  const [view, setView] = useState({ w: 1440, h: 900 });
   const urlRole = useSyncExternalStore(subscribeSearch, readSearchRole, () => null);
   const [picked, setPicked] = useState<FitRoleId | null | undefined>(undefined);
   const role = picked === undefined ? urlRole : picked;
@@ -135,11 +105,15 @@ export function HomeClient() {
   });
 
   const stageRef = useRef<HTMLDivElement>(null);
-  const frameRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const stillRef = useRef<HTMLImageElement>(null);
   const monitorRef = useRef<HTMLDivElement>(null);
   const laptopRef = useRef<HTMLDivElement>(null);
+  const camRef = useRef<HTMLDivElement>(null);
+  const dimRef = useRef<HTMLDivElement>(null);
+  const shownFrame = useRef(0);
+  const seeking = useRef(false);
+  const wantTime = useRef(frameTime(0));
   const progressRef = useRef(0);
   const workWrapRef = useRef<HTMLDivElement>(null);
   const fitScreenRef = useRef<HTMLDivElement>(null);
@@ -154,22 +128,45 @@ export function HomeClient() {
   const fadeTimer = useRef<number | null>(null);
   const copyTimer = useRef<number | null>(null);
 
-  const scrollSpan = mobile ? MOBILE_SCROLL : DESKTOP_SCROLL;
+  const kind = stageKind(view.w, view.h);
+  const scrollSpan = spanFor(kind);
+  const narrow = kind !== "desktop";
 
   const applyMotion = useCallback(
     (progress: number) => {
       progressRef.current = progress;
-      const m = mobile
+      const width = window.innerWidth;
+      const height = window.innerHeight;
+      const view = stageKind(width, height);
+      const compactStage = view !== "desktop";
+      const m = compactStage
         ? mobileMotion(progress, reduce, site.ui.steps)
         : desktopMotion(progress, reduce, site.ui.steps);
 
       const video = videoRef.current;
-      const duration = video && Number.isFinite(video.duration) && video.duration > 0 ? video.duration : PAN_END;
-      const time = panTime(progress, reduce, duration);
-      if (video && !reduce && video.readyState >= 1 && Math.abs(video.currentTime - time) > 0.02) {
-        video.currentTime = time;
+      const frame = frameOf(progress, reduce);
+      if (video && !reduce && video.readyState >= 1) {
+        const time = frameTime(frame);
+        if (Math.abs(video.currentTime - time) > 0.002) seekVideo(video, time, seeking, wantTime);
+        if (!video.seeking) {
+          shownFrame.current = Math.max(0, Math.min(185, Math.round(video.currentTime * 24 - 0.5)));
+        }
       }
-      placeScreens(time, mobile, monitorRef.current, laptopRef.current, video ?? stillRef.current);
+      const drawn = reduce ? frame : shownFrame.current;
+      const layout = cameraLayout(width, height, progress, drawn, reduce);
+      if (camRef.current) camRef.current.style.transform = layout.transform;
+      if (monitorRef.current) monitorRef.current.style.transform = layout.mon;
+      if (laptopRef.current) {
+        laptopRef.current.style.transform = layout.lap;
+        laptopRef.current.style.visibility = layout.showLaptop ? "visible" : "hidden";
+      }
+      const bright = `brightness(${videoBrightness(progress, reduce).toFixed(3)})`;
+      if (video) video.style.filter = bright;
+      if (stillRef.current) {
+        stillRef.current.style.filter = bright;
+        stillRef.current.style.opacity = String(stillOpacity(progress, reduce));
+      }
+      if (dimRef.current) dimRef.current.style.opacity = String(roomDim(progress, reduce, view));
       if (workWrapRef.current) {
         workWrapRef.current.style.opacity = String(m.workOpacity);
       }
@@ -197,10 +194,10 @@ export function HomeClient() {
       const workActive = m.workInteractive;
       const screenActive = m.screenOpacity > 0.5;
       const pipActive = m.pipOpacity > 0.5;
-      const avatarPaused = mobile || reduce || progress >= 1;
+      const avatarPaused = compactStage || reduce || progress >= 1;
 
       setStageFlags((prev) => {
-        const avatarShouldLoad = prev.avatarShouldLoad || (!mobile && !reduce && progress > 0.04);
+        const avatarShouldLoad = prev.avatarShouldLoad || (!compactStage && !reduce && progress > 0.04);
         if (
           prev.heroActive === heroActive &&
           prev.workActive === workActive &&
@@ -214,28 +211,43 @@ export function HomeClient() {
         return { heroActive, workActive, screenActive, pipActive, avatarShouldLoad, avatarPaused };
       });
     },
-    [mobile, reduce],
+    [reduce],
   );
 
   useEffect(() => {
-    const frameW = mobile ? 390 : 1440;
-    const frameH = mobile ? 844 : 900;
-    const fit = () => {
-      const s = Math.max(window.innerWidth / frameW, window.innerHeight / frameH);
-      setScale(s);
-      setCrop({
-        x: Math.max(0, (frameW * s - window.innerWidth) / (2 * s)),
-        y: Math.max(0, (frameH * s - window.innerHeight) / (2 * s)),
-      });
+    const onResize = () => {
+      setView({ w: window.innerWidth, h: window.innerHeight });
+      applyMotion(progressRef.current);
     };
-    fit();
-    window.addEventListener("resize", fit);
-    return () => window.removeEventListener("resize", fit);
-  }, [mobile]);
+    onResize();
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, [applyMotion]);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || reduce) return;
+    const onSeeked = () => {
+      const frame = Math.round(video.currentTime * 24 - 0.5);
+      if (Math.abs(video.currentTime - wantTime.current) > 0.002) {
+        try {
+          video.currentTime = wantTime.current;
+        } catch {
+          seeking.current = false;
+        }
+        return;
+      }
+      seeking.current = false;
+      shownFrame.current = Math.max(0, Math.min(185, frame));
+      applyMotion(progressRef.current);
+    };
+    video.addEventListener("seeked", onSeeked);
+    return () => video.removeEventListener("seeked", onSeeked);
+  }, [applyMotion, reduce]);
 
   useLayoutEffect(() => {
     applyMotion(progressRef.current);
-  }, [applyMotion, mobile, reduce, scale]);
+  }, [applyMotion, mobile, reduce, view]);
 
   useEffect(() => {
     applyMotion(progressRef.current);
@@ -432,78 +444,43 @@ export function HomeClient() {
       </a>
 
       <div className="stage-scroll" ref={stageRef} style={{ height: stageHeight }}>
-        <div className="stage">
-          <div
-            ref={frameRef}
-            className={mobile ? "frame frame-mobile" : "frame frame-desktop"}
-            style={
-              {
-                transform: `translate(-50%, -50%) scale(${scale})`,
-                "--crop-x": `${crop.x}px`,
-                "--crop-y": `${crop.y}px`,
-              } as React.CSSProperties
-            }
-          >
-            {reduce ? (
-              <img
-                ref={stillRef}
-                className="desk-video"
-                src="/assets/desk-camera-pan.jpg"
-                alt={site.ui.deskFrontAlt}
-                width={640}
-                height={360}
-                decoding="async"
-              />
-            ) : (
+        <div className={mobile || narrow ? "stage stage-narrow" : "stage"}>
+          <div ref={camRef} className="cam-wrap">
+            <img
+              className="desk-video"
+              src="/assets/desk-top.jpg"
+              alt=""
+              width={1920}
+              height={1080}
+              decoding="async"
+              aria-hidden="true"
+            />
+            {!reduce && (
               <video
                 ref={videoRef}
                 className="desk-video"
-                src="/assets/desk-camera-pan.mp4"
                 muted
                 playsInline
                 preload="auto"
+                poster="/assets/desk-top.jpg"
                 disablePictureInPicture
                 aria-label={site.ui.deskFrontAlt}
                 onLoadedMetadata={() => applyMotion(progressRef.current)}
-              />
+              >
+                <source src="/assets/tilt.webm" type="video/webm" />
+                <source src="/assets/tilt.mp4" type="video/mp4" />
+              </video>
             )}
-
-            <div
-              ref={monitorRef}
-              className="screen-overlay monitor-overlay"
-              style={{
-                width: MONITOR_W,
-                height: MONITOR_H,
-                visibility: screensAt(reduce ? STILL_TIME : 0).monitor ? "visible" : "hidden",
-                transform: overlayTransform(
-                  screensAt(reduce ? STILL_TIME : 0).monitor,
-                  mobile ? mobileVideoBox() : desktopVideoBox(),
-                  MONITOR_W,
-                  MONITOR_H,
-                ),
-              }}
-            >
-              <div className="fit-page" style={{ transform: `scale(${MONITOR_W / 1440})` }}>
-                <div
-                  ref={workWrapRef}
-                  inert={!stageFlags.workActive}
-                  style={{
-                    opacity: 1,
-                    pointerEvents: stageFlags.workActive ? "auto" : "none",
-                    height: "100%",
-                  }}
-                >
-                  <FitSection
-                    compact={mobile}
-                    role={role}
-                    fading={fading}
-                    copied={copied}
-                    onPick={pickRole}
-                    onCopy={copyLink}
-                  />
-                </div>
-              </div>
-            </div>
+            <img
+              ref={stillRef}
+              className="desk-video desk-still"
+              src="/assets/desk-front.jpg"
+              alt={site.ui.deskFrontAlt}
+              width={3840}
+              height={2160}
+              decoding="async"
+              style={{ opacity: 0 }}
+            />
 
             <div
               ref={laptopRef}
@@ -511,16 +488,10 @@ export function HomeClient() {
               style={{
                 width: LAPTOP_W,
                 height: LAPTOP_H,
-                visibility: screensAt(reduce ? STILL_TIME : 0).laptop ? "visible" : "hidden",
-                transform: overlayTransform(
-                  screensAt(reduce ? STILL_TIME : 0).laptop,
-                  mobile ? mobileVideoBox() : desktopVideoBox(),
-                  LAPTOP_W,
-                  LAPTOP_H,
-                ),
+                visibility: narrow ? "hidden" : "visible",
               }}
             >
-              <div className="call" style={{ transform: `scale(${LAPTOP_W / 860})` }}>
+              <div className="call">
                 <div className="call-bar">
                   <span>{site.ui.laptopChrome}</span>
                   <span>
@@ -571,7 +542,37 @@ export function HomeClient() {
               </div>
             </div>
 
-            {mobile && (
+            <div ref={dimRef} className="dim" style={{ opacity: 0 }} aria-hidden="true" />
+
+            <div
+              ref={monitorRef}
+              className="screen-overlay monitor-overlay"
+              style={{ width: MONITOR_W, height: MONITOR_H }}
+            >
+              <div className="fit-page">
+                <div
+                  ref={workWrapRef}
+                  inert={!stageFlags.workActive}
+                  style={{
+                    opacity: 0,
+                    pointerEvents: stageFlags.workActive ? "auto" : "none",
+                    height: "100%",
+                  }}
+                >
+                  <FitSection
+                    compact={false}
+                    role={role}
+                    fading={fading}
+                    copied={copied}
+                    onPick={pickRole}
+                    onCopy={copyLink}
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+            {narrow && (
               <div
                 ref={fitScreenRef}
                 className="fit-screen"
@@ -604,7 +605,7 @@ export function HomeClient() {
                   className="skip"
                   type="button"
                   style={{ pointerEvents: stageFlags.heroActive ? "auto" : "none" }}
-                  onClick={() => scrollTo(mobile ? MOBILE_SCROLL : DESKTOP_SKIP)}
+                  onClick={() => scrollTo(narrow ? MOBILE_SKIP : DESKTOP_SKIP)}
                 >
                   {site.copy.hero.skipLink}
                 </button>
@@ -684,7 +685,6 @@ export function HomeClient() {
                 </Link>
               </nav>
             )}
-          </div>
         </div>
       </div>
 
