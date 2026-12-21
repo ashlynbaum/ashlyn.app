@@ -165,7 +165,7 @@ The section has two states.
 ## 11. Open to-dos (content Ashlyn still needs to supply)
 
 - [ ] Calendar booking link for "Book a call" and "Book 20 min" (currently `mailto:`)
-- [ ] Résumé PDF at `/ashlyn-baum-resume.pdf`
+- [x] No downloadable résumé by design: `/resume/` is a web page, LinkedIn covers the rest
 - [ ] Real testimonial quotes (section is hidden until then)
 - [ ] Product screenshots for Gig Wage and Accreditron, and better in-product shots for the case studies
 - [ ] Case study text for "What I chose not to do" and "What I'd do differently", plus the $M figure in the Freshpaint result
