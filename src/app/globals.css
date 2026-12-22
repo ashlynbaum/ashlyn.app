@@ -1820,8 +1820,8 @@ button, input {
   z-index: 2;
   top: 12px;
   right: 12px;
-  width: 30px;
-  height: 30px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   display: grid;
   place-items: center;
@@ -1829,7 +1829,8 @@ button, input {
   box-shadow: inset 0 0 0 1px rgba(255,255,255,.12);
   color: #D4D4D4;
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 18px;
+  line-height: 1;
   transition: background 0.25s, color 0.25s, transform 0.25s, box-shadow 0.25s;
 }
 .lab-tile-link:hover .lab-frame,
@@ -1917,6 +1918,12 @@ button, input {
 .lab-books { width: 94%; max-width: 420px; border-radius: 0; filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.18)); }
 .lab-frame-fallback { font-family: var(--font-mono); font-size: 13px; }
 .lab-caption { display: grid; gap: 6px; justify-items: start; padding-top: 16px; }
+.lab-caption .tag {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  font-size: 11px;
+}
 .lab-caption .lab-name { font-size: 20px; white-space: normal; }
 .lab-caption .lab-line { font-size: 14px; }
 .lab-caption .lab-link { justify-self: start; }

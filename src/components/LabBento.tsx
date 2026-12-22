@@ -170,11 +170,8 @@ function Visual({ item }: { item: LabItem }) {
   );
 }
 
-function goMark(item: LabItem, href: string) {
-  if ("viewer" in item && item.viewer === "pdf-modal") return "↗";
-  if (href.startsWith("http")) return "↗";
-  if (href.endsWith(".pdf")) return "↓";
-  return "→";
+function goMark(href: string) {
+  return href.startsWith("http") ? "↗" : "→";
 }
 
 function LabTile({
@@ -227,7 +224,7 @@ function LabTile({
     <>
       <animated.span
         className={`lab-frame${isDeck ? " lab-frame-deck" : ""}`}
-        data-go={goMark(item, caseHref)}
+        data-go={goMark(caseHref)}
         style={{ height: 300 }}
       >
         <animated.div
