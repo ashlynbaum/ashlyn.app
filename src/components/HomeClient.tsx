@@ -55,6 +55,7 @@ function useMedia(query: string) {
 type StageFlags = {
   heroActive: boolean;
   workActive: boolean;
+  laptopActive: boolean;
   screenActive: boolean;
   pipActive: boolean;
   avatarShouldLoad: boolean;
@@ -105,6 +106,7 @@ export function HomeClient() {
   const [stageFlags, setStageFlags] = useState<StageFlags>({
     heroActive: true,
     workActive: false,
+    laptopActive: true,
     screenActive: false,
     pipActive: false,
     avatarShouldLoad: false,
@@ -204,6 +206,7 @@ export function HomeClient() {
 
       const heroActive = m.heroOpacity > 0.5;
       const workActive = m.workInteractive;
+      const laptopActive = m.laptopInteractive;
       const screenActive = m.screenOpacity > 0.5;
       const pipActive = m.pipOpacity > 0.5;
       const showLaptop = layout.showLaptop;
@@ -214,6 +217,7 @@ export function HomeClient() {
         if (
           prev.heroActive === heroActive &&
           prev.workActive === workActive &&
+          prev.laptopActive === laptopActive &&
           prev.screenActive === screenActive &&
           prev.pipActive === pipActive &&
           prev.avatarShouldLoad === avatarShouldLoad &&
@@ -221,7 +225,7 @@ export function HomeClient() {
         ) {
           return prev;
         }
-        return { heroActive, workActive, screenActive, pipActive, avatarShouldLoad, avatarPaused };
+        return { heroActive, workActive, laptopActive, screenActive, pipActive, avatarShouldLoad, avatarPaused };
       });
     },
     [reduce],
@@ -622,7 +626,7 @@ export function HomeClient() {
                     <span>· {site.copy.laptopCall.nameTag.split(" · ").slice(1).join(" · ")}</span>
                   </div>
                 </div>
-                <div className="call-controls" inert={stageFlags.workActive}>
+                <div className="call-controls" inert={!stageFlags.laptopActive}>
                   <span className="ctrl" aria-hidden="true">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FAFAFA" strokeWidth="1.8" strokeLinecap="round">
                       <rect x="9" y="3" width="6" height="11" rx="3" />
