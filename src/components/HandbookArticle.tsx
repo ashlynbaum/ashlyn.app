@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { BackLink } from "@/components/BackLink";
 import type { ReactNode } from "react";
 import {
   chapterIndex,
@@ -96,21 +95,34 @@ function Block({ block }: { block: HandbookBlock }) {
 
 export function HandbookShell({
   edition,
+  chapter = false,
   children,
 }: {
   edition?: HandbookEdition;
+  chapter?: boolean;
   children: ReactNode;
 }) {
+  const toContents = Boolean(chapter && edition);
+  const backHref = toContents ? `/handbook/${edition}/` : "/#lab";
   return (
     <div className="case-shell handbook-shell">
       <a className="skip-to-main" href="#main-content">
         Skip to main content
       </a>
       <header className="case-bar">
-        <BackLink className="back" href="/#lab">
-          <span className="back-desktop">← Back to the lab</span>
-          <span className="back-mobile">← Lab</span>
-        </BackLink>
+        <Link className="back" href={backHref}>
+          {toContents ? (
+            <>
+              <span className="back-desktop">← Back to contents</span>
+              <span className="back-mobile">← Contents</span>
+            </>
+          ) : (
+            <>
+              <span className="back-desktop">← Back to the lab</span>
+              <span className="back-mobile">← Lab</span>
+            </>
+          )}
+        </Link>
         <nav className="case-tabs" aria-label="Handbook editions">
           <Link href="/handbook/v1/" aria-current={edition === "v1" ? "page" : undefined}>
             v1 · pre-AI
@@ -189,7 +201,7 @@ export function HandbookChapterPage({ edition, slug }: { edition: HandbookEditio
   if (!chapter) return null;
 
   return (
-    <HandbookShell edition={edition}>
+    <HandbookShell edition={edition} chapter>
       <article className="handbook-article">
         <p className="case-kicker">
           {handbook.title} · {edition === "v1" ? "v1 pre-AI" : "v2 draft"} · {String(index + 1).padStart(2, "0")}
