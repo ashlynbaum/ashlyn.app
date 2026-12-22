@@ -2175,6 +2175,12 @@ button, input {
 .about-story { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 72px; align-items: start; }
 .about-photo { margin: 0; position: sticky; top: 24px; }
 .about-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 22px; }
+/* At 1440 the 5/12 photo column is 470px. Stop growing past that on larger desktops. */
+@media (min-width: 1440px) {
+  .about-story { grid-template-columns: 470px minmax(0, 1fr); }
+  .about-photo { max-width: 470px; }
+  .about-photo img { max-width: 470px; }
+}
 .about-photo figcaption { margin-top: 18px; font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
 .about-story h2 { margin: 16px 0 28px; font-weight: 800; font-size: 64px; letter-spacing: -0.045em; line-height: 0.98; }
 .about-story-body p { margin: 0 0 18px; font-size: 19px; line-height: 1.6; color: var(--text2); }
