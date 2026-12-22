@@ -1,7 +1,7 @@
 "use client";
 
 import { animated, to, useSpring } from "@react-spring/web";
-import { useRef, type CSSProperties, type PointerEvent, type RefObject } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent, type RefObject } from "react";
 import { site } from "@/lib/site";
 
 type LabItem = (typeof site.lab)[number];
@@ -38,7 +38,7 @@ function canTilt() {
   );
 }
 
-function Visual({ item }: { item: LabItem }) {
+function Visual({ item, deckApart }: { item: LabItem; deckApart: boolean }) {
   if (item.name === "Product Development Handbook") {
     return (
       <span className="lab-books">
@@ -48,7 +48,7 @@ function Visual({ item }: { item: LabItem }) {
         </span>
         <span className="lab-book lab-book-v2">
           <span>Product Development Handbook</span>
-          <span className="lab-book-ed">v2 · after AI · coming soon</span>
+          <span className="lab-book-ed">v2 · after AI · draft</span>
         </span>
       </span>
     );
@@ -63,7 +63,7 @@ function Visual({ item }: { item: LabItem }) {
   }
   if ("images" in item && item.images) {
     return (
-      <span className="lab-cards">
+      <span className={deckApart ? "lab-cards is-apart" : "lab-cards"}>
         {item.images.map((src, index) => (
           <img
             key={src}
@@ -123,6 +123,9 @@ function Visual({ item }: { item: LabItem }) {
 function LabTile({ item }: { item: LabItem }) {
   const place = layout[item.name as (typeof order)[number]];
   const tileRef = useRef<HTMLElement>(null);
+  const deckTimer = useRef<number | null>(null);
+  const [deckApart, setDeckApart] = useState(false);
+  const isDeck = item.name === "Minimum Viable Ceremonies";
   const [motion, api] = useSpring(() => ({
     rx: 0,
     ry: 0,
@@ -136,8 +139,33 @@ function LabTile({ item }: { item: LabItem }) {
   const download = "download" in item && item.download;
   const style = { gridColumn: `span ${place.span}` } as CSSProperties;
 
-  const rest = () => api.start({ rx: 0, ry: 0, s: 1, grow: 1, lift: 0 });
+  const clearDeck = () => {
+    if (deckTimer.current) window.clearTimeout(deckTimer.current);
+    deckTimer.current = null;
+    setDeckApart(false);
+  };
+
+  const playDeck = () => {
+    if (!isDeck) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (deckTimer.current) window.clearTimeout(deckTimer.current);
+    setDeckApart(true);
+    deckTimer.current = window.setTimeout(() => {
+      setDeckApart(false);
+      deckTimer.current = null;
+    }, 900);
+  };
+
+  useEffect(() => () => {
+    if (deckTimer.current) window.clearTimeout(deckTimer.current);
+  }, []);
+
+  const rest = () => {
+    api.start({ rx: 0, ry: 0, s: 1, grow: 1, lift: 0 });
+    clearDeck();
+  };
   const highlight = () => {
+    playDeck();
     if (!canTilt()) return;
     api.start({ grow: 1.045, lift: -6 });
   };
@@ -173,7 +201,7 @@ function LabTile({ item }: { item: LabItem }) {
             ),
           }}
         >
-          <Visual item={item} />
+          <Visual item={item} deckApart={deckApart} />
         </animated.div>
       </animated.span>
       <span className="lab-caption">
