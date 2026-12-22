@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Avatar } from "@/components/Avatar";
@@ -89,6 +89,7 @@ export function HomeClient() {
   const mobile = useMedia("(max-width: 767px)");
   const reduce = useMedia("(prefers-reduced-motion: reduce)");
   const [view, setView] = useState({ w: 1440, h: 900 });
+  const [viewportReady, setViewportReady] = useState(false);
   const urlRole = useSyncExternalStore(subscribeSearch, readSearchRole, () => null);
   const [picked, setPicked] = useState<FitRoleId | null | undefined>(undefined);
   const [highlightRole, setHighlightRole] = useState<FitRoleId | null>(null);
@@ -98,7 +99,6 @@ export function HomeClient() {
   const [copied, setCopied] = useState(false);
   const [emailCopied, setEmailCopied] = useState(false);
   const emailTimer = useRef<number | null>(null);
-  const [hover, setHover] = useState<string | null>(null);
   const [menu, setMenu] = useState(false);
   const menuOpen = menu && mobile;
   const [contactInView, setContactInView] = useState(false);
@@ -138,6 +138,7 @@ export function HomeClient() {
   const scrollSpan = spanFor(kind);
   const narrow = kind !== "desktop";
   const phone = kind === "phone";
+  const sheet = kind !== "desktop";
 
   const applyMotion = useCallback(
     (progress: number) => {
@@ -154,24 +155,28 @@ export function HomeClient() {
 
       const video = videoRef.current;
       const frame = frameOf(progress, reduce);
-      if (video && !reduce && video.readyState >= 1) {
+      const holdKeyboard = view === "phone";
+      if (video && !reduce && !holdKeyboard && video.readyState >= 1) {
         const time = frameTime(frame);
         if (Math.abs(video.currentTime - time) > 0.002) seekVideo(video, time, seeking, wantTime);
       }
       // Map overlays to the scroll frame immediately so they stay locked to the glass.
       // Waiting for the video seeked event left the fit section and call drifting off-screen.
-      const layout = cameraLayout(width, height, progress, frame, reduce);
+      // Phone keeps the opening keyboard still: no tilt seek and no camera push.
+      const layout = holdKeyboard
+        ? cameraLayout(width, height, 0, 0, reduce)
+        : cameraLayout(width, height, progress, frame, reduce);
       if (camRef.current) camRef.current.style.transform = layout.transform;
       if (monitorRef.current) monitorRef.current.style.transform = layout.mon;
       if (laptopRef.current) {
         laptopRef.current.style.transform = layout.lap;
         laptopRef.current.style.visibility = layout.showLaptop ? "visible" : "hidden";
       }
-      const bright = `brightness(${videoBrightness(progress, reduce).toFixed(3)})`;
+      const bright = `brightness(${videoBrightness(holdKeyboard ? 0 : progress, reduce).toFixed(3)})`;
       if (video) video.style.filter = bright;
       if (stillRef.current) {
         stillRef.current.style.filter = bright;
-        stillRef.current.style.opacity = String(stillOpacity(progress, reduce));
+        stillRef.current.style.opacity = holdKeyboard ? "0" : String(stillOpacity(progress, reduce));
       }
       if (dimRef.current) dimRef.current.style.opacity = String(roomDim(progress, reduce, view));
       if (workWrapRef.current) {
@@ -225,6 +230,7 @@ export function HomeClient() {
   useEffect(() => {
     const onResize = () => {
       setView({ w: window.innerWidth, h: window.innerHeight });
+      setViewportReady(true);
       applyMotion(progressRef.current);
     };
     onResize();
@@ -249,7 +255,7 @@ export function HomeClient() {
     };
     video.addEventListener("seeked", onSeeked);
     return () => video.removeEventListener("seeked", onSeeked);
-  }, [applyMotion, reduce]);
+  }, [applyMotion, reduce, viewportReady, phone]);
 
   useLayoutEffect(() => {
     applyMotion(progressRef.current);
@@ -338,6 +344,63 @@ export function HomeClient() {
       if (copyTimer.current) window.clearTimeout(copyTimer.current);
     };
   }, []);
+
+  useEffect(() => {
+    let frame = 0;
+    const save = () => {
+      if (sessionStorage.getItem("ashlyn-return-home") === "1" && window.scrollY < 2) return;
+      sessionStorage.setItem("ashlyn-home-scroll", String(Math.round(window.scrollY)));
+    };
+    const onScroll = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        save();
+      });
+    };
+    const onLeave = (event: MouseEvent) => {
+      const anchor = (event.target as Element | null)?.closest("a");
+      const href = anchor?.getAttribute("href") || "";
+      if (!href.startsWith("/") || href.startsWith("//") || href === "/" || href.startsWith("/#") || href.startsWith("/?")) return;
+      save();
+      sessionStorage.setItem("ashlyn-left-home", "1");
+    };
+    if (sessionStorage.getItem("ashlyn-left-home") !== "1") save();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("pagehide", save);
+    document.addEventListener("click", onLeave, true);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("pagehide", save);
+      document.removeEventListener("click", onLeave, true);
+      if (frame) cancelAnimationFrame(frame);
+      sessionStorage.setItem("ashlyn-left-home", "1");
+    };
+  }, []);
+
+  useLayoutEffect(() => {
+    if (sessionStorage.getItem("ashlyn-left-home") !== "1" && sessionStorage.getItem("ashlyn-return-home") !== "1") return;
+    sessionStorage.setItem("ashlyn-return-home", "1");
+    const y = Number(sessionStorage.getItem("ashlyn-home-scroll") || "0");
+    if (!Number.isFinite(y)) {
+      sessionStorage.removeItem("ashlyn-return-home");
+      return;
+    }
+    const apply = () => window.scrollTo(0, y);
+    apply();
+    const frame = requestAnimationFrame(apply);
+    const soon = window.setTimeout(apply, 80);
+    const done = window.setTimeout(() => {
+      apply();
+      sessionStorage.removeItem("ashlyn-return-home");
+      sessionStorage.removeItem("ashlyn-left-home");
+    }, 320);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.clearTimeout(soon);
+      window.clearTimeout(done);
+    };
+  }, [scrollSpan, view.h, view.w]);
 
   const scrollTo = (top: number) => {
     window.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
@@ -493,7 +556,7 @@ export function HomeClient() {
               decoding="async"
               aria-hidden="true"
             />
-            {!reduce && (
+            {viewportReady && !reduce && !phone && (
               <video
                 ref={videoRef}
                 className="desk-video"
@@ -612,17 +675,17 @@ export function HomeClient() {
             </div>
           </div>
 
-            {phone && (
+            {sheet && (
               <div
                 ref={fitScreenRef}
-                className="fit-screen"
+                className={phone ? "fit-screen" : "fit-screen fit-screen-wide"}
                 inert={!stageFlags.screenActive}
                 style={{
                   opacity: 0,
                   pointerEvents: stageFlags.screenActive ? "auto" : "none",
                 }}
               >
-                <FitSection compact role={fitRole} fading={fading} copied={copied} onPick={pickRole} onCopy={copyLink} onViewRoles={viewRoles} />
+                <FitSection compact={phone} role={fitRole} fading={fading} copied={copied} onPick={pickRole} onCopy={copyLink} onViewRoles={viewRoles} />
               </div>
             )}
 
@@ -782,14 +845,12 @@ export function HomeClient() {
               </span>
             )}
           </div>
-          <div onMouseLeave={() => setHover(null)}>
+          <div className="work-rows">
             {site.work.map((item) => {
               const highlighted = !selected || selected.hi.includes(item.name);
               const caseId = site.caseFor[item.name as keyof typeof site.caseFor];
               const parts = splitRole(item.role);
-              const active = hover === item.name;
               const color = selected ? selected.color : item.c;
-              const opacity = hover && !active ? (highlighted ? 0.55 : 0.3) : highlighted ? 1 : 0.3;
               const filtered = Boolean(selected && highlighted);
               const body = (
                 <>
@@ -802,9 +863,7 @@ export function HomeClient() {
                         boxShadow: filtered ? `0 0 18px ${color}80` : "none",
                       }}
                     />
-                    <span className="work-name" style={{ color: filtered ? color : "var(--text)" }}>
-                      {item.name}
-                    </span>
+                    <span className="work-name">{item.name}</span>
                     <span className="work-title work-title-desktop">{parts.title}</span>
                     <span className="work-years">{parts.years}</span>
                     <span className="work-desc work-desc-desktop">{item.desc}</span>
@@ -829,30 +888,25 @@ export function HomeClient() {
                 </>
               );
               const rowStyle = {
-                opacity,
-                background: filtered ? `${color}14` : undefined,
-                boxShadow: filtered ? `inset 5px 0 0 ${color}` : undefined,
-              } as const;
-              const hoverProps = {
-                onMouseEnter: () => setHover(item.name),
-                onFocus: () => setHover(item.name),
-                onBlur: () => setHover((prev) => (prev === item.name ? null : prev)),
-              };
+                ["--row" as string]: color,
+              } as CSSProperties;
+              const rowClass = [
+                "work-row",
+                caseId ? "work-row-link" : "work-row-static",
+                filtered ? "is-on" : "",
+                selected && !highlighted ? "is-faded" : "",
+              ]
+                .filter(Boolean)
+                .join(" ");
               if (caseId) {
                 return (
-                  <Link
-                    key={item.name}
-                    className="work-row work-row-link"
-                    href={`/work/${caseId}/`}
-                    style={rowStyle}
-                    {...hoverProps}
-                  >
+                  <Link key={item.name} className={rowClass} href={`/work/${caseId}/`} style={rowStyle}>
                     {body}
                   </Link>
                 );
               }
               return (
-                <div key={item.name} className="work-row work-row-static" tabIndex={0} style={rowStyle} {...hoverProps}>
+                <div key={item.name} className={rowClass} tabIndex={0} style={rowStyle}>
                   {body}
                 </div>
               );

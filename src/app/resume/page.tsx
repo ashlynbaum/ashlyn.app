@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BackLink } from "@/components/BackLink";
 import { site, splitRole } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -20,10 +21,10 @@ export default function ResumePage() {
         {site.ui.skipToMain}
       </a>
       <header className="case-bar">
-        <Link className="back" href="/">
+        <BackLink className="back" href="/">
           <span className="back-desktop">{site.ui.backHome}</span>
           <span className="back-mobile">{site.ui.back}</span>
-        </Link>
+        </BackLink>
       </header>
 
       <main id="main-content">

@@ -44,6 +44,9 @@ export type CasePhone = {
 export type CaseStudy = {
   color: string;
   where: string;
+  kicker?: string;
+  visitHref?: string;
+  visitLabel?: string;
   title: string;
   dek: string;
   meta: { k: string; v: string }[];
@@ -53,6 +56,11 @@ export type CaseStudy = {
   heroFit?: string;
   heroBg?: string;
   heroPhones?: CasePhone[];
+  leadN?: string;
+  leadMsg?: string;
+  leadSub?: string;
+  leadImg?: string;
+  leadAlt?: string;
   img2?: string;
   img2Alt?: string;
   img2Cap?: string;
@@ -85,6 +93,8 @@ export type CaseStudy = {
   evals?: { stage: string; what: string; how: string; fail: string }[];
   calls?: { k: string; h: string; p: string }[];
   results: { n: string; what: string }[];
+  videosLine?: string;
+  videos?: { src: string; poster: string; title: string; words: string }[];
   diff?: string;
   liveHref?: string;
   liveLabel?: string;

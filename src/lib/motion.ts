@@ -54,16 +54,18 @@ export function mobileMotion(progress: number, reduce: boolean, steps: string[])
   };
 }
 
-/** Narrowed desktop and tablet keep the live fit section on the monitor. */
+/** Tablet keeps the live fit page on the monitor during the camera move.
+ *  The full-view sheet still fades in at the end so the question fills a narrow view. */
 export function tabletMotion(progress: number, reduce: boolean, steps: string[]): StageMotion {
   const hero = smoothstep(progress, 0.1, 0.22, reduce);
+  const screen = smoothstep(progress, 0.9, 0.98, reduce);
   const settled = smoothstep(progress, 0.72, 0.84, reduce);
   return {
     heroOpacity: 1 - hero,
     heroShift: reduce ? 0 : -40 * hero,
     workOpacity: 1,
     workInteractive: settled > 0.5,
-    screenOpacity: 0,
+    screenOpacity: screen,
     pipOpacity: smoothstep(progress, 0.97, 1, reduce),
     stepLabel: stepLabel(progress, steps),
   };

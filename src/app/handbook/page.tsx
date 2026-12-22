@@ -4,7 +4,7 @@ import { HandbookShell } from "@/components/HandbookArticle";
 
 export const metadata: Metadata = {
   title: "Product Development Handbook · ashlyn.app",
-  description: "The pre-AI Product Development Handbook, and a draft of the post-AI edition.",
+  description: "The pre-AI Product Development Handbook. A new edition, for teams working after AI, is coming soon.",
 };
 
 export default function HandbookHomePage() {
@@ -13,18 +13,21 @@ export default function HandbookHomePage() {
       <article className="handbook-article">
         <p className="case-kicker">Product Development Handbook</p>
         <h1>Two editions</h1>
-        <p className="handbook-edition" role="note">
-          The current handbook is the pre-AI edition, written for teams of specialists. A post-AI draft, on how those
-          roles merge, is on the site as well.
-        </p>
+        <img
+          className="handbook-soon"
+          src="/assets/handbook/handbook-v2-coming-soon.png"
+          width={3200}
+          height={1280}
+          alt="Coming soon. A new edition is on its way. Product Development Handbook II: how product teams work after AI, when every role starts to merge into one builder."
+        />
         <div className="handbook-editions">
           <Link href="/handbook/v1/">
             <strong>v1 · pre-AI</strong>
             <span>The current handbook. Eight chapters, from Welcome through Measure.</span>
           </Link>
           <Link href="/handbook/v2/">
-            <strong>v2 · after AI · draft</strong>
-            <span>The same chapters, rewritten for teams where the roles merge and people work with AI.</span>
+            <strong>v2 · after AI · coming soon</strong>
+            <span>Product Development Handbook II: how product teams work after AI, when every role starts to merge into one builder.</span>
           </Link>
         </div>
       </article>

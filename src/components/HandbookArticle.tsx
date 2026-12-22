@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BackLink } from "@/components/BackLink";
 import type { ReactNode } from "react";
 import {
   chapterIndex,
@@ -106,10 +107,10 @@ export function HandbookShell({
         Skip to main content
       </a>
       <header className="case-bar">
-        <Link className="back" href="/#lab">
+        <BackLink className="back" href="/#lab">
           <span className="back-desktop">← Back to the lab</span>
           <span className="back-mobile">← Lab</span>
-        </Link>
+        </BackLink>
         <nav className="case-tabs" aria-label="Handbook editions">
           <Link href="/handbook/v1/" aria-current={edition === "v1" ? "page" : undefined}>
             v1 · pre-AI
@@ -127,10 +128,13 @@ export function HandbookShell({
 export function EditionCallout({ edition }: { edition: HandbookEdition }) {
   if (edition === "v1") {
     return (
-      <p className="handbook-edition" role="note">
-        This is the pre-AI edition. It is the current handbook, written for teams of specialists.{" "}
-        <Link href="/handbook/v2/">Read the post-AI draft →</Link>
-      </p>
+      <img
+        className="handbook-soon"
+        src="/assets/handbook/handbook-v2-coming-soon.png"
+        width={3200}
+        height={1280}
+        alt="Coming soon. A new edition is on its way. Product Development Handbook II: how product teams work after AI, when every role starts to merge into one builder."
+      />
     );
   }
   return (

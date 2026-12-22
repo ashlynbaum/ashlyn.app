@@ -1,7 +1,8 @@
 "use client";
 
 import { animated, to, useSpring } from "@react-spring/web";
-import { useEffect, useRef, useState, type CSSProperties, type PointerEvent, type RefObject } from "react";
+import { useCallback, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent, type RefObject } from "react";
+import { GuideModal } from "@/components/GuideModal";
 import { site } from "@/lib/site";
 
 type LabItem = (typeof site.lab)[number];
@@ -17,17 +18,6 @@ const order = [
   "COLAB Cohorts",
 ] as const;
 
-const layout: Record<(typeof order)[number], { span: number; frame: number; tone: string }> = {
-  "Product Development Handbook": { span: 7, frame: 440, tone: "plain" },
-  "French vocab, daily": { span: 5, frame: 440, tone: "lime" },
-  Nowthen: { span: 5, frame: 400, tone: "violet" },
-  "When Can I Quit My Job": { span: 7, frame: 400, tone: "plain" },
-  "Design Research, a six-minute guide": { span: 3, frame: 300, tone: "raised" },
-  "Minimum Viable Ceremonies": { span: 3, frame: 300, tone: "blue" },
-  Aligned: { span: 3, frame: 300, tone: "paper" },
-  "COLAB Cohorts": { span: 3, frame: 300, tone: "plain" },
-};
-
 const spring = { mass: 5, tension: 350, friction: 40 };
 
 function canTilt() {
@@ -38,18 +28,61 @@ function canTilt() {
   );
 }
 
-function Visual({ item, deckApart, bookOpen }: { item: LabItem; deckApart: boolean; bookOpen: boolean }) {
+function HandbookVolume() {
+  return (
+    <span
+      className="lab-volume lab-volume-v1"
+      style={{ "--w": "170px", "--h": "236px", "--d": "22px", "--c": "#1E2B44", "--c2": "#16203A" } as CSSProperties}
+    >
+      <span className="lab-volume-back" />
+      <span className="lab-volume-spine">
+        <span>Product Development Handbook · I</span>
+      </span>
+      <span className="lab-volume-pages" />
+      <span className="lab-volume-top" />
+      <span className="lab-volume-front">
+        <span className="lab-volume-rule" />
+        <span className="lab-volume-kicker">NEW VERSION COMING SOON</span>
+        <span className="lab-volume-title">
+          Product
+          <br />
+          Development
+          <br />
+          Handbook
+        </span>
+        <span className="lab-volume-foot">
+          <span>ASHLYN BAUM</span>
+          <span>I</span>
+        </span>
+      </span>
+    </span>
+  );
+}
+
+function AlignedBook() {
+  return (
+    <span
+      className="lab-volume lab-volume-aligned"
+      role="img"
+      aria-label="Cover of Aligned: Stakeholder Management for Product Leaders"
+      style={{ "--w": "170px", "--h": "223px", "--d": "18px", "--c": "#1B5374", "--c2": "#0E3A55" } as CSSProperties}
+    >
+      <span className="lab-volume-back" />
+      <span className="lab-volume-spine">
+        <span>Aligned</span>
+      </span>
+      <span className="lab-volume-pages" />
+      <span className="lab-volume-top" />
+      <span className="lab-volume-front lab-volume-cover" />
+    </span>
+  );
+}
+
+function Visual({ item }: { item: LabItem }) {
   if (item.name === "Product Development Handbook") {
     return (
-      <span className={bookOpen ? "lab-books is-open" : "lab-books"}>
-        <span className="lab-book lab-book-v1">
-          <span>Product Development Handbook</span>
-          <span className="lab-book-ed">v1 · pre-AI</span>
-        </span>
-        <span className="lab-book lab-book-v2">
-          <span>Product Development Handbook</span>
-          <span className="lab-book-ed">v2 · after AI · draft</span>
-        </span>
+      <span className="lab-volumes lab-volumes-one">
+        <HandbookVolume />
       </span>
     );
   }
@@ -65,28 +98,24 @@ function Visual({ item, deckApart, bookOpen }: { item: LabItem; deckApart: boole
     return (
       <span className="lab-phones">
         {item.images.map((src, index) => (
-          <span
-            className={index === 1 ? "lab-phone lab-phone-mid" : "lab-phone lab-phone-side"}
+          <img
             key={src}
-            style={{ transform: index === 0 ? "translateY(10px) rotate(-5deg)" : index === 2 ? "translateY(10px) rotate(5deg)" : undefined }}
-          >
-            <span className="lab-phone-glass">
-              <img
-                src={src}
-                alt={index === 0 ? "Nowthen claim screen" : index === 1 ? "Nowthen Today screen" : "Nowthen mosaic screen"}
-              />
-            </span>
-          </span>
+            className={index === 1 ? "lab-phone-shot lab-phone-shot-mid" : "lab-phone-shot lab-phone-shot-side"}
+            src={src}
+            alt={index === 0 ? "Nowthen claim screen" : index === 1 ? "Nowthen Today screen" : "Nowthen mosaic screen"}
+            style={{ transform: index === 0 ? "translateY(6px) rotate(-5deg)" : index === 2 ? "translateY(6px) rotate(5deg)" : undefined }}
+          />
         ))}
       </span>
     );
   }
   if ("images" in item && item.images) {
     return (
-      <span className={deckApart ? "lab-cards is-apart" : "lab-cards"}>
+      <span className="mv">
         {item.images.map((src, index) => (
           <img
             key={src}
+            className={`c${index + 1}`}
             src={src}
             alt={index === item.images!.length - 1 ? "Minimum Viable Ceremonies cards: Retrospective, Hackathon and The Void" : ""}
           />
@@ -107,32 +136,31 @@ function Visual({ item, deckApart, bookOpen }: { item: LabItem; deckApart: boole
       </span>
     );
   }
-  if ((item.name === "French vocab, daily" || item.name === "Nowthen") && "image" in item && item.image) {
-    const wide = item.name === "French vocab, daily";
+  if (item.name === "French vocab, daily" && "image" in item && item.image) {
     return (
-      <span className={wide ? "lab-phone lab-phone-lg" : "lab-phone lab-phone-sm"} style={{ transform: `rotate(${wide ? 3 : -4}deg)` }}>
-        <span className="lab-phone-glass">
-          <img
-            src={item.image}
-            alt={
-              wide
-                ? "A French vocab video on TikTok: a macaron with the caption un macaron, a macaron"
-                : "Nowthen Today screen: 5 down, 5 to go, with today’s tile and the next step"
-            }
-          />
-        </span>
+      <img
+        className="lab-phone-shot lab-phone-shot-lg"
+        src={item.image}
+        alt="A French vocab video on TikTok: a macaron with the caption un macaron, a macaron"
+        style={{ transform: "rotate(3deg)" }}
+      />
+    );
+  }
+  if (item.name === "Design Research, a six-minute guide" && "image" in item && item.image) {
+    return (
+      <span className="dr">
+        <img className="pg pg1" src="/assets/lab/design-research-guide/page-7.jpg" alt="" />
+        <img className="pg pg2" src="/assets/lab/design-research-guide/page-3.jpg" alt="" />
+        <img className="cv" src={item.image} alt="Cover of Traject’s Design Research guide" />
+        <span className="dl">PDF · 8 pages ↓</span>
       </span>
     );
   }
-  if ("image" in item && item.image) {
-    const aligned = item.name === "Aligned";
+  if (item.name === "Aligned") {
     return (
-      <img
-        className={aligned ? "lab-cover lab-books" : "lab-cover"}
-        src={item.image}
-        alt={aligned ? "Copies of Aligned: Stakeholder Management for Product Leaders, by Bruce McCarthy and Melissa Appel" : "Cover of Traject’s Design Research guide"}
-        style={aligned ? undefined : { transform: "rotate(-4deg)" }}
-      />
+      <span className="lab-volumes lab-volumes-one lab-volumes-aligned">
+        <AlignedBook />
+      </span>
     );
   }
   return (
@@ -142,66 +170,45 @@ function Visual({ item, deckApart, bookOpen }: { item: LabItem; deckApart: boole
   );
 }
 
+function goMark(item: LabItem, href: string) {
+  if ("viewer" in item && item.viewer === "pdf-modal") return "↗";
+  if (href.startsWith("http")) return "↗";
+  if (href.endsWith(".pdf")) return "↓";
+  return "→";
+}
+
 function LabTile({
   item,
   hot,
   onHot,
+  onOpenGuide,
 }: {
   item: LabItem;
   hot: boolean;
   onHot: (name: string | null) => void;
+  onOpenGuide: () => void;
 }) {
-  const place = layout[item.name as (typeof order)[number]];
   const tileRef = useRef<HTMLElement>(null);
-  const deckTimer = useRef<number | null>(null);
-  const [deckApart, setDeckApart] = useState(false);
-  const [bookOpen, setBookOpen] = useState(false);
-  const isDeck = item.name === "Minimum Viable Ceremonies";
-  const isBooks = item.name === "Product Development Handbook";
+  const isDeck = item.name === "Minimum Viable Ceremonies" || item.name === "Design Research, a six-minute guide" || item.name === "Product Development Handbook" || item.name === "Aligned";
   const [motion, api] = useSpring(() => ({
     rx: 0,
     ry: 0,
     s: 1,
     config: spring,
   }));
-  const caseHref = "caseId" in item && item.caseId ? `/work/${item.caseId}/` : item.href;
+  const guide = "viewer" in item && item.viewer === "pdf-modal";
+  const caseHref = guide ? item.href : "caseId" in item && item.caseId ? `/work/${item.caseId}/` : item.href;
   const external = caseHref.startsWith("http");
-  const download = "download" in item && item.download;
-  const style = { gridColumn: `span ${place.span}` } as CSSProperties;
-
-  const clearDeck = () => {
-    if (deckTimer.current) window.clearTimeout(deckTimer.current);
-    deckTimer.current = null;
-    setDeckApart(false);
-  };
-
-  const playDeck = () => {
-    if (!isDeck) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (deckTimer.current) window.clearTimeout(deckTimer.current);
-    setDeckApart(true);
-    deckTimer.current = window.setTimeout(() => {
-      setDeckApart(false);
-      deckTimer.current = null;
-    }, 900);
-  };
-
-  useEffect(() => () => {
-    if (deckTimer.current) window.clearTimeout(deckTimer.current);
-  }, []);
+  const style = { gridColumn: "span 3", ["--c" as string]: item.color } as CSSProperties;
 
   const rest = () => {
     api.start({ rx: 0, ry: 0, s: 1 });
-    clearDeck();
-    setBookOpen(false);
     onHot(null);
   };
   const highlight = () => {
     onHot(item.name);
-    playDeck();
-    if (isBooks && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) setBookOpen(true);
     if (!canTilt()) return;
-    api.start({ s: 1.08 });
+    api.start({ s: 1.04 });
   };
 
   const onPointerMove = (event: PointerEvent<HTMLElement>) => {
@@ -210,17 +217,18 @@ function LabTile({
     const px = (event.clientX - box.left) / box.width - 0.5;
     const py = (event.clientY - box.top) / box.height - 0.5;
     api.start({
-      rx: Math.max(-9, Math.min(9, -py * 18)),
-      ry: Math.max(-11, Math.min(11, px * 22)),
-      s: 1.08,
+      rx: Math.max(-6, Math.min(6, -py * 12)),
+      ry: Math.max(-7, Math.min(7, px * 14)),
+      s: 1.04,
     });
   };
 
   const body = (
     <>
       <animated.span
-        className={`lab-frame lab-frame-${place.tone}`}
-        style={{ height: place.frame }}
+        className={`lab-frame${isDeck ? " lab-frame-deck" : ""}`}
+        data-go={goMark(item, caseHref)}
+        style={{ height: 300 }}
       >
         <animated.div
           className="lab-tilt"
@@ -230,7 +238,7 @@ function LabTile({
             ),
           }}
         >
-          <Visual item={item} deckApart={deckApart} bookOpen={bookOpen} />
+          <Visual item={item} />
         </animated.div>
       </animated.span>
       <span className="lab-caption">
@@ -239,7 +247,9 @@ function LabTile({
         </span>
         <span className="lab-name">{item.name}</span>
         <span className="lab-line">{item.line}</span>
-        <span className="lab-link">{external ? `${item.link} ↗` : item.link}</span>
+        <span className="lab-link">
+          {/[→↗↓]$/.test(item.link) ? item.link : external ? `${item.link} ↗` : `${item.link} →`}
+        </span>
       </span>
     </>
   );
@@ -254,13 +264,12 @@ function LabTile({
 
   const tileClass = hot ? "lab-tile is-hot" : "lab-tile";
 
-  if (caseHref === "#") {
-    return (
-      <div className={tileClass} style={style} ref={tileRef as RefObject<HTMLDivElement>} {...hoverProps}>
-        {body}
-      </div>
-    );
-  }
+  const onGuideClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    event.preventDefault();
+    onOpenGuide();
+  };
+
   return (
     <a
       className={`${tileClass} lab-tile-link`}
@@ -268,8 +277,8 @@ function LabTile({
       ref={tileRef as RefObject<HTMLAnchorElement>}
       href={caseHref}
       {...hoverProps}
-      {...(download ? { download: "Traject-Design-Research-Guide.pdf" } : {})}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      {...(guide ? { onClick: onGuideClick } : {})}
     >
       {body}
     </a>
@@ -278,6 +287,8 @@ function LabTile({
 
 export function LabBento() {
   const [hot, setHot] = useState<string | null>(null);
+  const [guideOpen, setGuideOpen] = useState(false);
+  const closeGuide = useCallback(() => setGuideOpen(false), []);
   const items = order.map((name) => {
     const item = site.lab.find((entry) => entry.name === name);
     if (!item) throw new Error(`Missing lab item: ${name}`);
@@ -285,15 +296,13 @@ export function LabBento() {
   });
 
   return (
-    <div className={hot ? "lab-bento is-hovering" : "lab-bento"}>
-      {items.map((item) => (
-        <LabTile
-          item={item}
-          key={item.name}
-          hot={hot === item.name}
-          onHot={setHot}
-        />
-      ))}
-    </div>
+    <>
+      <div className={hot ? "lab-bento is-hovering" : "lab-bento"}>
+        {items.map((item) => (
+          <LabTile item={item} key={item.name} hot={hot === item.name} onHot={setHot} onOpenGuide={() => setGuideOpen(true)} />
+        ))}
+      </div>
+      <GuideModal open={guideOpen} onClose={closeGuide} />
+    </>
   );
 }

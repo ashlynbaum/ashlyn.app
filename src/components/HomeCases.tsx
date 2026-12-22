@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { animated, to, useSpring } from "@react-spring/web";
 import { useRef, useState, type CSSProperties, type PointerEvent } from "react";
-import { FactoryBoard } from "@/components/FactoryBoard";
 import { site } from "@/lib/site";
 
 type HomeCase = (typeof site.homeCases)[number];
@@ -18,40 +17,33 @@ function canTilt() {
   );
 }
 
-function Browser({ src, alt, tall }: { src: string; alt: string; tall: number }) {
+function visualAlt(item: HomeCase) {
+  if (item.id === "valleyai") {
+    return "Before, a full team shipped one change; now three people and the code factory ship fifty in the same time";
+  }
+  if (item.id === "freshpaint") {
+    return "Freshpaint AI: answering which platforms send the most traffic, with a chart and a funnel";
+  }
+  if (item.id === "onesignal") {
+    return "OneSignal Email composer, with subject, preheader, and drag-and-drop content blocks";
+  }
+  return "Accreditron supports the audit process: which steps happen in the app and which happen outside it";
+}
+
+function CaseVisual({ item }: { item: HomeCase }) {
+  const src = typeof item.visual === "string" ? item.visual : item.visual[0];
+  const art = "visualStyle" in item && item.visualStyle === "art";
+  if (art) {
+    return <img className={`home-case-art home-case-art-${item.id}`} src={src} alt={visualAlt(item)} />;
+  }
   return (
-    <span className="case-window">
-      <span className="case-window-bar">
+    <span className={`home-case-shot home-case-shot-${item.id}`}>
+      <span className="home-case-shot-bar">
         <span />
         <span />
         <span />
       </span>
-      <img src={src} alt={alt} style={{ height: tall }} />
-    </span>
-  );
-}
-
-function Visual({ item }: { item: HomeCase }) {
-  if (item.visual === "factory-board") return <FactoryBoard />;
-  if (Array.isArray(item.visual)) {
-    return (
-      <>
-        <span className="case-window-tilt case-window-left">
-          <Browser src={item.visual[0]} alt="Accreditron information request, with completed sections ticked" tall={260} />
-        </span>
-        <span className="case-window-tilt case-window-right">
-          <Browser src={item.visual[1]} alt="Accreditron organisation profile with shared reports" tall={260} />
-        </span>
-      </>
-    );
-  }
-  const alt =
-    item.id === "freshpaint"
-      ? "Freshpaint AI: answering which platforms send the most traffic, with a chart and a funnel"
-      : "OneSignal Email product tour";
-  return (
-    <span className={item.id === "onesignal" ? "case-window-tilt case-window-onesignal" : "case-window-tilt case-window-fresh"}>
-      <Browser src={item.visual} alt={alt} tall={item.id === "onesignal" ? 300 : 330} />
+      <img src={src} alt={visualAlt(item)} />
     </span>
   );
 }
@@ -60,8 +52,6 @@ function CaseTile({ item }: { item: HomeCase }) {
   const tileRef = useRef<HTMLAnchorElement>(null);
   const [hot, setHot] = useState(false);
   const [motion, api] = useSpring(() => ({ rx: 0, ry: 0, s: 1, config: spring }));
-  const frame = item.span === 7 && item.id === "valleyai" ? 460 : item.span === 5 && item.id === "freshpaint" ? 460 : 420;
-  const tone = item.id === "valleyai" || item.id === "freshpaint" ? "plain" : item.id === "onesignal" ? "coral" : "blue";
 
   const rest = () => {
     setHot(false);
@@ -90,25 +80,30 @@ function CaseTile({ item }: { item: HomeCase }) {
       onPointerLeave={rest}
       onBlur={rest}
     >
-      <span className={`home-case-frame home-case-${tone}`} style={{ height: frame }}>
+      <span className="home-case-frame" style={{ background: item.color }}>
+        <span className="home-case-copy">
+          <span className="home-case-where">{item.where}</span>
+          <span>
+            <strong className="home-case-n">{item.n}</strong>
+            <span className="home-case-msg">{item.msg}</span>
+            <span className="home-case-sub">{item.sub}</span>
+          </span>
+        </span>
         <animated.span
           className="home-case-visual"
           style={{
             transform: to([motion.rx, motion.ry, motion.s], (rx, ry, s) =>
-              hot ? `perspective(700px) rotateX(${rx}deg) rotateY(${ry}deg) scale(${s})` : `perspective(700px) rotateX(${rx}deg) rotateY(${ry}deg) scale(${s})`,
+              hot
+                ? `perspective(700px) rotateX(${rx}deg) rotateY(${ry}deg) scale(${s})`
+                : `perspective(700px) rotateX(${rx}deg) rotateY(${ry}deg) scale(${s})`,
             ),
           }}
         >
-          <Visual item={item} />
+          <CaseVisual item={item} />
         </animated.span>
       </span>
       <span className="home-case-cap">
-        <span className="home-case-where">{item.where}</span>
         <span className="home-case-title">{item.title}</span>
-        <span className="home-case-result">
-          <strong>{item.n}</strong>
-          <span>{item.line}</span>
-        </span>
         <span className="home-case-read">
           <span className="case-sweep">{site.ui.readCase.replace(/\s*→\s*$/, "")}</span>
           <span className="case-arrow" aria-hidden="true">

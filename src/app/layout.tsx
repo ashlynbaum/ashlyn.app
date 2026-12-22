@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Martian_Mono, Schibsted_Grotesk } from "next/font/google";
+import { Martian_Mono, Newsreader, Schibsted_Grotesk } from "next/font/google";
+import { HomeReturn } from "@/components/HomeReturn";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -15,6 +16,13 @@ const martian = Martian_Mono({
   weight: ["400"],
   display: "swap",
   variable: "--font-martian",
+});
+
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  display: "swap",
+  variable: "--font-newsreader",
 });
 
 export const viewport: Viewport = {
@@ -44,12 +52,15 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${schibsted.variable} ${martian.variable}`}>
+    <html lang="en" className={`${schibsted.variable} ${martian.variable} ${newsreader.variable}`}>
       <head>
         <link rel="preload" as="image" href="/assets/desk-top.jpg" />
         <link rel="preload" as="image" href="/assets/desk-front.jpg" />
       </head>
-      <body>{children}</body>
+      <body>
+        <HomeReturn />
+        {children}
+      </body>
     </html>
   );
 }

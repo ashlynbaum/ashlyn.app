@@ -18,7 +18,7 @@
         }
       },
       "skipLink": "Skip the intro ↓",
-      "proofLine": "Principal PM for AI products. Most recently, Freshpaint CRO: 45 customers using it within two weeks of launch."
+      "proofLine": "Principal PM for AI products. Most recently, Freshpaint CRO: 1 in 6 customers (45 of 270) using it within two weeks of launch."
     },
     "fitIntro": {
       "heading": "Where I fit best",
@@ -294,7 +294,7 @@
       "c": "#FF5C39",
       "name": "Freshpaint",
       "role": "Principal PM, AI · 2024-26",
-      "desc": "Built the AI marketing analysis and recommendations product: 40% adoption in a quarter."
+      "desc": "Built the AI marketing analysis and recommendations product: 1 in 6 customers (45 of 270) using it within two weeks."
     },
     {
       "c": "#3D7BFF",
@@ -411,7 +411,7 @@
   ],
   "caseStudies": {
     "valleyai": {
-      "color": "#C6FF3D",
+      "color": "#2EE6C5",
       "where": "Valley AI · Navable",
       "title": "A code factory that ships 50x faster",
       "dek": "Navable needed a whole new product, fast, in a domain where nobody on the team was an expert. With a small team, I helped build a code factory: people write the spec and judge the result, and agents do the building, testing and merging in between.",
@@ -558,29 +558,34 @@
           "what": "people, with the factory doing the building in between."
         }
       ],
-      "artifacts": []
+      "artifacts": [],
+      "leadImg": "/assets/cases/valleyai-factory-50x.png",
+      "leadAlt": "Before, a full team shipped one change; now three people and the code factory ship fifty in the same time",
+      "leadN": "50x",
+      "leadMsg": "Faster shipping, with a team of three.",
+      "leadSub": "Work that used to need a full product team. Three of us write the specs and judge the results; agents build, test and merge."
     },
     "freshpaint": {
       "color": "#C6FF3D",
       "where": "Freshpaint · AI Products",
-      "title": "From dashboards to recommendations",
-      "dek": "How a healthcare marketing platform moved from dashboards to an AI that analyzes marketing data and recommends what to do, with agents that act on it.",
+      "title": "From a feature request to a product strategy",
+      "dek": "Customers asked for session replay. I shipped conversion rate optimization (CRO) built for healthcare, led by AI, and 45 of our 270 customers, about 1 in 6, were using it within two weeks of launch.",
       "meta": [
         {
           "k": "Role",
-          "v": "Principal PM, AI"
+          "v": "Principal PM: strategy, packaging, roadmap and launch"
         },
         {
-          "k": "When",
-          "v": "2024-26"
+          "k": "Launched",
+          "v": "June 2026, at House Call Boston"
         },
         {
-          "k": "Industry",
-          "v": "Healthcare marketing, inside HIPAA"
+          "k": "Team",
+          "v": "2 squads: 7 engineers, 1 designer"
         },
         {
-          "k": "Scope",
-          "v": "AI analysis, recommendations, agents and the AI factory"
+          "k": "Customers",
+          "v": "Healthcare marketing teams, under HIPAA"
         }
       ],
       "heroSlot": "Freshpaint AI recommendations: hero screenshot",
@@ -588,52 +593,57 @@
       "heroAlt": "Freshpaint AI answering which ad platforms send the most landing-page traffic, then showing conversion metrics and a booking funnel, with a suggestion to launch a survey on the weakest path",
       "heroFit": "contain",
       "heroBg": "#F4F5F7",
-      "problem": "Hundreds of hours with healthcare marketers surfaced the same three problems: privacy, measurement and performance. Dashboards showed the data; nobody had time to act on it.",
+      "problem": "Ten-plus customers asked for session replay, and some left for a competitor selling it. Research showed the real gap: healthcare marketers could see the ad click and the booking, but nothing in between, because standard CRO tools get switched off on the HIPAA-sensitive pages that matter most.",
       "did": [
         {
           "n": "01",
-          "h": "Made recommendations the product",
-          "p": "Led the shift from dashboards that show data to an AI that analyzes marketing performance and recommends what to do next."
+          "h": "Reframed the request",
+          "p": "Turned “give us replay” into CRO built for healthcare, aimed at the numbers marketers are measured on: conversion rate, return on ad spend and acquisition cost. Replay became one of six components."
         },
         {
           "n": "02",
-          "h": "Gave the AI hands",
-          "p": "Shipped agents that act on those recommendations instead of leaving them as insights."
+          "h": "Made AI the lead",
+          "p": "An AI layer over web analytics, funnels and surveys that answers “what should I fix?” in plain language, because a lean marketing team doesn’t want five more dashboards."
         },
         {
           "n": "03",
-          "h": "Built the system behind it",
-          "p": "Launched an AI factory: a repeatable way for the team to ship AI features again and again."
+          "h": "Built it alongside the team",
+          "p": "Ran 5–10 customer calls a week with engineers and our designer listening in. Prototyped ideas myself, and built and shipped personas, shared context and custom reports."
+        }
+      ],
+      "calls": [
+        {
+          "k": "Packaging",
+          "h": "CRO in every tier, not a new add-on",
+          "p": "Freshpaint had always priced features one by one. Putting core CRO in every tier removed buying friction; heatmaps and replay gave customers a reason to move up."
+        },
+        {
+          "k": "Breadth vs. depth",
+          "h": "The full suite first, depth later",
+          "p": "Four components shipped on the launch date. The two hardest builds, heatmaps and replay, followed by week 8 instead of holding the date."
+        },
+        {
+          "k": "AI pricing",
+          "h": "Included, with a high cap",
+          "p": "AI wasn’t metered. It came with the platform, with a daily cap set high on purpose: worst-case cost was bounded, and no customer ever hit it."
         }
       ],
       "results": [
         {
-          "n": "40%",
-          "what": "of customers adopted the AI product within one quarter."
+          "n": "20",
+          "what": "customers asked for early access before launch, each through their account manager."
         },
         {
-          "n": "$M",
-          "what": "in retained accounts."
+          "n": "1 in 6",
+          "what": "customers (45 of 270) using it within two weeks of launch."
         },
         {
-          "n": "HIPAA",
-          "what": "compliant throughout, for healthcare marketers."
+          "n": "500h",
+          "what": "of agency time one customer saved, building personas with Freshpaint AI."
         }
       ],
-      "artifacts": [
-        {
-          "slot": "Before: the dashboard",
-          "cap": "Where customers started."
-        },
-        {
-          "slot": "After: a recommendation with an agent acting",
-          "cap": "The new way customers work."
-        },
-        {
-          "slot": "Adoption chart",
-          "cap": "The first quarter after launch."
-        }
-      ]
+      "diff": "I set the north star at one AI conversation per week per organization. Customers actually came to it on a fortnightly or monthly reporting cycle, so the goal was hard to hit and hard to measure. I’d keep the ambition, which kept us shipping, and pair it with a second goal that matches how customers really report.",
+      "artifacts": []
     },
     "onesignal": {
       "color": "#FF5C39",
@@ -660,7 +670,7 @@
       ],
       "heroSlot": "OneSignal Email: product screenshot",
       "heroImg": "/assets/work/onesignal.jpg",
-      "heroAlt": "OneSignal Email product tour",
+      "heroAlt": "OneSignal Email composer, with subject, preheader, and drag-and-drop content blocks",
       "problem": "Email was an emerging product on a platform sending 14B messages a day, mostly push. It needed to earn its place.",
       "did": [
         {
@@ -710,28 +720,28 @@
     },
     "accreditron": {
       "color": "#3D7BFF",
-      "where": "Accreditron · Founder",
+      "where": "Traject · Founder & CEO",
       "title": "From first interview to acquisition",
-      "dek": "Founding and running a company for GovTech and social-sector organizations, through to an exit.",
+      "dek": "As CEO of Traject, a product and research studio for government and the social sector, I built Accreditron, an auditing platform for health and social-sector providers, and took it through to its acquisition by Bamboo Creative.",
       "meta": [
         {
           "k": "Role",
-          "v": "Founding CEO"
+          "v": "Founder and CEO, Traject"
         },
         {
           "k": "When",
-          "v": "2016-20"
+          "v": "2016–20"
         },
         {
           "k": "Industry",
-          "v": "GovTech and social sector"
+          "v": "Government, health and social sector"
         },
         {
-          "k": "Team",
-          "v": "Up to 15 people"
+          "k": "Outcome",
+          "v": "Acquired by Bamboo Creative"
         }
       ],
-      "heroSlot": "Accreditron: product or team photo",
+      "heroSlot": "Accreditron",
       "heroImg": "/assets/cases/accreditron-request.jpg",
       "heroAlt": "Accreditron information request: a provider working through sections such as staffing, finances and governance, with completed sections ticked",
       "heroFit": "cover",
@@ -739,52 +749,48 @@
       "img2": "/assets/cases/accreditron-profile.jpg",
       "img2Alt": "Accreditron organisation profile showing published reports, who published them and who can see them",
       "img2Cap": "Organisation profiles: one shared source of truth for reports, with fine-grained access.",
-      "problem": "GovTech and social-sector organizations had complex, many-stakeholder needs that off-the-shelf tools didn’t meet.",
+      "problem": "Health and social-sector providers answer the same questions again and again across audits, accreditations and tenders: 50–80% of what they supply has already been asked for by someone else. A single audit can cost over $10k.",
       "did": [
         {
           "n": "01",
-          "h": "Started with interviews",
-          "p": "Ran hundreds of customer interviews before and while building."
+          "h": "Answer once, reuse everywhere",
+          "p": "Built information requests that remember a provider’s answers, so a repeated question only needs a quick check that it’s still up to date."
         },
         {
           "n": "02",
-          "h": "Built the team",
-          "p": "Grew the company to up to 15 people."
+          "h": "Shared reports, with control",
+          "p": "Reports live on each organisation’s profile, visible to one organisation, a few, or a whole group, so nobody has to email for the latest copy."
         },
         {
           "n": "03",
-          "h": "Won the contracts",
-          "p": "Closed government, enterprise and nonprofit customers."
+          "h": "Research-led from day one",
+          "p": "Ran interviews, workshops and usability tests with organisations from very small to very large, then shared those methods in a guide Traject handed out at conferences."
         }
       ],
       "results": [
+        {
+          "n": "Pilots",
+          "what": "auditing mental health and addiction providers, starting with pre-audit information collection."
+        },
         {
           "n": "15",
           "what": "people on the team at its largest."
         },
         {
-          "n": "ARR",
-          "what": "recurring revenue from government, enterprise and nonprofit customers."
-        },
-        {
           "n": "Exit",
-          "what": "acquired."
+          "what": "acquired by Bamboo Creative."
         }
       ],
-      "artifacts": [
-        {
-          "slot": "The product",
-          "cap": "What customers used."
-        },
-        {
-          "slot": "The team",
-          "cap": "Accreditron at its largest."
-        },
-        {
-          "slot": "Acquisition announcement",
-          "cap": "The exit."
-        }
-      ],
+      "artifacts": [],
+      "download": {
+        "href": "/assets/traject-design-research-guide.pdf",
+        "file": "Traject-Design-Research-Guide.pdf",
+        "cover": "/assets/cases/traject-guide-cover.jpg",
+        "title": "Design Research: a six-minute guide",
+        "meta": "Traject · Free download · PDF · 8 pages",
+        "line": "Traject’s guide to interviews, workshops and usability testing, handed out at conferences while I was CEO: the same methods we used to build Accreditron.",
+        "button": "Download the guide ↓"
+      },
       "governmentWork": {
         "title": "Traject’s government work",
         "items": [
@@ -800,15 +806,11 @@
           }
         ]
       },
-      "download": {
-        "href": "/assets/traject-design-research-guide.pdf",
-        "file": "Traject-Design-Research-Guide.pdf",
-        "cover": "/assets/cases/traject-guide-cover.jpg",
-        "title": "Design Research: a six-minute guide",
-        "meta": "Traject · Free download · PDF · 8 pages",
-        "line": "Traject’s guide to interviews, workshops and usability testing, handed out at conferences while I was CEO: the same methods we used to build Accreditron.",
-        "button": "Download the guide ↓"
-      }
+      "leadN": "Exit",
+      "leadMsg": "Acquired by Bamboo Creative.",
+      "leadSub": "Accreditron took providers from answering the same audit questions again and again to answering once and sharing with control.",
+      "leadImg": "/assets/cases/accreditron-audit-flow.png",
+      "leadAlt": "Accreditron supports the audit process: which steps happen in the app and which happen outside it"
     },
     "nowthen": {
       "color": "#FF5C39",
@@ -835,21 +837,21 @@
       ],
       "heroPhones": [
         {
-          "img": "/assets/cases/nowthen/nowthen-claim.jpg",
+          "img": "/assets/phones/phone-nowthen-claim.webp",
           "alt": "Claim screen: your plan, minus the PDF",
           "rot": "-5deg",
           "y": "24px",
           "isl": "none"
         },
         {
-          "img": "/assets/cases/nowthen/nowthen-today.jpg",
+          "img": "/assets/phones/phone-nowthen-today.webp",
           "alt": "Today screen: 5 down, 5 to go",
           "rot": "0deg",
           "y": "0px",
           "isl": "none"
         },
         {
-          "img": "/assets/cases/nowthen/nowthen-mosaic.jpg",
+          "img": "/assets/phones/phone-nowthen-mosaic.webp",
           "alt": "Mosaic screen: 5 tiles down, 37 to lay",
           "rot": "5deg",
           "y": "24px",
@@ -882,17 +884,17 @@
           "p": "The practitioner shares a link. The patient claims the plan, chooses what to share, sets roughly when their day happens, and turns on reminders.",
           "shots": [
             {
-              "img": "/assets/cases/nowthen/nowthen-claim.jpg",
+              "img": "/assets/phones/phone-nowthen-claim.webp",
               "alt": "Claim screen",
               "cap": "Claim: the plan, before any account."
             },
             {
-              "img": "/assets/cases/nowthen/nowthen-consent.jpg",
+              "img": "/assets/phones/phone-nowthen-consent.webp",
               "alt": "Consent screen",
               "cap": "Consent: four choices, per protocol."
             },
             {
-              "img": "/assets/cases/nowthen/nowthen-setday.jpg",
+              "img": "/assets/phones/phone-nowthen-setday.webp",
               "alt": "Set your day screen",
               "cap": "Your day: steps hang off moments."
             }
@@ -904,17 +906,17 @@
           "p": "Today shows what’s next. Each step explains itself in the practitioner’s words, and changes arrive as offers, never surprises.",
           "shots": [
             {
-              "img": "/assets/cases/nowthen/nowthen-today.jpg",
+              "img": "/assets/phones/phone-nowthen-today.webp",
               "alt": "Today screen",
               "cap": "Today: what’s next, and today’s tile."
             },
             {
-              "img": "/assets/cases/nowthen/nowthen-item.jpg",
+              "img": "/assets/phones/phone-nowthen-item.webp",
               "alt": "Step detail screen",
               "cap": "A step: the why, the history, a private note."
             },
             {
-              "img": "/assets/cases/nowthen/nowthen-change.jpg",
+              "img": "/assets/phones/phone-nowthen-change.webp",
               "alt": "Suggested change screen",
               "cap": "A change: the plan runs until you answer."
             }
@@ -926,12 +928,12 @@
           "p": "Every day lays a tile, even an imperfect one. At the end, the protocol becomes a mosaic, with the numbers that matter beside it.",
           "shots": [
             {
-              "img": "/assets/cases/nowthen/nowthen-mosaic.jpg",
+              "img": "/assets/phones/phone-nowthen-mosaic.webp",
               "alt": "Mosaic screen",
               "cap": "The mosaic, filling in week by week."
             },
             {
-              "img": "/assets/cases/nowthen/nowthen-complete.jpg",
+              "img": "/assets/phones/phone-nowthen-complete.webp",
               "alt": "Protocol complete screen",
               "cap": "Done: forty-two tiles, one mosaic."
             }
@@ -999,7 +1001,7 @@
       ],
       "heroPhones": [
         {
-          "img": "/assets/lab/french-vocab-phone.jpg",
+          "img": "/assets/phones/phone-french-vocab.webp",
           "alt": "A French vocab video: un macaron, a macaron",
           "rot": "0deg",
           "y": "0px",
@@ -1107,6 +1109,33 @@
           "fail": "A failed check means nothing is scheduled."
         }
       ],
+      "videosLine": "Four recent lessons. Each one is about 35 seconds, with five words, and each was checked before it was scheduled.",
+      "videos": [
+        {
+          "src": "/assets/cases/french-vocab/kitchen-4-p1.mp4",
+          "poster": "/assets/cases/french-vocab/kitchen-4-p1.jpg",
+          "title": "Kitchen vocab 4, part 1",
+          "words": "nappe, carafe, saladier, rouleau, planche"
+        },
+        {
+          "src": "/assets/cases/french-vocab/kitchen-4-p2.mp4",
+          "poster": "/assets/cases/french-vocab/kitchen-4-p2.jpg",
+          "title": "Kitchen vocab 4, part 2",
+          "words": "tire-bouchon, lave-vaisselle, cocotte, gobelet, entonnoir"
+        },
+        {
+          "src": "/assets/cases/french-vocab/fruit-3-p1.mp4",
+          "poster": "/assets/cases/french-vocab/fruit-3-p1.jpg",
+          "title": "Fruit and vegetables 3, part 1",
+          "words": "abricot, prune, framboise, mangue, haricot"
+        },
+        {
+          "src": "/assets/cases/french-vocab/fruit-3-p2.mp4",
+          "poster": "/assets/cases/french-vocab/fruit-3-p2.jpg",
+          "title": "Fruit and vegetables 3, part 2",
+          "words": "maïs, radis, citrouille, ail, patate"
+        }
+      ],
       "results": [
         {
           "n": "5",
@@ -1119,7 +1148,10 @@
       ],
       "artifacts": [],
       "liveHref": "https://www.tiktok.com/@french.vocab",
-      "liveLabel": "@french.vocab"
+      "liveLabel": "@french.vocab",
+      "kicker": "How it’s made",
+      "visitHref": "https://www.tiktok.com/@french.vocab",
+      "visitLabel": "Watch @french.vocab on TikTok"
     }
   },
   "lab": [
@@ -1130,11 +1162,11 @@
       "link": "nowthenapp.com",
       "href": "https://nowthenapp.com",
       "color": "#B07CFF",
-      "image": "/assets/cases/nowthen/nowthen-today.jpg",
+      "image": "/assets/phones/phone-nowthen-today.webp",
       "images": [
-        "/assets/cases/nowthen/nowthen-claim.jpg",
-        "/assets/cases/nowthen/nowthen-today.jpg",
-        "/assets/cases/nowthen/nowthen-mosaic.jpg"
+        "/assets/phones/phone-nowthen-claim.webp",
+        "/assets/phones/phone-nowthen-today.webp",
+        "/assets/phones/phone-nowthen-mosaic.webp"
       ]
     },
     {
@@ -1143,18 +1175,18 @@
       "line": "A financial-independence calculator that makes retirement math approachable.",
       "link": "whencaniquitmyjob.com",
       "href": "https://whencaniquitmyjob.com",
-      "color": "#C6FF3D",
+      "color": "#FF5C39",
       "image": "/assets/lab/whencaniquit-results.jpg"
     },
     {
       "kind": "AI pipeline",
       "name": "French vocab, daily",
-      "line": "Makes one five-word half of a queued French lesson, checks it, and schedules it to TikTok.",
-      "link": "Case study →",
+      "line": "Writes, renders and posts a French vocab video to TikTok every day, on its own.",
+      "link": "See how it’s made →",
       "href": "/work/frenchvocab/",
       "color": "#C6FF3D",
       "caseId": "frenchvocab",
-      "image": "/assets/lab/french-vocab-phone.jpg"
+      "image": "/assets/phones/phone-french-vocab.webp"
     },
     {
       "kind": "App",
@@ -1162,7 +1194,7 @@
       "line": "An app for designing better team rituals, built around a deck of ceremony cards.",
       "link": "minimal.cards",
       "href": "https://minimal.cards",
-      "color": "#3D7BFF",
+      "color": "#B07CFF",
       "images": [
         "/assets/lab/mvc-void.png",
         "/assets/lab/mvc-hackathon.png",
@@ -1173,15 +1205,16 @@
       "kind": "Resource",
       "name": "Design Research, a six-minute guide",
       "line": "Traject’s conference guide to interviews, workshops and usability testing, from my time as CEO.",
-      "link": "Open the guide →",
-      "href": "/lab/design-research/",
-      "color": "#C6FF3D",
-      "image": "/assets/cases/traject-guide-cover.jpg"
+      "link": "Read the guide →",
+      "href": "/assets/traject-design-research-guide.pdf",
+      "color": "#2EE6C5",
+      "image": "/assets/cases/traject-guide-cover.jpg",
+      "viewer": "pdf-modal"
     },
     {
       "kind": "Writing",
       "name": "Product Development Handbook",
-      "line": "v1 is the pre-AI edition, for teams of specialists. v2, on how the roles merge with AI, is a draft.",
+      "line": "How product teams work, from discovery to delivery. A new version, on how the roles merge with AI, is coming soon.",
       "link": "Read v1",
       "href": "/handbook/v1/",
       "color": "#3D7BFF",
@@ -1201,8 +1234,9 @@
       "line": "Reviewed and edited “Aligned: Stakeholder Management for Product Leaders”; named in the thanks.",
       "link": "Book",
       "href": "https://www.alignedthebook.com/",
-      "color": "#B07CFF",
-      "image": "/assets/lab/aligned-books.webp"
+      "color": "#FF5C39",
+      "image": "/assets/lab/aligned-cover-flat.jpg",
+      "visual": "book"
     }
   ],
   "aboutKeys": [
@@ -1516,43 +1550,50 @@
       "where": "Valley AI · Navable",
       "title": "A code factory that ships 50x faster",
       "n": "50x",
-      "line": "faster shipping, with a team of three",
-      "color": "#C6FF3D",
-      "visual": "factory-board",
-      "span": 7
+      "color": "#2EE6C5",
+      "visual": "/assets/cases/valleyai-factory-50x.png",
+      "span": 6,
+      "msg": "Faster shipping, with a team of three.",
+      "sub": "A code factory for a whole new product.",
+      "style": "message",
+      "visualStyle": "art"
     },
     {
       "id": "freshpaint",
       "where": "Freshpaint · AI products",
       "title": "From a feature request to a product strategy",
-      "n": "45",
-      "line": "customers using it within two weeks of launch",
+      "n": "1 in 6",
       "color": "#C6FF3D",
       "visual": "/assets/cases/freshpaint-ai.jpg",
-      "span": 5
+      "span": 6,
+      "msg": "45 of 270 customers using it within two weeks.",
+      "sub": "A feature request became a CRO product for healthcare.",
+      "style": "message"
     },
     {
       "id": "onesignal",
       "where": "OneSignal · Email",
       "title": "Turning a new channel into a growth driver",
       "n": "4x",
-      "line": "revenue in six months, 6x within a year",
       "color": "#FF5C39",
       "visual": "/assets/work/onesignal.jpg",
-      "span": 5
+      "span": 6,
+      "style": "message",
+      "msg": "Email revenue in six months.",
+      "sub": "Then 6x within a year."
     },
     {
       "id": "accreditron",
       "where": "Traject · Founder & CEO",
       "title": "From first interview to acquisition",
       "n": "Exit",
-      "line": "Accreditron, acquired by Bamboo Creative",
       "color": "#3D7BFF",
-      "visual": [
-        "/assets/cases/accreditron-request.jpg",
-        "/assets/cases/accreditron-profile.jpg"
-      ],
-      "span": 7
+      "visual": "/assets/cases/accreditron-audit-flow.png",
+      "span": 6,
+      "style": "message",
+      "msg": "Acquired by Bamboo Creative.",
+      "sub": "Plus MBIE’s first agile contract and Immigration New Zealand’s first usability research.",
+      "visualStyle": "art"
     }
   ],
   "about": {
@@ -1563,7 +1604,7 @@
     "paragraphs": [
       "I’m a product leader in Austin, and I’ve spent 13+ years building products at startups and established tech companies, including two YC-backed teams.",
       "I started out as a software engineer, then founded Traject, a product and research studio. We held MBIE’s first agile contract, ran Immigration New Zealand’s first round of usability research, and built Accreditron, which Bamboo Creative acquired.",
-      "Since then I’ve built products at OneSignal, Gig Wage and Freshpaint, and launched AI factories at Freshpaint and Navable. Now I run Valley AI, helping product teams ship AI, not just pilot it.",
+      "Since then I’ve built products at OneSignal, Gig Wage and Freshpaint. Now I run Valley AI, helping product teams ship AI, not just pilot it.",
       "I still build. Most evenings that means shipping something small with AI tools, just to see if it works."
     ],
     "facts": [
@@ -1577,11 +1618,7 @@
       },
       {
         "n": "1",
-        "label": "company sold"
-      },
-      {
-        "n": "2",
-        "label": "AI factories launched"
+        "label": "company acquired"
       }
     ],
     "now": "Running Valley AI, a product and AI transformation practice in Austin, TX."

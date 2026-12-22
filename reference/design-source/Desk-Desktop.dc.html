@@ -159,7 +159,7 @@ a{color:#F2E8DC;text-decoration:none}a:hover{opacity:.7}
 <sc-if value="{{ hlSpec }}" hint-placeholder-val="{{ false }}">
 <h1 style="margin: 0 auto; max-width: 1080px; font-weight: 800; font-size: 96px; line-height: .95; letter-spacing: -.045em">I ship AI products people <span style="color: {{ accent }}">actually use</span>.</h1>
 </sc-if>
-<p style="margin: 22px auto 0; max-width: 760px; font-size: 20px; line-height: 1.45; color: {{ t.text2 }}">Principal PM for AI products. Most recently, Freshpaint CRO: 45 customers using it within two weeks of launch.</p>
+<p style="margin: 22px auto 0; max-width: 760px; font-size: 20px; line-height: 1.45; color: {{ t.text2 }}">Principal PM for AI products. Most recently, Freshpaint CRO: 1 in 6 customers (45 of 270) using it within two weeks of launch.</p>
 <sc-if value="{{ pillOn }}" hint-placeholder-val="{{ true }}">
 <div style="display: inline-flex; align-items: center; gap: 14px; margin-top: 34px; padding: 8px 8px 8px 22px; border-radius: 40px; background: rgba(10,10,10,.72); backdrop-filter: blur(8px); pointer-events: {{ heroPE }}">
 <span style="width: 8px; height: 8px; border-radius: 50%; background: {{ accent }}; box-shadow: 0 0 10px {{ accent }}"></span>
@@ -519,7 +519,7 @@ nav: (() => { const go = (id) => (e) => { const root = e.currentTarget.closest('
 caseOn: !!this.state.caseId, caseId: this.state.caseId || 'freshpaint',
 closeCase: () => this.setState({ caseId: null }),
 openSelCase: () => { if (sel) openCase(sel.caseId); },
-caseTabs: [['valleyai', 'Valley AI', C.terra], ['freshpaint', 'Freshpaint', C.terra], ['onesignal', 'OneSignal', C.ochre], ['accreditron', 'Accreditron', C.sage], ['frenchvocab', 'French vocab', C.terra]].map((x) => { const on = this.state.caseId === x[0]; return { label: x[1], color: x[2], cur: on ? 'page' : 'false', under: on ? x[2] : 'transparent', fg: on ? t.text : t.muted, pick: () => this.setState({ caseId: x[0] }) }; }),
+caseTabs: [['valleyai', 'Valley AI', C.mint], ['freshpaint', 'Freshpaint', C.terra], ['onesignal', 'OneSignal', C.ochre], ['accreditron', 'Accreditron', C.sage], ['frenchvocab', 'French vocab', C.terra]].map((x) => { const on = this.state.caseId === x[0]; return { label: x[1], color: x[2], cur: on ? 'page' : 'false', under: on ? x[2] : 'transparent', fg: on ? t.text : t.muted, pick: () => this.setState({ caseId: x[0] }) }; }),
 pvCta: this.state.hover && CASEOF[this.state.hover] ? 'Click to open the case study →' : 'Case study coming soon',
 quotes: [ { text: 'Add a line from a former manager: what changed because Ashlyn was there.', who: 'Name · Role, Company', color: C.terra }, { text: 'Add a line from an engineer or designer: what it was like to build with her.', who: 'Name · Role, Company', color: C.ochre }, { text: 'Add a line from a customer or founder you advised.', who: 'Name · Role, Company', color: C.sage } ],
 hasSel: !!sel, noSel: !sel, cardsOn: !sel && !this.state.other, fadeO: this.state.fade ? 0 : 1, fadeTr: this.state.fade ? '0 10px' : '0 0', workNote: sel ? 'Highlighted for ' + sel.label : '',
@@ -541,7 +541,7 @@ proofs: ((ps) => { if (!sel) return ps.map((x) => Object.assign({}, x, { op: 1 }
 { n: 'Exit', what: 'founded, grew to 15 people, acquired', where: 'Traject', color: t.text }
 ]),
 cases: [
-{ open: (e) => { e.preventDefault(); openCase('freshpaint'); }, where: 'Freshpaint · AI Products', title: 'From a feature request to a product strategy', color: C.terra, context: 'Customers asked for session replay; the real gap was everything between the ad click and the booking.', did: 'Reframed it into CRO built for healthcare, led by AI, and put it in every tier.', result: '20 customers asked for early access; 45 were using it within two weeks.' },
+{ open: (e) => { e.preventDefault(); openCase('freshpaint'); }, where: 'Freshpaint · AI Products', title: 'From a feature request to a product strategy', color: C.terra, context: 'Customers asked for session replay; the real gap was everything between the ad click and the booking.', did: 'Reframed it into CRO built for healthcare, led by AI, and put it in every tier.', result: '20 customers asked for early access; 45 of 270, about 1 in 6, were using it within two weeks.' },
 { open: (e) => { e.preventDefault(); openCase('onesignal'); }, where: 'OneSignal · Email', title: 'Turning a new channel into a growth driver', color: C.ochre, context: 'Email was an emerging product on a platform sending 12B messages a day, mostly push.', did: 'Set priorities across four engineering teams and launched onboarding, deliverability and platform capabilities.', result: '4x revenue in six months, 6x within a year.' },
 { open: (e) => { e.preventDefault(); openCase('accreditron'); }, where: 'Traject · Founder & CEO', title: 'From first interview to acquisition', color: C.sage, context: 'A product and research studio for government and the social sector; providers re-supplied 50–80% of the same information for every audit.', did: 'Won MBIE’s first agile contract, ran Immigration New Zealand’s first usability research, and built Accreditron.', result: 'Accreditron was acquired by Bamboo Creative.' },
 ],

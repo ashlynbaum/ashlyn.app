@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { BackLink } from "@/components/BackLink";
 import { GuideReader } from "@/components/GuideReader";
 
 export const metadata: Metadata = {
@@ -14,10 +14,10 @@ export default function DesignResearchPage() {
         Skip to main content
       </a>
       <header className="case-bar">
-        <Link className="back" href="/#lab">
+        <BackLink className="back" href="/#lab">
           <span className="back-desktop">← Back to the lab</span>
           <span className="back-mobile">← Lab</span>
-        </Link>
+        </BackLink>
       </header>
       <main id="main-content">
         <article className="handbook-article guide-article">

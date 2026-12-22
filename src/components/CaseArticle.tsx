@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { FactoryBoard } from "@/components/FactoryBoard";
+import { BackLink } from "@/components/BackLink";
+import { FrenchVideoReel } from "@/components/FrenchVideoReel";
 import { caseTabIds, site, type CaseStudy } from "@/lib/site";
 
 const caseTabs = caseTabIds.map((tabId) => {
@@ -16,7 +17,6 @@ function PhoneFrame({
   alt,
   rot,
   y,
-  bg,
   width,
 }: {
   img: string;
@@ -34,9 +34,7 @@ function PhoneFrame({
         transform: `translateY(${y ?? "0px"}) rotate(${rot ?? "0deg"})`,
       }}
     >
-      <span className="phone-glass" style={bg ? { background: bg } : undefined}>
-        <img src={img} alt={alt} width={756} height={1638} decoding="async" />
-      </span>
+      <img src={img} alt={alt} width={620} height={1260} decoding="async" />
     </figure>
   );
 }
@@ -52,10 +50,10 @@ export function CaseArticle({ id, study }: { id: string; study: CaseStudy }) {
         {site.ui.skipToMain}
       </a>
       <header className="case-bar">
-        <Link className="back" href="/">
+        <BackLink className="back" href="/">
           <span className="back-desktop">{site.ui.backHome}</span>
           <span className="back-mobile">{site.ui.back}</span>
-        </Link>
+        </BackLink>
         <nav className="case-tabs" aria-label="Case studies">
           {caseTabs.map((tab) => (
             <Link
@@ -72,10 +70,17 @@ export function CaseArticle({ id, study }: { id: string; study: CaseStudy }) {
       <main id="main-content">
         <article className="case-article">
           <p className="case-kicker" style={{ color: study.color }}>
-            {site.ui.caseKicker} {study.where}
+            {study.kicker ? `${study.kicker} · ${study.where}` : `${site.ui.caseKicker} ${study.where}`}
           </p>
           <h1>{study.title}</h1>
           <p className="case-dek">{study.dek}</p>
+          {study.visitHref ? (
+            <p className="case-visit">
+              <a href={study.visitHref} target="_blank" rel="noopener noreferrer">
+                {study.visitLabel ?? study.visitHref} <span aria-hidden="true">↗</span>
+              </a>
+            </p>
+          ) : null}
           <dl className="case-meta">
             {study.meta.map((item) => (
               <div key={item.k}>
@@ -91,7 +96,35 @@ export function CaseArticle({ id, study }: { id: string; study: CaseStudy }) {
               </a>
             </p>
           ) : null}
-          {study.heroPhones?.length ? (
+          {study.leadN ? (
+            <div className="case-band" style={{ background: study.color }}>
+              <div>
+                <span className="case-band-n">{study.leadN}</span>
+                {study.leadMsg ? <span className="case-band-msg">{study.leadMsg}</span> : null}
+                {study.leadSub ? <span className="case-band-sub">{study.leadSub}</span> : null}
+              </div>
+              {study.leadImg ? (
+                <img
+                  className="case-band-art"
+                  src={study.leadImg}
+                  alt={study.leadAlt ?? study.title}
+                  width={1600}
+                  height={840}
+                  fetchPriority="high"
+                  decoding="async"
+                />
+              ) : study.heroImg ? (
+                <span className="case-band-shot">
+                  <span className="case-band-shot-bar">
+                    <span />
+                    <span />
+                    <span />
+                  </span>
+                  <img src={study.heroImg} alt={study.heroAlt ?? study.title} />
+                </span>
+              ) : null}
+            </div>
+          ) : study.heroPhones?.length ? (
             <div className="case-phones" style={{ background: `${study.color}22` }}>
               {study.heroPhones.map((phone) => (
                 <PhoneFrame key={phone.img} {...phone} width={214} />
@@ -115,10 +148,6 @@ export function CaseArticle({ id, study }: { id: string; study: CaseStudy }) {
             />
           ) : study.heroSlot ? (
             <div className="case-slot">{study.heroSlot}</div>
-          ) : id === "valleyai" ? (
-            <div className="case-factory">
-              <FactoryBoard />
-            </div>
           ) : null}
           {study.img2 ? (
             <figure className="case-second">
@@ -289,7 +318,13 @@ export function CaseArticle({ id, study }: { id: string; study: CaseStudy }) {
             <h2>
               {nextSection()} {site.ui.resultSection}
             </h2>
-            <div className="result-grid">
+            {study.videos?.length ? (
+              <>
+                {study.videosLine ? <p className="screens-line">{study.videosLine}</p> : null}
+                <FrenchVideoReel videos={study.videos} />
+              </>
+            ) : null}
+            <div className={study.videos?.length ? "result-grid result-grid-compact" : "result-grid"}>
               {study.results.map((result) => (
                 <div key={result.n} className="result-card" style={{ borderTopColor: study.color }}>
                   <div className="big" style={{ color: study.color }}>
