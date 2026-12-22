@@ -59,16 +59,26 @@ export function CaseArticle({ id, study }: { id: string; study: CaseStudy }) {
               height={750}
               fetchPriority="high"
               decoding="async"
+              style={{
+                objectFit: study.heroFit === "contain" ? "contain" : "cover",
+                background: study.heroBg,
+              }}
             />
           ) : (
             <div className="case-slot">{study.heroSlot}</div>
           )}
+          {study.img2 ? (
+            <figure className="case-second">
+              <img src={study.img2} alt={study.img2Alt ?? ""} width={1200} height={750} decoding="async" />
+              {study.img2Cap ? <figcaption>{study.img2Cap}</figcaption> : null}
+            </figure>
+          ) : null}
           <section className="case-sec">
-            <h2>{site.ui.problem}</h2>
+            <h2>01 {site.ui.problem}</h2>
             <p className="case-lead">{study.problem}</p>
           </section>
           <section className="case-sec">
-            <h2>{site.ui.whatIDid}</h2>
+            <h2>02 {site.ui.whatIDid}</h2>
             <ol className="case-did">
               {study.did.map((step) => (
                 <li key={step.n}>
@@ -83,6 +93,22 @@ export function CaseArticle({ id, study }: { id: string; study: CaseStudy }) {
               ))}
             </ol>
           </section>
+          {study.calls?.length ? (
+            <section className="case-results">
+              <h2>03 {site.ui.calls}</h2>
+              <div className="result-grid">
+                {study.calls.map((call) => (
+                  <div key={call.k} className="result-card" style={{ borderTopColor: study.color }}>
+                    <div className="call-k" style={{ color: study.color }}>
+                      {call.k}
+                    </div>
+                    <strong className="call-h">{call.h}</strong>
+                    <p>{call.p}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          ) : null}
           {showDraft && (
             <section className="case-sec">
               <h2>{site.ui.choseNot}</h2>
@@ -90,7 +116,9 @@ export function CaseArticle({ id, study }: { id: string; study: CaseStudy }) {
             </section>
           )}
           <section className="case-results">
-            <h2>{site.ui.resultSection}</h2>
+            <h2>
+              {study.calls?.length ? "04" : "03"} {site.ui.resultSection}
+            </h2>
             <div className="result-grid">
               {study.results.map((result) => (
                 <div key={result.n} className="result-card" style={{ borderTopColor: study.color }}>
@@ -115,12 +143,22 @@ export function CaseArticle({ id, study }: { id: string; study: CaseStudy }) {
                   ))}
                 </div>
               </section>
-              <section className="case-sec">
-                <h2>{site.ui.differently}</h2>
-                <div className="draft-box">{site.ui.differentlyPlaceholder}</div>
-              </section>
+              {!study.diff && (
+                <section className="case-sec">
+                  <h2>{site.ui.differently}</h2>
+                  <div className="draft-box">{site.ui.differentlyPlaceholder}</div>
+                </section>
+              )}
             </>
           )}
+          {study.diff ? (
+            <section className="case-sec">
+              <h2>
+                {study.calls?.length ? "05" : "04"} {site.ui.differently}
+              </h2>
+              <p className="case-lead">{study.diff}</p>
+            </section>
+          ) : null}
         </article>
       </main>
     </div>

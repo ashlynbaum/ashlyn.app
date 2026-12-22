@@ -112,7 +112,10 @@ export default function ResumePage() {
                   <div className="resume-item-head">
                     <strong>
                       {project.href !== "#" ? (
-                        <a href={project.href} target="_blank" rel="noopener noreferrer">
+                        <a
+                          href={project.href}
+                          {...(project.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                        >
                           {project.name}
                         </a>
                       ) : (

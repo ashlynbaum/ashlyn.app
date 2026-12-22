@@ -17,7 +17,8 @@
           "specific": "actually use"
         }
       },
-      "skipLink": "Skip the intro ↓"
+      "skipLink": "Skip the intro ↓",
+      "proofLine": "Principal PM for AI products. Most recently, Freshpaint CRO: 45 customers using it within two weeks of launch."
     },
     "fitIntro": {
       "heading": "Where I fit best",
@@ -74,7 +75,12 @@
         "linkedin": "https://www.linkedin.com/in/ashlynbaum",
         "github": "https://github.com/ashlynbaum"
       },
-      "footer": "© 2026 Ashlyn Baum · Austin, TX"
+      "footer": "© 2026 Ashlyn Baum · Austin, TX",
+      "emailCopy": {
+        "hover": "Click to copy",
+        "done": "Copied to clipboard ✓",
+        "live": "Email address copied to clipboard"
+      }
     },
     "shareLinks": "?for=ai | growth | martech | regulated | 0to1 (health → regulated) preselects a fit role"
   },
@@ -652,6 +658,14 @@
     },
     {
       "kind": "Writing",
+      "name": "Design Research, a six-minute guide",
+      "line": "Wrote Traject’s guide to interviews, workshops and usability testing.",
+      "link": "Read the guide",
+      "href": "/assets/traject-design-research-guide.pdf",
+      "color": "#C6FF3D"
+    },
+    {
+      "kind": "Writing",
       "name": "Product Handbooks",
       "line": "Wrote shared playbooks for building good digital products.",
       "link": "Handbooks",
@@ -958,6 +972,7 @@
     "avatarCanvas": "Ashlyn’s 3D avatar, lit by your cursor",
     "quotesKicker": "From people I’ve worked with",
     "metaTitle": "Ashlyn Baum",
-    "metaDescription": "Product leader, founder, and engineer. I build products people love, and the teams that ship them."
+    "metaDescription": "Product leader, founder, and engineer. I build products people love, and the teams that ship them.",
+    "calls": "Three calls I made"
   }
 }

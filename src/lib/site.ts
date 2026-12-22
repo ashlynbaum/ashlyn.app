@@ -40,9 +40,16 @@ export type CaseStudy = {
   heroSlot: string;
   heroImg?: string;
   heroAlt?: string;
+  heroFit?: string;
+  heroBg?: string;
+  img2?: string;
+  img2Alt?: string;
+  img2Cap?: string;
   problem: string;
   did: { n: string; h: string; p: string }[];
+  calls?: { k: string; h: string; p: string }[];
   results: { n: string; what: string }[];
+  diff?: string;
   artifacts: { slot: string; cap: string }[];
 };
 

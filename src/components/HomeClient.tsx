@@ -91,6 +91,8 @@ export function HomeClient() {
   const role = picked === undefined ? urlRole : picked;
   const [fading, setFading] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [emailCopied, setEmailCopied] = useState(false);
+  const emailTimer = useRef<number | null>(null);
   const [hover, setHover] = useState<string | null>(null);
   const [menu, setMenu] = useState(false);
   const menuOpen = menu && mobile;
@@ -388,6 +390,36 @@ export function HomeClient() {
     fadeTimer.current = window.setTimeout(apply, 170);
   };
 
+  const copyEmail = async () => {
+    const address = site.ui.emailDisplay;
+    let ok = false;
+    try {
+      await navigator.clipboard.writeText(address);
+      ok = true;
+    } catch {
+      ok = false;
+    }
+    if (!ok) {
+      try {
+        const area = document.createElement("textarea");
+        area.value = address;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        ok = document.execCommand("copy");
+        document.body.removeChild(area);
+      } catch {
+        ok = false;
+      }
+    }
+    if (!ok) return;
+    setEmailCopied(true);
+    if (emailTimer.current) window.clearTimeout(emailTimer.current);
+    emailTimer.current = window.setTimeout(() => setEmailCopied(false), 1800);
+  };
+
   const copyLink = async () => {
     if (!role) return;
     const url = site.fitRoles[role].url.startsWith("http")
@@ -592,6 +624,7 @@ export function HomeClient() {
                 <span>{accent}</span>
                 {after}
               </h1>
+              {site.copy.hero.proofLine ? <p className="hero-proof">{site.copy.hero.proofLine}</p> : null}
               <div className="pill" style={{ pointerEvents: stageFlags.heroActive ? "auto" : "none" }}>
                 <span className="pill-dot" aria-hidden="true" />
                 <span>{callout.text}</span>
@@ -763,8 +796,15 @@ export function HomeClient() {
                     <span className="work-title work-title-desktop">{parts.title}</span>
                     <span className="work-years">{parts.years}</span>
                     <span className="work-desc work-desc-desktop">{item.desc}</span>
-                    <span className="work-case" style={{ color: active ? color : "var(--muted)" }}>
-                      {caseId ? site.ui.caseStudy : ""}
+                    <span className="work-case" style={{ color: active ? color : "var(--muted)", ["--case" as string]: color }}>
+                      {caseId ? (
+                        <>
+                          <span className="case-sweep">{site.ui.caseStudy.replace(/\s*→\s*$/, "")}</span>
+                          <span className="case-arrow" aria-hidden="true">→</span>
+                        </>
+                      ) : (
+                        ""
+                      )}
                     </span>
                   </span>
                   <span className="work-mobile">
@@ -845,8 +885,9 @@ export function HomeClient() {
                   {item.where}
                 </span>
                 <span className="case-title">{item.title}</span>
-                <span className="case-read desktop-only" style={{ color: item.color }}>
-                  {site.ui.readCase}
+                <span className="case-read desktop-only" style={{ color: item.color, ["--case" as string]: item.color }}>
+                  <span className="case-sweep">{site.ui.readCase.replace(/\s*→\s*$/, "")}</span>
+                  <span className="case-arrow" aria-hidden="true">→</span>
                 </span>
               </span>
               <span className="case-col">
@@ -864,8 +905,9 @@ export function HomeClient() {
               <span className="case-mobile">
                 <span className="case-mobile-did">{item.did}</span>
                 <span className="case-mobile-result">{item.result}</span>
-                <span className="case-mobile-read" style={{ color: item.color }}>
-                  {site.ui.readCase}
+                <span className="case-mobile-read" style={{ color: item.color, ["--case" as string]: item.color }}>
+                  <span className="case-sweep">{site.ui.readCase.replace(/\s*→\s*$/, "")}</span>
+                  <span className="case-arrow" aria-hidden="true">→</span>
                 </span>
               </span>
             </Link>
@@ -879,7 +921,8 @@ export function HomeClient() {
           </div>
           <p className="section-label lab-sub-mobile">{site.ui.labLabel}</p>
           {site.lab.map((item) => {
-            const external = item.href !== "#";
+            const external = item.href !== "#" && !item.href.startsWith("/");
+            const linked = item.href !== "#";
             const inner = (
               <>
                 <span className="lab-desktop">
@@ -901,14 +944,13 @@ export function HomeClient() {
                 </span>
               </>
             );
-            if (external) {
+            if (linked) {
               return (
                 <a
                   className="lab-row lab-row-link"
                   key={item.name}
                   href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                 >
                   {inner}
                 </a>
@@ -956,13 +998,28 @@ export function HomeClient() {
               <KeyLabel label={site.ui.githubLabel} />
               <span className="mobile-only">{site.ui.githubShort}</span>
             </a>
-            <a className="email-inline desktop-only" href={site.copy.contact.links.email}>
-              {site.ui.emailDisplay}
-            </a>
+            <button
+              className={emailCopied ? "email-inline desktop-only is-copied" : "email-inline desktop-only"}
+              type="button"
+              onClick={copyEmail}
+            >
+              <span className="email-text">{site.ui.emailDisplay}</span>
+              <span className="email-icon" aria-hidden="true">{emailCopied ? "✓" : "⧉"}</span>
+              <span className="email-tip">{emailCopied ? site.copy.contact.emailCopy.done : site.copy.contact.emailCopy.hover}</span>
+            </button>
           </div>
-          <a className="email-inline mobile-only" href={site.copy.contact.links.email}>
-            {site.ui.emailDisplay}
-          </a>
+          <button
+            className={emailCopied ? "email-inline mobile-only is-copied" : "email-inline mobile-only"}
+            type="button"
+            onClick={copyEmail}
+          >
+            <span className="email-text">{site.ui.emailDisplay}</span>
+            <span className="email-icon" aria-hidden="true">{emailCopied ? "✓" : "⧉"}</span>
+            <span className="email-tip">{emailCopied ? site.copy.contact.emailCopy.done : site.copy.contact.emailCopy.hover}</span>
+          </button>
+          <span className="sr-only" aria-live="polite">
+            {emailCopied ? site.copy.contact.emailCopy.live : ""}
+          </span>
           <footer className="footer">{site.copy.contact.footer}</footer>
         </section>
       </main>

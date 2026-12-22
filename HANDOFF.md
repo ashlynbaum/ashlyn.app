@@ -66,7 +66,7 @@ The camera move has three parts:
 
 ## 3. Hero (over the top-down photo)
 
-- **Text:** eyebrow, headline and accent word (`copy.hero`).
+- **Text:** eyebrow, headline and accent word (`copy.hero`), then the proof line under the headline (`copy.hero.proofLine`: "Principal PM for AI products. Most recently, Freshpaint CRO: 45 customers using it within two weeks of launch."), 22px desktop / 14px mobile, secondary text colour.
 - **Callout pill:** `heroCallouts.Now`, with a lime CTA that scrolls to the work.
 - **"Skip the intro ↓":** scrolls to `p = 0.98`, which is `scrollTop 2450` on desktop and `1556` on mobile.
 - **Clicks:** hero text is `pointer-events: none`; only the pill and the skip link are clickable while `h < .5`.
@@ -119,7 +119,7 @@ The section has two states.
 - **Data:** `work`, eight rows; Software engineer comes last.
 - **Grid:** dot 20px · company (min 330px, 30px bold, no wrap) · title 180px (mono) · years 92px (mono) · description · "Case study →" 110px.
 - **Rows:** at least 76px tall with 14px/16px padding and a top border. The section has 128px of padding above and below, with 120px side padding.
-- **Hover:** the row gets a tint in its color (`color + 24` alpha), a 5px inset left bar and a colored name. Other rows drop to 0.55 opacity.
+- **Hover:** the row gets a tint in its color (`color + 24` alpha), a 5px inset left bar and a colored name. Other rows drop to 0.55 opacity. The "Case study →" label animates too (see section 12).
 - **No hover image preview:** it was removed on purpose.
 - **Click:** rows with a case (Freshpaint, OneSignal, Accreditron) open it.
 - **Mobile:** tap opens the case.
@@ -127,16 +127,20 @@ The section has two states.
 ## 7. Case studies
 
 - **Data:** `caseStudies`, keyed `freshpaint`, `onesignal` and `accreditron`. In the prototype they open as an overlay; build them as routes like `/work/freshpaint` with a "← Back" link.
-- **Sections shown:** header/meta, hero image, 01 The problem, 02 What I did (numbered steps), 03 Result (big numbers).
-- **Sections hidden until written:** "What I chose not to do", "Artifacts" and "What I'd do differently". Keep them in the data model, behind a flag.
+- **Template, in order:** header (kicker, title, dek, four meta items) → hero image → optional second image with caption (`img2`) → 01 The problem → 02 What I did (numbered steps) → 03 Three calls I made (three cards, only if `calls` exists) → Result (three big numbers) → What I'd do differently (only if `diff` exists). Section numbers count on from whichever sections are present.
+- **Freshpaint** ("From a feature request to a product strategy"): the main case study, built from the CRO launch deck. Hero is `cases/freshpaint-ai.jpg`, shown `object-fit: contain` on `#F4F5F7` so the whole screenshot shows. Has `calls` and `diff`.
+- **Accreditron** ("From first interview to acquisition"): founder story, Traject → acquired by Bamboo Creative. Hero `cases/accreditron-request.jpg`, second image `cases/accreditron-profile.jpg` (both use test data, safe to show).
+- **OneSignal:** still the short template (no calls, no diff).
+- **Deliberately left out** of Freshpaint (internal deck material): competitor names and slides, sales playbook, Klarify slides, the ~270 customer count, the ~$100/day AI cap.
 
 ## 8. Lab, About, Contact
 
-- **Lab:** `lab`, seven items, each with a tag (App, Calculator, AI pipeline, App, Writing, Mentoring, Editing) and a real link where one exists.
+- **Lab:** `lab`, eight items, each with a tag (App, Calculator, AI pipeline, App, Writing, Writing, Mentoring, Editing) and a real link where one exists. "Design Research, a six-minute guide" links to `/assets/traject-design-research-guide.pdf`.
 - **About:** `copy.about` plus four keycap tiles (`aboutKeys`).
 - **Contact:**
   - Big heading and status line.
-  - Keycap buttons for Email, LinkedIn and GitHub.
+  - Keycap buttons for Email ↵, LinkedIn ↗ and GitHub ↗ (see section 12).
+  - The address hey@ashlyn.app as a copy-to-clipboard button (see section 12).
   - Footer.
 
 ## 9. Mobile (390×844)
@@ -162,13 +166,32 @@ The section has two states.
   - Decorative layers get `aria-hidden`.
   - Keyboard: the tablist, nav buttons and work rows must all work with the keyboard. Make work rows real buttons or links in the build.
 
+## 12. Interactions (hover, press, copy)
+
+All of these are pure CSS except the copy button. Every one has a `prefers-reduced-motion: reduce` fallback that keeps the colour change and drops the movement. Keyboard focus (`:focus-visible`) gets the same state as hover.
+
+| Element | Rest | Hover / focus | Press / click |
+|---|---|---|---|
+| Footer keycaps (Email, LinkedIn, GitHub) | `box-shadow: 0 6px 0 <key-shadow>, 0 14px 30px <accent @ 50%>` | `translateY(3px)`, shadow `0 3px 0` and glow `0 8px 18px`; 0.1s | `translateY(6px)`, shadow `0 0 0` |
+| Keycap icons (↵, ↗) | static | glow `text-shadow: 0 0 2px, 0 0 10px, 0 0 18px` in the key's accent @ 50%; nudge ↵ `-2px, 1px`, ↗ `2px, -2px`; 0.25s `cubic-bezier(.2,.8,.2,1)`; stays while hovered | — |
+| hey@ashlyn.app | mono, secondary colour | underline draws in left→right (1px, 0.3s), text turns lime, ⧉ icon slides in, tooltip above: "Click to copy" | copies via `navigator.clipboard.writeText` (fallback: hidden textarea + `execCommand('copy')`); tooltip turns lime, "Copied to clipboard ✓", icon becomes ✓, resets after 1.8s; `aria-live` announces "Email address copied to clipboard" |
+| "Rather just talk?" bubble (bottom right, end of the camera move) | surface pill, avatar with 2px lime ring | lifts 3px, 1px lime outline; avatar ring pulses outward like a video-call speaking indicator (`0 0 0 2px → 0 0 0 12px transparent`, 1.2s, repeats); arrow nudges 3px right with a lime glow | opens the booking link (mailto for now) |
+| "Case study →" (work rows) and "Read the case study →" (case cards) | label in the row/card colour | highlighter sweep behind the words: the colour at 32% (`color-mix`), lower 45% of the line, `background-size 0% → 100%`, 0.32s; arrow slides 6px right, 0.3s | opens the case |
+| Fit cards | 4px top border in role colour | lift 4px, border and glow in role colour | swap to tabs (see section 4) |
+| Tabs | muted | text and underline take the tab's colour | — |
+
+On mobile there is no hover: keycaps press on tap (`:active`), and the email address is a tap-to-copy button with the same confirmation.
+
 ## 11. Open to-dos (content Ashlyn still needs to supply)
 
-- [ ] Calendar booking link for "Book a call" and "Book 20 min" (currently `mailto:`)
+- [ ] Calendar booking link for "Book a call" and the "Rather just talk?" bubble (currently `mailto:`); with a booking link the bubble can say "Book 20 minutes →"
 - [x] No downloadable résumé by design: `/resume/` is a web page, LinkedIn covers the rest
 - [ ] Real testimonial quotes (section is hidden until then)
-- [ ] Product screenshots for Gig Wage and Accreditron, and better in-product shots for the case studies
-- [ ] Case study text for "What I chose not to do" and "What I'd do differently", plus the $M figure in the Freshpaint result
+- [ ] Product screenshots for Gig Wage (Accreditron and Freshpaint now have real ones)
+- [ ] Approval for the Freshpaint customer quote (500 hours of agency time saved)
+- [ ] Reconcile "40% adoption of AI chat in one quarter" (fit section, work row, proof points) with the case study's "45 customers within two weeks": keep both only if both are true
+- [ ] Flux Federation material for a case study
+- [ ] OneSignal: "What I'd do differently" and the three calls, if it gets the full template
 - [ ] Company and dates for the Software engineer row
 - [ ] Links for TikTok (French vocab), Product Handbooks and Aligned
 - [ ] Confirm the "Group PM leading a team of PMs" wording
