@@ -10,8 +10,40 @@ const caseTabs = caseIds.map((tabId) => {
   };
 });
 
+function PhoneFrame({
+  img,
+  alt,
+  rot,
+  y,
+  bg,
+  width,
+}: {
+  img: string;
+  alt: string;
+  rot?: string;
+  y?: string;
+  bg?: string;
+  width: number;
+}) {
+  return (
+    <figure
+      className="phone-frame"
+      style={{
+        width,
+        transform: `translateY(${y ?? "0px"}) rotate(${rot ?? "0deg"})`,
+        background: bg,
+      }}
+    >
+      <img src={img} alt={alt} width={756} height={1638} decoding="async" />
+    </figure>
+  );
+}
+
 export function CaseArticle({ id, study }: { id: string; study: CaseStudy }) {
   const showDraft = site.showDraftSections;
+  let section = 0;
+  const nextSection = () => String(++section).padStart(2, "0");
+
   return (
     <div className="case-shell">
       <a className="skip-to-main" href="#main-content">
@@ -50,7 +82,20 @@ export function CaseArticle({ id, study }: { id: string; study: CaseStudy }) {
               </div>
             ))}
           </dl>
-          {study.heroImg ? (
+          {study.liveHref ? (
+            <p className="case-live">
+              <a href={study.liveHref} target="_blank" rel="noopener noreferrer">
+                {study.liveLabel ?? study.liveHref} ↗
+              </a>
+            </p>
+          ) : null}
+          {study.heroPhones?.length ? (
+            <div className="case-phones" style={{ background: `${study.color}22` }}>
+              {study.heroPhones.map((phone) => (
+                <PhoneFrame key={phone.img} {...phone} width={study.heroPhones!.length > 1 ? 220 : 240} />
+              ))}
+            </div>
+          ) : study.heroImg ? (
             <img
               className="case-hero"
               src={study.heroImg}
@@ -66,9 +111,9 @@ export function CaseArticle({ id, study }: { id: string; study: CaseStudy }) {
                 aspectRatio: study.heroFit === "contain" ? "auto" : undefined,
               }}
             />
-          ) : (
+          ) : study.heroSlot ? (
             <div className="case-slot">{study.heroSlot}</div>
-          )}
+          ) : null}
           {study.img2 ? (
             <figure className="case-second">
               <img src={study.img2} alt={study.img2Alt ?? ""} width={1200} height={750} decoding="async" />
@@ -76,11 +121,15 @@ export function CaseArticle({ id, study }: { id: string; study: CaseStudy }) {
             </figure>
           ) : null}
           <section className="case-sec">
-            <h2>01 {site.ui.problem}</h2>
+            <h2>
+              {nextSection()} {site.ui.problem}
+            </h2>
             <p className="case-lead">{study.problem}</p>
           </section>
           <section className="case-sec">
-            <h2>02 {site.ui.whatIDid}</h2>
+            <h2>
+              {nextSection()} {site.ui.whatIDid}
+            </h2>
             <ol className="case-did">
               {study.did.map((step) => (
                 <li key={step.n}>
@@ -95,9 +144,122 @@ export function CaseArticle({ id, study }: { id: string; study: CaseStudy }) {
               ))}
             </ol>
           </section>
+          {study.governmentWork ? (
+            <section className="case-results">
+              <h2>{study.governmentWork.title}</h2>
+              <div className="gov-grid">
+                {study.governmentWork.items.map((item) => (
+                  <article key={item.k} className="gov-card" style={{ borderTopColor: study.color }}>
+                    <p className="call-k" style={{ color: study.color }}>
+                      {item.k}
+                    </p>
+                    <h3>{item.h}</h3>
+                    <p>{item.p}</p>
+                  </article>
+                ))}
+              </div>
+            </section>
+          ) : null}
+          {study.download ? (
+            <a className="guide-card" href={study.download.href} download={study.download.file}>
+              <img src={study.download.cover} alt="" width={170} height={241} />
+              <span>
+                <span className="guide-meta">{study.download.meta}</span>
+                <strong>{study.download.title}</strong>
+                <span className="guide-line">{study.download.line}</span>
+                <span className="guide-btn">{study.download.button}</span>
+              </span>
+            </a>
+          ) : null}
+          {study.screens?.length ? (
+            <section className="case-screens">
+              <h2>
+                {nextSection()} {site.ui.screensTitle}
+              </h2>
+              {study.screensLine ? <p className="screens-line">{study.screensLine}</p> : null}
+              {study.screens.map((group) => (
+                <div className="screen-group" key={group.k}>
+                  <div>
+                    <p className="call-k" style={{ color: study.color }}>
+                      {group.k}
+                    </p>
+                    <h3>{group.h}</h3>
+                    <p>{group.p}</p>
+                  </div>
+                  <div className="screen-shots">
+                    {group.shots.map((shot) => (
+                      <figure key={shot.img}>
+                        <img src={shot.img} alt={shot.alt} width={756} height={1638} decoding="async" />
+                        <figcaption>{shot.cap}</figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </section>
+          ) : null}
+          {study.pipe?.length ? (
+            <section className="case-results">
+              <h2>
+                {nextSection()} {site.ui.pipelineTitle}
+              </h2>
+              {study.pipeLine ? <p className="screens-line">{study.pipeLine}</p> : null}
+              <div className="pipe-grid">
+                {study.pipe.map((stage) => (
+                  <article
+                    key={stage.n}
+                    className="pipe-card"
+                    style={stage.check ? { borderColor: study.color } : undefined}
+                  >
+                    <span className="n" style={{ color: study.color }}>
+                      {stage.n}
+                    </span>
+                    <strong>{stage.h}</strong>
+                    <p>{stage.p}</p>
+                    {stage.check ? (
+                      <span className="pipe-check" style={{ background: study.color }}>
+                        {stage.check}
+                      </span>
+                    ) : null}
+                  </article>
+                ))}
+              </div>
+              {study.pipeStack ? <p className="pipe-stack">{study.pipeStack}</p> : null}
+            </section>
+          ) : null}
+          {study.evals?.length ? (
+            <section className="case-results">
+              <h2>
+                {nextSection()} {site.ui.evalsTitle}
+              </h2>
+              {study.evalLine ? <p className="screens-line">{study.evalLine}</p> : null}
+              <table className="eval-table">
+                <thead>
+                  <tr>
+                    <th>{site.ui.evalStage}</th>
+                    <th>{site.ui.evalWhat}</th>
+                    <th>{site.ui.evalHow}</th>
+                    <th>{site.ui.evalFail}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {study.evals.map((row) => (
+                    <tr key={row.stage}>
+                      <td>{row.stage}</td>
+                      <td>{row.what}</td>
+                      <td>{row.how}</td>
+                      <td>{row.fail}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </section>
+          ) : null}
           {study.calls?.length ? (
             <section className="case-results">
-              <h2>03 {site.ui.calls}</h2>
+              <h2>
+                {nextSection()} {site.ui.calls}
+              </h2>
               <div className="result-grid">
                 {study.calls.map((call) => (
                   <div key={call.k} className="result-card" style={{ borderTopColor: study.color }}>
@@ -119,7 +281,7 @@ export function CaseArticle({ id, study }: { id: string; study: CaseStudy }) {
           )}
           <section className="case-results">
             <h2>
-              {study.calls?.length ? "04" : "03"} {site.ui.resultSection}
+              {nextSection()} {site.ui.resultSection}
             </h2>
             <div className="result-grid">
               {study.results.map((result) => (
@@ -156,7 +318,7 @@ export function CaseArticle({ id, study }: { id: string; study: CaseStudy }) {
           {study.diff ? (
             <section className="case-sec">
               <h2>
-                {study.calls?.length ? "05" : "04"} {site.ui.differently}
+                {nextSection()} {site.ui.differently}
               </h2>
               <p className="case-lead">{study.diff}</p>
             </section>

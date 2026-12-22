@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Avatar } from "@/components/Avatar";
 import { FitSection } from "@/components/FitSection";
+import { LabBento } from "@/components/LabBento";
 import {
   LAPTOP_H,
   LAPTOP_W,
@@ -923,48 +924,7 @@ export function HomeClient() {
             <span className="section-label desktop-only">{site.ui.labLabel}</span>
           </div>
           <p className="section-label lab-sub-mobile">{site.ui.labLabel}</p>
-          {site.lab.map((item) => {
-            const external = item.href !== "#" && !item.href.startsWith("/");
-            const linked = item.href !== "#";
-            const inner = (
-              <>
-                <span className="lab-desktop">
-                  <span className="tag" style={{ color: item.color }}>
-                    {item.kind}
-                  </span>
-                  <span className="lab-name">{item.name}</span>
-                  <span className="lab-line">{item.line}</span>
-                  <span className="lab-link">{external ? `${item.link} ↗` : item.link}</span>
-                </span>
-                <span className="lab-mobile">
-                  <span className="lab-mobile-head">
-                    <span className="lab-name">{item.name}</span>
-                    <span className="tag" style={{ color: item.color }}>
-                      {item.kind}
-                    </span>
-                  </span>
-                  <span className="lab-mobile-line">{item.line}</span>
-                </span>
-              </>
-            );
-            if (linked) {
-              return (
-                <a
-                  className="lab-row lab-row-link"
-                  key={item.name}
-                  href={item.href}
-                  {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                >
-                  {inner}
-                </a>
-              );
-            }
-            return (
-              <div className="lab-row lab-row-static" key={item.name}>
-                {inner}
-              </div>
-            );
-          })}
+          <LabBento />
         </section>
 
         <section className="contact" id="contact" aria-labelledby="contact-heading">

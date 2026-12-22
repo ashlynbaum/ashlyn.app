@@ -629,7 +629,273 @@
           "slot": "Acquisition announcement",
           "cap": "The exit."
         }
-      ]
+      ],
+      "governmentWork": {
+        "title": "Traject’s government work",
+        "items": [
+          {
+            "k": "MBIE",
+            "h": "The first agile contract",
+            "p": "Traject held the first agile contract with New Zealand’s Ministry of Business, Innovation and Employment."
+          },
+          {
+            "k": "Immigration New Zealand",
+            "h": "The first round of usability research",
+            "p": "Traject ran Immigration New Zealand’s first round of usability research."
+          }
+        ]
+      },
+      "download": {
+        "href": "/assets/traject-design-research-guide.pdf",
+        "file": "Traject-Design-Research-Guide.pdf",
+        "cover": "/assets/cases/traject-guide-cover.jpg",
+        "title": "Design Research: a six-minute guide",
+        "meta": "Traject · Free download · PDF · 8 pages",
+        "line": "Traject’s guide to interviews, workshops and usability testing, handed out at conferences while I was CEO: the same methods we used to build Accreditron.",
+        "button": "Download the guide ↓"
+      }
+    },
+    "nowthen": {
+      "color": "#FF5C39",
+      "where": "Nowthen · Founder",
+      "title": "Your plan, minus the PDF",
+      "dek": "Functional health practitioners hand patients a protocol as a PDF, and then hope. Nowthen turns it into a short list for each day, makes progress something you can see, and lets the patient decide exactly what the practitioner sees.",
+      "meta": [
+        {
+          "k": "Role",
+          "v": "Founder: research, design and build"
+        },
+        {
+          "k": "Stage",
+          "v": "MVP prototype"
+        },
+        {
+          "k": "For",
+          "v": "Patients of functional health practices, and their practitioners"
+        },
+        {
+          "k": "Platform",
+          "v": "iPhone app, with a practitioner web app"
+        }
+      ],
+      "heroPhones": [
+        {
+          "img": "/assets/cases/nowthen/nowthen-claim.jpg",
+          "alt": "Claim screen: your plan, minus the PDF",
+          "rot": "-5deg",
+          "y": "24px",
+          "isl": "none"
+        },
+        {
+          "img": "/assets/cases/nowthen/nowthen-consent.jpg",
+          "alt": "Consent screen: what Dr. Lane should see",
+          "rot": "0deg",
+          "y": "0px",
+          "isl": "none"
+        },
+        {
+          "img": "/assets/cases/nowthen/nowthen-complete.jpg",
+          "alt": "Protocol complete: forty-two tiles, one mosaic",
+          "rot": "5deg",
+          "y": "24px",
+          "isl": "none"
+        }
+      ],
+      "problem": "A practitioner’s protocol arrives as a PDF: ten supplements, diet rules and habits, each at a different time of day. Patients lose track by the end of week one, and the practitioner can’t see what’s working until the next visit.",
+      "did": [
+        {
+          "n": "01",
+          "h": "Turned a PDF into a day",
+          "p": "Every step hangs off a moment of the patient’s day, like breakfast or bedtime, with one gentle nudge per moment and never a pile."
+        },
+        {
+          "n": "02",
+          "h": "Made progress something you can see",
+          "p": "Each kind of step fills a shape. A full day lays a tile, and the tiles build a mosaic across the whole protocol."
+        },
+        {
+          "n": "03",
+          "h": "Put the patient in charge of sharing",
+          "p": "For each protocol, the patient picks what the practitioner sees: check-offs, notes, heart-rate variability, contact details. They can change it or stop any time."
+        }
+      ],
+      "screensLine": "From the first link a patient taps, through a normal day, to the end of a six-week protocol.",
+      "screens": [
+        {
+          "k": "Getting started",
+          "h": "From a link to a plan in four steps",
+          "p": "The practitioner shares a link. The patient claims the plan, chooses what to share, sets roughly when their day happens, and turns on reminders.",
+          "shots": [
+            {
+              "img": "/assets/cases/nowthen/nowthen-claim.jpg",
+              "alt": "Claim screen",
+              "cap": "Claim: the plan, before any account."
+            },
+            {
+              "img": "/assets/cases/nowthen/nowthen-consent.jpg",
+              "alt": "Consent screen",
+              "cap": "Consent: four choices, per protocol."
+            }
+          ]
+        },
+        {
+          "k": "Every day",
+          "h": "One short list, and what to do when it goes wrong",
+          "p": "Today shows what’s next. Each step explains itself in the practitioner’s words, and changes arrive as offers, never surprises.",
+          "shots": [
+            {
+              "img": "/assets/cases/nowthen/nowthen-change.jpg",
+              "alt": "Suggested change screen",
+              "cap": "A change: the plan runs until you answer."
+            }
+          ]
+        },
+        {
+          "k": "Over time",
+          "h": "A mosaic you keep",
+          "p": "Every day lays a tile, even an imperfect one. At the end, the protocol becomes a mosaic, with the numbers that matter beside it.",
+          "shots": [
+            {
+              "img": "/assets/cases/nowthen/nowthen-complete.jpg",
+              "alt": "Protocol complete screen",
+              "cap": "Done: forty-two tiles, one mosaic."
+            }
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "k": "Motivation",
+          "h": "Tiles, not streak shame",
+          "p": "A missed day still lays a plain tile, and pausing never counts against you. Six weeks is long; the design assumes life will happen."
+        },
+        {
+          "k": "Trust",
+          "h": "Changes are offers",
+          "p": "When a practitioner edits a plan, the current one keeps running until the patient says yes. Days already done never change."
+        },
+        {
+          "k": "Privacy",
+          "h": "Nothing sensitive in transit",
+          "p": "Texts and emails never name a protocol or a health detail, and links work once, for two weeks, for one person."
+        }
+      ],
+      "results": [
+        {
+          "n": "MVP",
+          "what": "prototype covering the patient app and the practitioner sign-in."
+        },
+        {
+          "n": "4",
+          "what": "steps from a practitioner’s link to a running plan."
+        },
+        {
+          "n": "0",
+          "what": "health details in any text or email Nowthen sends."
+        }
+      ],
+      "artifacts": [],
+      "liveHref": "https://nowthenapp.com",
+      "liveLabel": "nowthenapp.com"
+    },
+    "frenchvocab": {
+      "color": "#C6FF3D",
+      "where": "French vocab · Side project",
+      "title": "A French lesson that makes itself",
+      "dek": "An AI pipeline that picks the words, writes the script, makes the pictures and the audio, checks its own work, cuts the video and posts it to TikTok every day, with nobody touching it.",
+      "meta": [
+        {
+          "k": "Role",
+          "v": "Solo builder"
+        },
+        {
+          "k": "Built with",
+          "v": "Cursor; Gemini, OpenAI and Claude models"
+        },
+        {
+          "k": "Runs on",
+          "v": "GitHub Actions, on a schedule"
+        },
+        {
+          "k": "Posts to",
+          "v": "@french.vocab on TikTok"
+        }
+      ],
+      "heroPhones": [],
+      "problem": "Making one AI video is easy. Making a correct one every day, with nobody checking, is the hard part: the right word, the right article (un or une), a picture that really matches, and pronunciation a learner can trust.",
+      "did": [
+        {
+          "n": "01",
+          "h": "Built the whole pipeline",
+          "p": "Seven stages, from choosing the words to posting on TikTok, scheduled and run end to end on GitHub Actions."
+        },
+        {
+          "n": "02",
+          "h": "Put a check after every generative step",
+          "p": "Images get quality checks and audio gets pronunciation checks before anything moves on, so a bad output is caught, not posted."
+        },
+        {
+          "n": "03",
+          "h": "Designed for cost",
+          "p": "Picked the model for each job, used a lower-cost image generator, and used Hugging Face and Microsoft voice models for audio."
+        }
+      ],
+      "pipeLine": "Every video goes through the same seven stages. A check sits after each step where a model generates something.",
+      "pipe": [
+        {
+          "n": "01",
+          "h": "Words",
+          "p": "Choose the day’s words and their articles."
+        },
+        {
+          "n": "02",
+          "h": "Script",
+          "p": "Write the prompt, answer and caption for each word."
+        },
+        {
+          "n": "03",
+          "h": "Images",
+          "p": "Generate a picture for each word.",
+          "check": "Quality check"
+        },
+        {
+          "n": "04",
+          "h": "Cutouts",
+          "p": "Cut the picture out into a flashcard."
+        },
+        {
+          "n": "05",
+          "h": "Audio",
+          "p": "Voice each word in French.",
+          "check": "Pronunciation check"
+        },
+        {
+          "n": "06",
+          "h": "Video",
+          "p": "Assemble the cards, audio and captions."
+        },
+        {
+          "n": "07",
+          "h": "Publish",
+          "p": "Post to TikTok, labelled as AI-generated."
+        }
+      ],
+      "pipeStack": "Cursor · Gemini, OpenAI and Claude models · Hugging Face audio models · Microsoft voice models · a lower-cost image generator · GitHub Actions",
+      "evalLine": "Each check is an eval: a test with a clear pass or fail that runs on every video before the next stage starts.",
+      "evals": [],
+      "results": [
+        {
+          "n": "Daily",
+          "what": "videos posted with no human in the loop."
+        },
+        {
+          "n": "7",
+          "what": "stages from word list to TikTok."
+        }
+      ],
+      "artifacts": [],
+      "liveHref": "https://www.tiktok.com/@french.vocab",
+      "liveLabel": "@french.vocab"
     }
   },
   "lab": [
@@ -637,9 +903,11 @@
       "kind": "App",
       "name": "Nowthen",
       "line": "A health habit tracker for routines, protocols and wellbeing data.",
-      "link": "nowthenapp.com",
-      "href": "https://nowthenapp.com",
-      "color": "#C6FF3D"
+      "link": "Case study →",
+      "href": "/work/nowthen/",
+      "color": "#C6FF3D",
+      "caseId": "nowthen",
+      "image": "/assets/cases/nowthen/nowthen-claim.jpg"
     },
     {
       "kind": "Calculator",
@@ -653,9 +921,10 @@
       "kind": "AI pipeline",
       "name": "French vocab, daily",
       "line": "Writes, renders and posts a French vocab video to TikTok every day, on its own.",
-      "link": "TikTok",
-      "href": "#",
-      "color": "#C6FF3D"
+      "link": "Case study →",
+      "href": "/work/frenchvocab/",
+      "color": "#C6FF3D",
+      "caseId": "frenchvocab"
     },
     {
       "kind": "App",
@@ -666,20 +935,23 @@
       "color": "#3D7BFF"
     },
     {
-      "kind": "Writing",
+      "kind": "Resource",
       "name": "Design Research, a six-minute guide",
-      "line": "Wrote Traject’s guide to interviews, workshops and usability testing.",
-      "link": "Read the guide",
+      "line": "Traject’s conference guide to interviews, workshops and usability testing, from my time as CEO.",
+      "link": "Download PDF ↓",
       "href": "/assets/traject-design-research-guide.pdf",
-      "color": "#C6FF3D"
+      "color": "#C6FF3D",
+      "image": "/assets/cases/traject-guide-cover.jpg",
+      "download": true
     },
     {
       "kind": "Writing",
-      "name": "Product Handbooks",
-      "line": "Wrote shared playbooks for building good digital products.",
-      "link": "Handbooks",
-      "href": "#",
-      "color": "#3D7BFF"
+      "name": "Product Development Handbook",
+      "line": "v1 is the pre-AI edition, for teams of specialists. v2, on how the roles merge with AI, is coming soon.",
+      "link": "Read v1",
+      "href": "https://product-handbook.ashlyn.app/",
+      "color": "#3D7BFF",
+      "edition": "v1 (pre-AI)"
     },
     {
       "kind": "Mentoring",
@@ -694,7 +966,7 @@
       "name": "Aligned",
       "line": "Reviewed and edited “Aligned: Stakeholder Management for Product Leaders”; named in the thanks.",
       "link": "Book",
-      "href": "#",
+      "href": "https://www.alignedthebook.com/",
       "color": "#B07CFF"
     }
   ],
@@ -982,6 +1254,13 @@
     "quotesKicker": "From people I’ve worked with",
     "metaTitle": "Ashlyn Baum",
     "metaDescription": "Product leader, founder, and engineer. I build products people love, and the teams that ship them.",
-    "calls": "Three calls I made"
+    "calls": "Three calls I made",
+    "screensTitle": "The product, screen by screen",
+    "pipelineTitle": "The pipeline",
+    "evalsTitle": "Evals",
+    "evalStage": "Stage",
+    "evalWhat": "What’s checked",
+    "evalHow": "How it’s tested",
+    "evalFail": "On a fail"
   }
 }

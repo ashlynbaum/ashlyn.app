@@ -31,25 +31,62 @@ export type WorkItem = {
   desc: string;
 };
 
+export type CasePhone = {
+  img: string;
+  alt: string;
+  rot?: string;
+  y?: string;
+  bg?: string;
+  isl?: string;
+};
+
 export type CaseStudy = {
   color: string;
   where: string;
   title: string;
   dek: string;
   meta: { k: string; v: string }[];
-  heroSlot: string;
+  heroSlot?: string;
   heroImg?: string;
   heroAlt?: string;
   heroFit?: string;
   heroBg?: string;
+  heroPhones?: CasePhone[];
   img2?: string;
   img2Alt?: string;
   img2Cap?: string;
   problem: string;
   did: { n: string; h: string; p: string }[];
+  screensLine?: string;
+  screens?: {
+    k: string;
+    h: string;
+    p: string;
+    shots: { img: string; alt: string; cap: string }[];
+  }[];
+  governmentWork?: {
+    title: string;
+    items: { k: string; h: string; p: string }[];
+  };
+  download?: {
+    href: string;
+    file: string;
+    cover: string;
+    title: string;
+    meta: string;
+    line: string;
+    button: string;
+  };
+  pipeLine?: string;
+  pipe?: { n: string; h: string; p: string; check?: string }[];
+  pipeStack?: string;
+  evalLine?: string;
+  evals?: { stage: string; what: string; how: string; fail: string }[];
   calls?: { k: string; h: string; p: string }[];
   results: { n: string; what: string }[];
   diff?: string;
+  liveHref?: string;
+  liveLabel?: string;
   artifacts: { slot: string; cap: string }[];
 };
 

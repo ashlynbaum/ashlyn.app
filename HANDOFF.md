@@ -129,13 +129,15 @@ The section has two states.
 - **Data:** `caseStudies`, keyed `freshpaint`, `onesignal` and `accreditron`. In the prototype they open as an overlay; build them as routes like `/work/freshpaint` with a "← Back" link.
 - **Template, in order:** header (kicker, title, dek, four meta items) → hero image → optional second image with caption (`img2`) → 01 The problem → 02 What I did (numbered steps) → 03 Three calls I made (three cards, only if `calls` exists) → Result (three big numbers) → What I'd do differently (only if `diff` exists). Section numbers count on from whichever sections are present.
 - **Freshpaint** ("From a feature request to a product strategy"): the main case study, built from the CRO launch deck. Hero is `cases/freshpaint-ai.jpg`, shown `object-fit: contain` on `#F4F5F7` so the whole screenshot shows. Has `calls` and `diff`.
-- **Accreditron** ("From first interview to acquisition"): founder story, Traject → acquired by Bamboo Creative. Hero `cases/accreditron-request.jpg`, second image `cases/accreditron-profile.jpg` (both use test data, safe to show).
+- **Accreditron / Traject** ("From first interview to acquisition"): founder story. Traject was Ashlyn’s company: a product and research studio that also did services work, and built Accreditron, acquired by Bamboo Creative. In "Where I’ve worked" the company row is **Traject**, not Accreditron. Hero `cases/accreditron-request.jpg`, second image `cases/accreditron-profile.jpg` (both use test data, safe to show).
+- **"Traject’s government work"** (Accreditron case, after What I did, before the download card; data in `caseStudies.accreditron.governmentWork`): two cards side by side (stacked on mobile), each with a 3px top border in the case colour, a mono kicker, an 800-weight headline (28px desktop, 20px mobile) and one line. MBIE: "The first agile contract". Immigration New Zealand: "The first round of usability research". This is a headline credential; keep it prominent.
+- **"How I research" download card** (Accreditron, after What I did; data in `caseStudies.accreditron.download`): cover thumbnail `cases/traject-guide-cover.jpg` (170px desktop, 96px mobile), mono kicker "Traject · Free download · PDF · 8 pages" (a Traject resource handed out at conferences, not authored by Ashlyn: keep that framing), title, one line, and a keycap button "Download the guide ↓" (`<a download>`). Hover: border takes the case colour, cover lifts 4px and tilts -2°, button presses 2px, arrow drops 2px.
 - **OneSignal:** still the short template (no calls, no diff).
 - **Deliberately left out** of Freshpaint (internal deck material): competitor names and slides, sales playbook, Klarify slides, the ~270 customer count, the ~$100/day AI cap.
 
 ## 8. Lab, About, Contact
 
-- **Lab:** `lab`, eight items, each with a tag (App, Calculator, AI pipeline, App, Writing, Writing, Mentoring, Editing) and a real link where one exists. "Design Research, a six-minute guide" links to `/assets/traject-design-research-guide.pdf`.
+- **Lab:** `lab`, eight items, each with a tag (App, Calculator, AI pipeline, App, Resource, Writing, Mentoring, Editing) and a real link where one exists. "Design Research, a six-minute guide" downloads `/assets/traject-design-research-guide.pdf` (link text "Download PDF ↓").
 - **About:** `copy.about` plus four keycap tiles (`aboutKeys`).
 - **Contact:**
   - Big heading and status line.
@@ -182,6 +184,18 @@ All of these are pure CSS except the copy button. Every one has a `prefers-reduc
 
 On mobile there is no hover: keycaps press on tap (`:active`), and the email address is a tap-to-copy button with the same confirmation.
 
+## 13. New in this drop: Nowthen and French vocab cases, and a visual lab
+
+- **Two more case studies** in `caseStudies`: `nowthen` ("Your plan, minus the PDF") and `frenchvocab` ("A French lesson that makes itself"). Both open from the lab ("Case study →") and appear as tabs in the case view.
+- **Hero phones** (`heroPhones`): instead of a single hero image, one to three iPhone frames on a band in the case colour. Frame: black bezel (radius 46px, 8px padding, 1px #2E2E2E inner ring), 9:19.5 screen, Dynamic Island pill. A full-screen phone capture (like `lab/french-vocab-phone.jpg`, 1290×2796) fills the screen with `object-fit: cover` and sets `isl: none`, because it already has its own status bar and Dynamic Island.
+- **"The product, screen by screen"** (`screens`, Nowthen): groups with a kicker, heading, one line, and 2–3 screenshots with mono captions. Desktop: 280px text column + 3 shots; mobile: stacked, 2 shots per row.
+- **Pipeline + evals** (`pipe`, `evals`, French vocab): seven stage cards in a row (2 per row on mobile); a stage with a real check gets a filled chip and a border in the case colour. Then a four-column evals table: Stage, What’s checked, How it’s tested, On a fail.
+- **TODOs for Cursor (French vocab):** every `TODO` in `caseStudies.frenchvocab` (pipe[].check, evals[].what/how/fail, and the cost-per-video result) should be filled from the pipeline repo: the actual eval for each stage, how it scores (model, threshold, transcribe-and-compare, etc.), the retry rule on a fail, and the real cost per video. Remove any row that has no real check rather than inventing one.
+- **Nowthen to confirm:** role wording ("Founder: research, design and build"), stage ("MVP prototype") and the platform line. Screens (`public/assets/cases/nowthen/*.jpg`) are full iPhone captures, 9:19.5 with a status bar, Dynamic Island and home indicator, built from 1x prototype renders and upscaled 2x. Re-export from the prototype at 3x for production, keeping the same framing.
+- **Lab, Studio-style grid** (`reference/design-source/Desk-Lab-Bento.dc.html`): replaces the lab list. 12-column grid, rows 7/5, 5/7, then four 3-column tiles; frames 440px, 400px and 300px tall; caption under each frame. Assets: `lab/french-vocab-phone.jpg`, `cases/nowthen/nowthen-today.png`, `lab/whencaniquit-results.jpg` (the scenario comparison view), `lab/aligned-cover.jpg` (shown with `mix-blend-mode: multiply` on #F5F5F5), `cases/traject-guide-cover.jpg`. Minimum Viable Ceremonies shows three real print cards fanned (`lab/mvc-void.png`, `mvc-hackathon.png`, `mvc-retro.png`, back to front; re-export at higher resolution from the print file). Phones must fit inside their frames with room to spare: 168px wide in the 440px frame, 152px in the 400px frame. Mobile: one column, frames 320px tall.
+- **Hover tilt:** the phones, books and cards tilt in 3D towards the cursor on a spring, like the sticker on the old ashlyn.app (`react-spring`, `useSpring` with `{ mass: 5, tension: 350, friction: 40 }`, `perspective(600–800px) rotateX/rotateY`, scale about 1.06). Use `@react-spring/web` (current version), track the pointer relative to the tile, not the window; max roughly 9° on X and 11° on Y; keep each object’s resting rotation. Skip it for `prefers-reduced-motion` and on touch (`hover: none`).
+- **Links:** French vocab → https://www.tiktok.com/@french.vocab · Handbook v1 → https://product-handbook.ashlyn.app/ · Aligned → https://www.alignedthebook.com/
+
 ## 11. Open to-dos (content Ashlyn still needs to supply)
 
 - [ ] Calendar booking link for "Book a call" and the "Rather just talk?" bubble (currently `mailto:`); with a booking link the bubble can say "Book 20 minutes →"
@@ -193,6 +207,7 @@ On mobile there is no hover: keycaps press on tap (`:active`), and the email add
 - [ ] Flux Federation material for a case study
 - [ ] OneSignal: "What I'd do differently" and the three calls, if it gets the full template
 - [ ] Company and dates for the Software engineer row
-- [ ] Links for TikTok (French vocab), Product Handbooks and Aligned
+- [ ] Link for the Product Development Handbook v1 (TikTok now links to @french.vocab) (Aligned now links to alignedthebook.com)
+- [ ] Product Development Handbook: v1 is labelled the pre-AI edition; v2 (roles merge after AI) is being drafted. When v2 is ready, host both on the site, e.g. /handbook/v1 and /handbook/v2, with a link between them
 - [ ] Confirm the "Group PM leading a team of PMs" wording
 - [ ] Open Graph image and per-page meta titles and descriptions

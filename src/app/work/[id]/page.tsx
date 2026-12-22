@@ -20,13 +20,17 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
       description: study.dek,
       url: `https://ashlyn.app/work/${id}/`,
       type: "article",
-      images: study.heroImg ? [{ url: study.heroImg, width: 1200, height: 750, alt: study.heroAlt ?? study.title }] : undefined,
+      images: study.heroImg
+        ? [{ url: study.heroImg, width: 1200, height: 750, alt: study.heroAlt ?? study.title }]
+        : study.heroPhones?.[0]
+          ? [{ url: study.heroPhones[0].img, width: 756, height: 1638, alt: study.heroPhones[0].alt }]
+          : undefined,
     },
     twitter: {
       card: "summary_large_image",
       title,
       description: study.dek,
-      images: study.heroImg ? [study.heroImg] : undefined,
+      images: study.heroImg ? [study.heroImg] : study.heroPhones?.[0] ? [study.heroPhones[0].img] : undefined,
     },
   };
 }
