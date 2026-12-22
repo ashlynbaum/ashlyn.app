@@ -529,7 +529,6 @@ export function HomeClient() {
     setHighlightRole(fitRole);
     scrollToSection("work");
   };
-  const shownRole = site.fitRoles[fitRole];
   const callout = site.heroCallouts.Now;
   const headline = site.copy.hero.headline.original;
   const accent = site.copy.hero.headline.accentWord.original;
@@ -622,7 +621,6 @@ export function HomeClient() {
                     {site.ui.brand}{" "}
                     <span>· {site.copy.laptopCall.nameTag.split(" · ").slice(1).join(" · ")}</span>
                   </div>
-                  <p className="call-caption">{shownRole.caption}</p>
                 </div>
                 <div className="call-controls" inert={stageFlags.workActive}>
                   <span className="ctrl" aria-hidden="true">

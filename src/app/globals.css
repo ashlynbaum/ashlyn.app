@@ -751,21 +751,6 @@ button, input {
 
 .name-tag span { font-weight: 400; color: var(--text2); }
 
-.call-caption {
-  position: absolute;
-  left: 18px;
-  right: 18px;
-  bottom: 16px;
-  margin: 0;
-  padding: 10px 12px;
-  border-radius: 8px;
-  background: rgba(10, 10, 10, 0.72);
-  color: #fafafa;
-  font-size: 14px;
-  line-height: 1.35;
-  white-space: normal;
-}
-
 .call-controls {
   position: absolute;
   left: 0;
