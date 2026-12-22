@@ -687,15 +687,15 @@
           "isl": "none"
         },
         {
-          "img": "/assets/cases/nowthen/nowthen-consent.jpg",
-          "alt": "Consent screen: what Dr. Lane should see",
+          "img": "/assets/cases/nowthen/nowthen-today.jpg",
+          "alt": "Today screen: 5 down, 5 to go",
           "rot": "0deg",
           "y": "0px",
           "isl": "none"
         },
         {
-          "img": "/assets/cases/nowthen/nowthen-complete.jpg",
-          "alt": "Protocol complete: forty-two tiles, one mosaic",
+          "img": "/assets/cases/nowthen/nowthen-mosaic.jpg",
+          "alt": "Mosaic screen: 5 tiles down, 37 to lay",
           "rot": "5deg",
           "y": "24px",
           "isl": "none"
@@ -735,6 +735,11 @@
               "img": "/assets/cases/nowthen/nowthen-consent.jpg",
               "alt": "Consent screen",
               "cap": "Consent: four choices, per protocol."
+            },
+            {
+              "img": "/assets/cases/nowthen/nowthen-setday.jpg",
+              "alt": "Set your day screen",
+              "cap": "Your day: steps hang off moments."
             }
           ]
         },
@@ -743,6 +748,16 @@
           "h": "One short list, and what to do when it goes wrong",
           "p": "Today shows what’s next. Each step explains itself in the practitioner’s words, and changes arrive as offers, never surprises.",
           "shots": [
+            {
+              "img": "/assets/cases/nowthen/nowthen-today.jpg",
+              "alt": "Today screen",
+              "cap": "Today: what’s next, and today’s tile."
+            },
+            {
+              "img": "/assets/cases/nowthen/nowthen-item.jpg",
+              "alt": "Step detail screen",
+              "cap": "A step: the why, the history, a private note."
+            },
             {
               "img": "/assets/cases/nowthen/nowthen-change.jpg",
               "alt": "Suggested change screen",
@@ -755,6 +770,11 @@
           "h": "A mosaic you keep",
           "p": "Every day lays a tile, even an imperfect one. At the end, the protocol becomes a mosaic, with the numbers that matter beside it.",
           "shots": [
+            {
+              "img": "/assets/cases/nowthen/nowthen-mosaic.jpg",
+              "alt": "Mosaic screen",
+              "cap": "The mosaic, filling in week by week."
+            },
             {
               "img": "/assets/cases/nowthen/nowthen-complete.jpg",
               "alt": "Protocol complete screen",
@@ -821,7 +841,16 @@
           "v": "@french.vocab on TikTok"
         }
       ],
-      "heroPhones": [],
+      "heroPhones": [
+        {
+          "img": "/assets/lab/french-vocab-phone.jpg",
+          "alt": "A French vocab video: un macaron, a macaron",
+          "rot": "0deg",
+          "y": "0px",
+          "bg": "#FDEEDB",
+          "isl": "none"
+        }
+      ],
       "problem": "Making one AI video is easy. Making a correct one every day, with nobody checking, is the hard part: the right word, the right article (un or une), a picture that really matches, and pronunciation a learner can trust.",
       "did": [
         {
@@ -905,9 +934,9 @@
       "line": "A health habit tracker for routines, protocols and wellbeing data.",
       "link": "Case study →",
       "href": "/work/nowthen/",
-      "color": "#C6FF3D",
+      "color": "#FF5C39",
       "caseId": "nowthen",
-      "image": "/assets/cases/nowthen/nowthen-claim.jpg"
+      "image": "/assets/cases/nowthen/nowthen-today.jpg"
     },
     {
       "kind": "Calculator",
@@ -915,7 +944,8 @@
       "line": "A financial-independence calculator that makes retirement math approachable.",
       "link": "whencaniquitmyjob.com",
       "href": "https://whencaniquitmyjob.com",
-      "color": "#C6FF3D"
+      "color": "#C6FF3D",
+      "image": "/assets/lab/whencaniquit-results.jpg"
     },
     {
       "kind": "AI pipeline",
@@ -924,7 +954,8 @@
       "link": "Case study →",
       "href": "/work/frenchvocab/",
       "color": "#C6FF3D",
-      "caseId": "frenchvocab"
+      "caseId": "frenchvocab",
+      "image": "/assets/lab/french-vocab-phone.jpg"
     },
     {
       "kind": "App",
@@ -932,7 +963,12 @@
       "line": "An app for designing better team rituals, built around a deck of ceremony cards.",
       "link": "minimal.cards",
       "href": "https://minimal.cards",
-      "color": "#3D7BFF"
+      "color": "#3D7BFF",
+      "images": [
+        "/assets/lab/mvc-void.png",
+        "/assets/lab/mvc-hackathon.png",
+        "/assets/lab/mvc-retro.png"
+      ]
     },
     {
       "kind": "Resource",
@@ -967,7 +1003,8 @@
       "line": "Reviewed and edited “Aligned: Stakeholder Management for Product Leaders”; named in the thanks.",
       "link": "Book",
       "href": "https://www.alignedthebook.com/",
-      "color": "#B07CFF"
+      "color": "#B07CFF",
+      "image": "/assets/lab/aligned-cover.jpg"
     }
   ],
   "aboutKeys": [

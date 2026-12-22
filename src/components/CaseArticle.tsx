@@ -31,10 +31,9 @@ function PhoneFrame({
       style={{
         width,
         transform: `translateY(${y ?? "0px"}) rotate(${rot ?? "0deg"})`,
-        background: bg,
       }}
     >
-      <img src={img} alt={alt} width={756} height={1638} decoding="async" />
+      <img src={img} alt={alt} width={756} height={1638} decoding="async" style={bg ? { background: bg } : undefined} />
     </figure>
   );
 }

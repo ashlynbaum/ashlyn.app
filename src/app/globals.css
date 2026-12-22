@@ -1629,35 +1629,86 @@ button, input {
 .eval-table { width: 100%; border-collapse: collapse; margin-top: 24px; }
 .eval-table th, .eval-table td { text-align: left; padding: 12px 10px; border-top: 1px solid var(--line); vertical-align: top; }
 .eval-table th { font-family: var(--font-mono); font-weight: 400; font-size: 12px; color: var(--muted); }
-.lab-bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 22px; margin-top: 28px; }
-.lab-tile { display: flex; flex-direction: column; gap: 14px; color: inherit; min-width: 0; }
+.lab-bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 56px; align-items: start; margin-top: 28px; }
+.lab-tile { display: flex; flex-direction: column; gap: 0; color: inherit; min-width: 0; text-decoration: none; }
 .lab-frame {
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 28px 16px;
-  border: 1px solid var(--line);
+  border: 1px solid transparent;
   border-radius: 18px;
   background: var(--surf);
   overflow: hidden;
+  transition: transform 0.3s cubic-bezier(.2,.8,.2,1);
 }
-.lab-tile-link:hover .lab-frame, .lab-tile-link:focus-visible .lab-frame { border-color: var(--line2); }
+.lab-frame-plain { background: #141414; border-color: #262626; }
+.lab-frame-raised { background: #222222; }
+.lab-frame-lime { background: #c6ff3d; }
+.lab-frame-coral { background: #ff5c39; }
+.lab-frame-blue { background: #3d7bff; }
+.lab-frame-paper { background: #f5f5f5; }
+.lab-tile-link:hover .lab-frame, .lab-tile-link:focus-visible .lab-frame { transform: translateY(-4px); }
+.lab-tile-link:hover .lab-link, .lab-tile-link:focus-visible .lab-link { color: var(--text); }
 .lab-phone {
   display: block;
-  height: 86%;
-  width: auto;
+  width: 168px;
   padding: 6px;
-  border-radius: 28px;
-  background: #000;
+  border-radius: 34px;
+  background: #0a0a0a;
   box-shadow: inset 0 0 0 1px #2e2e2e;
 }
-.lab-phone img { display: block; height: 100%; width: auto; aspect-ratio: 9 / 19.5; object-fit: cover; border-radius: 22px; }
-.lab-cover { display: block; max-height: 100%; width: auto; max-width: min(220px, 70%); }
+.lab-phone-sm { width: 152px; border-radius: 31px; }
+.lab-phone img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 19.5; object-fit: cover; border-radius: 28px; background: #fbf6ef; }
+.lab-phone-lg img { background: #fdeedb; }
+.lab-cover { display: block; width: 62%; max-width: 180px; height: auto; border-radius: 4px; }
+.lab-cover-blend { width: auto; max-width: none; height: 230px; mix-blend-mode: multiply; border-radius: 0; }
 .lab-frame-fallback { font-family: var(--font-mono); font-size: 13px; }
-.lab-caption { display: grid; gap: 6px; justify-items: start; }
+.lab-caption { display: grid; gap: 6px; justify-items: start; padding-top: 16px; }
 .lab-caption .lab-name { font-size: 22px; white-space: normal; }
 .lab-caption .lab-link { justify-self: start; }
-.lab-tilt { height: 100%; display: flex; align-items: center; justify-content: center; transform-style: preserve-3d; }
+.lab-tilt { display: flex; align-items: center; justify-content: center; transform-style: preserve-3d; }
+.lab-books { display: flex; align-items: center; justify-content: center; gap: 28px; }
+.lab-book {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  aspect-ratio: 3 / 4;
+  border-radius: 6px;
+  box-sizing: border-box;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+}
+.lab-book-v1 { width: 190px; padding: 18px; background: #222; border: 1px solid #404040; color: #d4d4d4; font-size: 22px; transform: rotate(-6deg); }
+.lab-book-v2 { width: 210px; padding: 20px; background: #3d7bff; color: #0a0a0a; font-size: 25px; transform: rotate(4deg); }
+.lab-book-ed { font-family: var(--font-mono); font-weight: 400; font-size: 10px; letter-spacing: 0; }
+.lab-book-v1 .lab-book-ed { color: #a3a3a3; }
+.lab-browser {
+  display: block;
+  width: 82%;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #f5f5f5;
+  color: #0a0a0a;
+  box-shadow: 0 6px 0 #bdbdbd;
+}
+.lab-browser-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: #e5e5e5; }
+.lab-browser-bar > span:not(.lab-browser-url) { width: 9px; height: 9px; border-radius: 50%; background: #bdbdbd; }
+.lab-browser-url { margin-left: 8px; font-family: var(--font-mono); font-size: 10px; color: #737373; }
+.lab-browser img { display: block; width: 100%; height: auto; }
+.lab-cards { position: relative; display: block; width: 190px; height: 196px; }
+.lab-cards img { position: absolute; width: 118px; border-radius: 6px; box-shadow: 0 10px 24px rgba(0,0,0,.25); }
+.lab-cards img:nth-child(1) { left: 0; top: 22px; transform: rotate(-12deg); }
+.lab-cards img:nth-child(2) { left: 34px; top: 8px; transform: rotate(-2deg); }
+.lab-cards img:nth-child(3) { left: 70px; top: 0; transform: rotate(8deg); }
+.lab-stat { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.lab-stat-n { font-weight: 800; font-size: 88px; letter-spacing: -0.05em; line-height: 0.9; color: #3d7bff; }
+.lab-stat-l { font-family: var(--font-mono); font-size: 12px; color: #d4d4d4; }
+@media (prefers-reduced-motion: reduce) {
+  .lab-frame { transition: none; }
+  .lab-tile-link:hover .lab-frame, .lab-tile-link:focus-visible .lab-frame { transform: none; }
+}
 .call-k { font-family: var(--font-mono); font-size: 12px; margin-bottom: 10px; }
 .call-h { display: block; font-size: 22px; letter-spacing: -0.02em; }
 .draft-box {
@@ -1949,6 +2000,9 @@ button, input {
   .lab-block { padding-left: 32px; padding-right: 32px; }
   .lab-bento { grid-template-columns: 1fr 1fr; }
   .lab-tile { grid-column: auto !important; }
+  .lab-books { gap: 16px; max-width: 100%; }
+  .lab-book-v1 { width: min(150px, 42%); font-size: 16px; padding: 12px; }
+  .lab-book-v2 { width: min(164px, 46%); font-size: 17px; padding: 12px; }
   .case-phones { gap: 12px; padding-left: 12px; padding-right: 12px; }
   .case-phones .phone-frame { width: 168px !important; }
 }
@@ -2020,6 +2074,12 @@ button, input {
   .lab-bento { grid-template-columns: 1fr; }
   .lab-tile { grid-column: auto !important; }
   .lab-frame { height: 320px !important; }
+  .lab-phone, .lab-phone-sm { width: 124px; }
+  .lab-cover-blend { height: 200px; }
+  .lab-books { gap: 14px; }
+  .lab-book-v1, .lab-book-v2 { width: 132px; padding: 12px; font-size: 16px; }
+  .lab-stat-n { font-size: 64px; }
+  .lab-cards { transform: scale(0.86); }
   .case-article { padding: 40px 20px; }
   .case-article h1 { font-size: 40px; }
   .case-dek { font-size: 16px; }
