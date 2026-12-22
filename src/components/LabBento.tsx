@@ -128,10 +128,10 @@ function Visual({ item, deckApart, bookOpen }: { item: LabItem; deckApart: boole
     const aligned = item.name === "Aligned";
     return (
       <img
-        className={aligned ? "lab-cover lab-cover-blend" : "lab-cover"}
+        className={aligned ? "lab-cover lab-books" : "lab-cover"}
         src={item.image}
-        alt={aligned ? "Cover of Aligned: Stakeholder Management for Product Leaders" : "Cover of Traject’s Design Research guide"}
-        style={{ transform: `rotate(${aligned ? 4 : -4}deg)` }}
+        alt={aligned ? "Copies of Aligned: Stakeholder Management for Product Leaders, by Bruce McCarthy and Melissa Appel" : "Cover of Traject’s Design Research guide"}
+        style={aligned ? undefined : { transform: "rotate(-4deg)" }}
       />
     );
   }
@@ -145,12 +145,10 @@ function Visual({ item, deckApart, bookOpen }: { item: LabItem; deckApart: boole
 function LabTile({
   item,
   hot,
-  dimmed,
   onHot,
 }: {
   item: LabItem;
   hot: boolean;
-  dimmed: boolean;
   onHot: (name: string | null) => void;
 }) {
   const place = layout[item.name as (typeof order)[number]];
@@ -164,7 +162,6 @@ function LabTile({
     rx: 0,
     ry: 0,
     s: 1,
-    shrink: 1,
     config: spring,
   }));
   const caseHref = "caseId" in item && item.caseId ? `/work/${item.caseId}/` : item.href;
@@ -193,16 +190,8 @@ function LabTile({
     if (deckTimer.current) window.clearTimeout(deckTimer.current);
   }, []);
 
-  useEffect(() => {
-    if (!canTilt()) {
-      api.start({ rx: 0, ry: 0, s: 1, shrink: 1 });
-      return;
-    }
-    api.start({ shrink: dimmed ? 0.94 : 1 });
-  }, [api, dimmed]);
-
   const rest = () => {
-    api.start({ rx: 0, ry: 0, s: 1, shrink: 1 });
+    api.start({ rx: 0, ry: 0, s: 1 });
     clearDeck();
     setBookOpen(false);
     onHot(null);
@@ -212,7 +201,7 @@ function LabTile({
     playDeck();
     if (isBooks && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) setBookOpen(true);
     if (!canTilt()) return;
-    api.start({ s: 1.08, shrink: 1 });
+    api.start({ s: 1.08 });
   };
 
   const onPointerMove = (event: PointerEvent<HTMLElement>) => {
@@ -224,7 +213,6 @@ function LabTile({
       rx: Math.max(-9, Math.min(9, -py * 18)),
       ry: Math.max(-11, Math.min(11, px * 22)),
       s: 1.08,
-      shrink: 1,
     });
   };
 
@@ -232,10 +220,7 @@ function LabTile({
     <>
       <animated.span
         className={`lab-frame lab-frame-${place.tone}`}
-        style={{
-          height: place.frame,
-          transform: to([motion.shrink], (shrink) => `scale(${shrink})`),
-        }}
+        style={{ height: place.frame }}
       >
         <animated.div
           className="lab-tilt"
@@ -306,7 +291,6 @@ export function LabBento() {
           item={item}
           key={item.name}
           hot={hot === item.name}
-          dimmed={Boolean(hot && hot !== item.name)}
           onHot={setHot}
         />
       ))}

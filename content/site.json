@@ -1202,7 +1202,7 @@
       "link": "Book",
       "href": "https://www.alignedthebook.com/",
       "color": "#B07CFF",
-      "image": "/assets/lab/aligned-cover.jpg"
+      "image": "/assets/lab/aligned-books.webp"
     }
   ],
   "aboutKeys": [
@@ -1558,7 +1558,7 @@
   "about": {
     "photo": "/assets/about/ashlyn-paris.jpg",
     "photoAlt": "Ashlyn smiling in front of the Eiffel Tower",
-    "caption": "Paris, looking up",
+    "caption": "Paris, proof I leave the laptop sometimes",
     "title": "Hi, I’m Ashlyn.",
     "paragraphs": [
       "I’m a product leader in Austin, and I’ve spent 13+ years building products at startups and established tech companies, including two YC-backed teams.",
