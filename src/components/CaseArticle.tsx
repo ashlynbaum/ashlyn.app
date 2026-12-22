@@ -61,7 +61,9 @@ export function CaseArticle({ id, study }: { id: string; study: CaseStudy }) {
               decoding="async"
               style={{
                 objectFit: study.heroFit === "contain" ? "contain" : "cover",
+                objectPosition: study.heroFit === "contain" ? "center" : "50% 0",
                 background: study.heroBg,
+                aspectRatio: study.heroFit === "contain" ? "auto" : undefined,
               }}
             />
           ) : (

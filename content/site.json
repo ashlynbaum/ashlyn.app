@@ -429,8 +429,10 @@
         }
       ],
       "heroSlot": "Freshpaint AI recommendations: hero screenshot",
-      "heroImg": "/assets/work/freshpaint.jpg",
-      "heroAlt": "Freshpaint website: healthcare marketing platform",
+      "heroImg": "/assets/cases/freshpaint-ai.jpg",
+      "heroAlt": "Freshpaint AI answering which ad platforms send the most landing-page traffic, then showing conversion metrics and a booking funnel, with a suggestion to launch a survey on the weakest path",
+      "heroFit": "contain",
+      "heroBg": "#F4F5F7",
       "problem": "Hundreds of hours with healthcare marketers surfaced the same three problems: privacy, measurement and performance. Dashboards showed the data; nobody had time to act on it.",
       "did": [
         {
@@ -575,6 +577,13 @@
         }
       ],
       "heroSlot": "Accreditron: product or team photo",
+      "heroImg": "/assets/cases/accreditron-request.jpg",
+      "heroAlt": "Accreditron information request: a provider working through sections such as staffing, finances and governance, with completed sections ticked",
+      "heroFit": "cover",
+      "heroBg": "#FFFFFF",
+      "img2": "/assets/cases/accreditron-profile.jpg",
+      "img2Alt": "Accreditron organisation profile showing published reports, who published them and who can see them",
+      "img2Cap": "Organisation profiles: one shared source of truth for reports, with fine-grained access.",
       "problem": "GovTech and social-sector organizations had complex, many-stakeholder needs that off-the-shelf tools didn’t meet.",
       "did": [
         {
