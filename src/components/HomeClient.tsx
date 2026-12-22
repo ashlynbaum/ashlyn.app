@@ -790,13 +790,13 @@ export function HomeClient() {
                         boxShadow: highlighted && selected ? `0 0 18px ${selected.color}80` : "none",
                       }}
                     />
-                    <span className="work-name" style={{ color: active && caseId ? color : "var(--text)" }}>
+                    <span className="work-name" style={{ color: active ? color : "var(--text)" }}>
                       {item.name}
                     </span>
                     <span className="work-title work-title-desktop">{parts.title}</span>
                     <span className="work-years">{parts.years}</span>
                     <span className="work-desc work-desc-desktop">{item.desc}</span>
-                    <span className="work-case" style={{ color: active ? color : "var(--muted)", ["--case" as string]: color }}>
+                    <span className="work-case" style={{ color, ["--case" as string]: color }}>
                       {caseId ? (
                         <>
                           <span className="case-sweep">{site.ui.caseStudy.replace(/\s*→\s*$/, "")}</span>
@@ -816,19 +816,22 @@ export function HomeClient() {
                   </span>
                 </>
               );
+              const rowStyle = {
+                opacity,
+                background: active ? `${color}24` : "transparent",
+                boxShadow: active ? `inset 5px 0 0 ${color}` : "none",
+              } as const;
+              const hoverProps = {
+                onMouseEnter: () => setHover(item.name),
+              };
               if (caseId) {
-                const linkStyle = {
-                  opacity,
-                  background: active ? `${color}24` : "transparent",
-                  boxShadow: active ? `inset 5px 0 0 ${color}` : "none",
-                } as const;
                 return (
                   <Link
                     key={item.name}
                     className="work-row work-row-link"
                     href={`/work/${caseId}/`}
-                    style={linkStyle}
-                    onMouseEnter={() => setHover(item.name)}
+                    style={rowStyle}
+                    {...hoverProps}
                     onFocus={() => setHover(item.name)}
                     onBlur={() => setHover((prev) => (prev === item.name ? null : prev))}
                   >
@@ -837,7 +840,7 @@ export function HomeClient() {
                 );
               }
               return (
-                <div key={item.name} className="work-row work-row-static" style={{ opacity }}>
+                <div key={item.name} className="work-row work-row-static" style={rowStyle} {...hoverProps}>
                   {body}
                 </div>
               );

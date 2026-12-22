@@ -895,6 +895,13 @@ button, input {
   font-size: 12px;
   white-space: nowrap;
 }
+.work-row-link .work-case {
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.work-row-link:is(:hover, :focus-visible) .work-case {
+  opacity: 1;
+}
 
 .case-sweep {
   background-image: linear-gradient(color-mix(in srgb, var(--case, currentColor) 32%, transparent), color-mix(in srgb, var(--case, currentColor) 32%, transparent));
@@ -1916,7 +1923,7 @@ button, input {
   .call-tile canvas { transition: none; }
   .key-glyph { transition: none; }
   .keycap:is(:hover, :focus-visible) .key-glyph { transform: none; }
-  .case-sweep, .case-arrow, .email-text, .email-icon { transition: none; }
+  .case-sweep, .case-arrow, .email-text, .email-icon, .work-row-link .work-case { transition: none; }
   .work-row-link:is(:hover, :focus-visible) .case-arrow,
   .case-row:is(:hover, :focus-visible) .case-arrow { transform: none; }
   .pip:is(:hover, :focus-visible) .pip-face { animation: none; }
