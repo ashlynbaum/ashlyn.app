@@ -788,6 +788,7 @@ export function HomeClient() {
               const active = hover === item.name;
               const color = selected ? selected.color : item.c;
               const opacity = hover && !active ? (highlighted ? 0.55 : 0.3) : highlighted ? 1 : 0.3;
+              const filtered = Boolean(selected && highlighted);
               const body = (
                 <>
                   <span className="work-line">
@@ -796,10 +797,10 @@ export function HomeClient() {
                       aria-hidden="true"
                       style={{
                         background: highlighted ? color : "#404040",
-                        boxShadow: highlighted && selected ? `0 0 18px ${selected.color}80` : "none",
+                        boxShadow: filtered ? `0 0 18px ${color}80` : "none",
                       }}
                     />
-                    <span className="work-name" style={{ color: active || (selected && highlighted) ? color : "var(--text)" }}>
+                    <span className="work-name" style={{ color: filtered ? color : "var(--text)" }}>
                       {item.name}
                     </span>
                     <span className="work-title work-title-desktop">{parts.title}</span>
@@ -827,11 +828,13 @@ export function HomeClient() {
               );
               const rowStyle = {
                 opacity,
-                background: active ? `${color}24` : selected && highlighted ? `${color}14` : "transparent",
-                boxShadow: active || (selected && highlighted) ? `inset 5px 0 0 ${color}` : "none",
+                background: filtered ? `${color}14` : undefined,
+                boxShadow: filtered ? `inset 5px 0 0 ${color}` : undefined,
               } as const;
               const hoverProps = {
                 onMouseEnter: () => setHover(item.name),
+                onFocus: () => setHover(item.name),
+                onBlur: () => setHover((prev) => (prev === item.name ? null : prev)),
               };
               if (caseId) {
                 return (
@@ -841,15 +844,13 @@ export function HomeClient() {
                     href={`/work/${caseId}/`}
                     style={rowStyle}
                     {...hoverProps}
-                    onFocus={() => setHover(item.name)}
-                    onBlur={() => setHover((prev) => (prev === item.name ? null : prev))}
                   >
                     {body}
                   </Link>
                 );
               }
               return (
-                <div key={item.name} className="work-row work-row-static" style={rowStyle} {...hoverProps}>
+                <div key={item.name} className="work-row work-row-static" tabIndex={0} style={rowStyle} {...hoverProps}>
                   {body}
                 </div>
               );

@@ -10,7 +10,9 @@
       "blocks": [
         { "type": "h2", "text": "The same handbook, after AI" },
         { "type": "p", "text": "Version 1 is the pre-AI edition. It assumes a team of specialists: a researcher collects evidence, a designer picks the solution, a product manager holds the roadmap, and developers build from a spec. That process is still the right process. What changed is who can do each step." },
+        { "type": "image", "src": "/assets/handbook/9a89a33d-1_-_intro_graphic.svg", "alt": "Welcome", "caption": [] },
         { "type": "p", "text": "This draft keeps the chapters from the pre-AI handbook. It rewrites them for a team where one person, or a much smaller group, can research, write the brief, sketch the solution, and ship with AI doing a large share of the drafting, coding, and first-pass analysis." },
+        { "type": "image", "src": "/assets/handbook/e35c71ce-Return_on_investment.svg", "alt": "Welcome", "caption": [] },
         { "type": "h2", "text": "What stays true" },
         { "type": "ul", "items": [
           "Build products, not projects. Software still has too many unknowns to manage as a fixed scope with a fixed end.",
@@ -29,6 +31,7 @@
         { "type": "h2", "text": "The specialist team" },
         { "type": "p", "text": "The pre-AI handbook lists the roles a product team usually needs: product manager, UX designer, UI designer, researcher, business development, tech lead, software developer, marketing, and customer support, plus security, architecture, release, and sales when the product needs them. On a one-person team, that person already holds every role. On a larger team, each role can be several people." },
         { "type": "p", "text": "Those responsibilities do not disappear after AI. Someone still has to hold the strategy, understand the customer, judge the interface, check the evidence, keep the system safe, and talk to the people who use the product." },
+        { "type": "image", "src": "/assets/handbook/e17d93dd-preferred_chat_system.png", "alt": "XKCD: Preferred Chat System", "caption": [{ "text": "XKCD: Preferred Chat System", "href": null, "bold": false, "italic": false }] },
         { "type": "h2", "text": "How the roles merge" },
         { "type": "p", "text": "With AI, the handoffs between those roles get shorter. A product person can draft the research plan, summarise the interviews, write the brief, compare solutions, and review a working build in the same week. A designer can generate interface options and also inspect the implementation. A developer can turn a feature spec into a change, then check it against the outcome the spec named." },
         { "type": "ul", "items": [
@@ -48,6 +51,9 @@
       "blocks": [
         { "type": "h2", "text": "Research is still how you avoid the wrong build" },
         { "type": "p", "text": "The pre-AI handbook treats research as the cost you pay so you do not build the wrong thing. The pipeline is the same: discovery, problem validation, solution validation, usability testing, and measuring the outcome. Tangible benefits are still lower churn, better conversion, lower acquisition cost, higher lifetime value, and fewer support tickets. The intangible benefits are still a clearer experience and a team that knows why it is working." },
+        { "type": "image", "src": "/assets/handbook/60175b35-markus-spiske-QOuHmf0_qqk-unsplash.jpg", "alt": "Collect Data", "caption": [] },
+        { "type": "image", "src": "/assets/handbook/c20349e2-Screen_Shot_2020-01-12_at_5.53.33_PM.png", "alt": "Collect Data", "caption": [] },
+        { "type": "image", "src": "/assets/handbook/145d49f5-IMG_20170906_171518_-1-.jpg", "alt": "Collect Data", "caption": [] },
         { "type": "h2", "text": "What AI can take on" },
         { "type": "p", "text": "AI can gather public material, cluster support tickets, draft an interview guide, transcribe a session, and propose themes. That removes a lot of the clerical work that used to sit with a researcher. It does not replace talking to a person who has the problem, watching them try the product, or deciding that a pattern in the notes is real." },
         { "type": "h2", "text": "What the merged role still owns" },
@@ -68,6 +74,8 @@
         { "type": "h2", "text": "Write it down, including for the tools" },
         { "type": "p", "text": "The pre-AI handbook argues that documentation is still agile. The developer who has spent weeks on a feature and still does not know why it exists is the failure case. Briefs and PRFAQs are the two methods: a living brief for the problem, value, validation, outcomes, solution, and discarded options, or a working-backwards note that starts from the customer announcement." },
         { "type": "p", "text": "After AI, the written context does a second job. It is what a person reads, and it is what you give a model before it drafts a spec, a ticket, or a change. If the brief is missing, the tool will invent a reason. The team will then build that invented reason." },
+        { "type": "image", "src": "/assets/handbook/63b32855-brief_frame.png", "alt": "Capture Context", "caption": [] },
+        { "type": "image", "src": "/assets/handbook/a9d875d4-dev_backlog.svg", "alt": "Capture Context", "caption": [] },
         { "type": "h2", "text": "What belongs in the record" },
         { "type": "ul", "items": [
           "The problem, in the customer's words where you have them.",
@@ -85,6 +93,8 @@
       "blocks": [
         { "type": "h2", "text": "Pick the solution before you specify it" },
         { "type": "p", "text": "In the pre-AI handbook, a feature spec sits under a brief. Before the spec is finished, the team lists solution options, sketches them at low fidelity, and picks the one with the best balance of impact and effort. High-fidelity mockups wait until a solution has survived that comparison. The spec then records the outcome, the problem, the process, the solution, the success criteria, the designs, and the integrations." },
+        { "type": "image", "src": "/assets/handbook/aed88d0e-featurspec.gif", "alt": "Define a Feature", "caption": [] },
+        { "type": "image", "src": "/assets/handbook/6ebf3479-whiteboard.jpeg", "alt": "Define a Feature", "caption": [] },
         { "type": "h2", "text": "Where AI helps, and where it does not" },
         { "type": "p", "text": "AI can draft the option table, produce rough flows, and fill in a first feature spec from the brief. That is useful, and it is also how a team can skip the argument that matters. The merged role still has to compare the options, throw most of them away, and say why the remaining one is the bet." },
         { "type": "ul", "items": [
@@ -103,6 +113,9 @@
       "blocks": [
         { "type": "h2", "text": "The roadmap is still a set of bets" },
         { "type": "p", "text": "The pre-AI handbook builds priority from insights, data, and strategy. The roadmap can be a public What's Next or Now, Next, Later view, or a private plan for the team. The frameworks are the same tools: a gut check, RICE, CD3, and Kano. Roadmap maintenance and stakeholder feedback stay part of the work, because priorities move when the evidence moves." },
+        { "type": "image", "src": "/assets/handbook/f7a00f9f-Feb-02-2020_18-44-17.gif", "alt": "Prioritize", "caption": [] },
+        { "type": "image", "src": "/assets/handbook/17e700ab-roadmap.png", "alt": "Prioritize", "caption": [] },
+        { "type": "image", "src": "/assets/handbook/b65e40eb-tenor.gif", "alt": "Prioritize", "caption": [] },
         { "type": "h2", "text": "Scoring is cheaper. The bet is not." },
         { "type": "p", "text": "AI can assemble the inputs for a RICE or CD3 score, pull the latest usage numbers, and draft the roadmap note. It can also make every option look equally well argued. The merged role still has to choose. Reach, impact, confidence, effort, cost of delay, and duration are judgments. A model can propose the numbers. A person has to own them." },
         { "type": "ul", "items": [
@@ -120,6 +133,7 @@
       "blocks": [
         { "type": "h2", "text": "The board still has to explain the work" },
         { "type": "p", "text": "The pre-AI build chapter starts from the developer board. Every ticket should trace back to a brief or a feature spec. The random ticket test still applies: anyone should be able to pick up a ticket and, in about two minutes, say which initiative it belongs to, what outcome that initiative is for, and how it fits the product strategy. Work stays visible. The tech lead owns technical priority and triage. The team limits work in progress and treats production bugs as a cost of how the work was done." },
+        { "type": "image", "src": "/assets/handbook/5902b5d2-dev_backlog.svg", "alt": "Build", "caption": [] },
         { "type": "h2", "text": "AI can write the change. Someone still reviews it." },
         { "type": "p", "text": "When roles merge, the person who defined the feature may also produce the implementation with AI. The board does not become optional. If anything, it matters more, because a model can open several plausible changes before anyone has checked them against the spec." },
         { "type": "ul", "items": [

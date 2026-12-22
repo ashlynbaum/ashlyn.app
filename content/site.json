@@ -118,7 +118,7 @@
         },
         {
           "n": "Daily",
-          "what": "I build with AI tools myself: my French vocab pipeline writes, renders and posts on its own.",
+          "what": "I build with AI tools myself: my French vocab pipeline checks each lesson and schedules it to TikTok.",
           "where": "The lab"
         }
       ]
@@ -203,7 +203,7 @@
     "regulated": {
       "color": "#B07CFF",
       "label": "Regulated",
-      "rolesAction": "View regulator roles",
+      "rolesAction": "View regulated roles",
       "line": "Healthcare, fintech and energy: shipping fast where compliance is strict.",
       "hi": [
         "Freshpaint",
@@ -977,8 +977,8 @@
     "frenchvocab": {
       "color": "#C6FF3D",
       "where": "French vocab · Side project",
-      "title": "A French lesson that makes itself",
-      "dek": "An AI pipeline that picks the words, writes the script, makes the pictures and the audio, checks its own work, cuts the video and posts it to TikTok every day, with nobody touching it.",
+      "title": "A French lesson, checked before it is scheduled",
+      "dek": "A daily job takes the next queued set and makes one five-word part, about 35 seconds, with un or une and a cat mascot. It checks the script, the voice, the pictures, the audio, and the video, then schedules Buffer at least 24 hours ahead. A failed check blocks the post.",
       "meta": [
         {
           "k": "Role",
@@ -986,7 +986,7 @@
         },
         {
           "k": "Built with",
-          "v": "Cursor; Gemini, OpenAI and Claude models"
+          "v": "Edge and Phonon voices; fal FLUX and Gemini pictures; Buffer"
         },
         {
           "k": "Runs on",
@@ -1007,75 +1007,114 @@
           "isl": "none"
         }
       ],
-      "problem": "Making one AI video is easy. Making a correct one every day, with nobody checking, is the hard part: the right word, the right article (un or une), a picture that really matches, and pronunciation a learner can trust.",
+      "problem": "A lesson has to be right: the word, un or une, a picture that matches, and pronunciation a learner can trust. The hard part is catching a bad script, voice, picture, or cut before the video is scheduled.",
       "did": [
         {
           "n": "01",
-          "h": "Built the whole pipeline",
-          "p": "Seven stages, from choosing the words to posting on TikTok, scheduled and run end to end on GitHub Actions."
+          "h": "Built the daily job",
+          "p": "It takes the next queued set and builds the missing half: five words. The words, articles, hooks, and captions are already in the queue."
         },
         {
           "n": "02",
-          "h": "Put a check after every generative step",
-          "p": "Images get quality checks and audio gets pronunciation checks before anything moves on, so a bad output is caught, not posted."
+          "h": "Check the lesson before it is scheduled",
+          "p": "The script, the voice, the pictures, the audio, and the video are each checked. A failed check blocks the post."
         },
         {
           "n": "03",
-          "h": "Designed for cost",
-          "p": "Picked the model for each job, used a lower-cost image generator, and used Hugging Face and Microsoft voice models for audio."
+          "h": "Leave a review window",
+          "p": "A passing video is scheduled in Buffer at least 24 hours ahead and labelled as AI-generated, so the post can still be changed or deleted."
         }
       ],
-      "pipeLine": "Every video goes through the same seven stages. A check sits after each step where a model generates something.",
+      "pipeLine": "The daily job builds one five-word part, about 35 seconds. Checks cover the script, the voice, the pictures, the audio, and the finished video.",
       "pipe": [
         {
           "n": "01",
-          "h": "Words",
-          "p": "Choose the day’s words and their articles."
+          "h": "Queue",
+          "p": "Take the next queued set and build the missing five-word half."
         },
         {
           "n": "02",
           "h": "Script",
-          "p": "Write the prompt, answer and caption for each word."
+          "p": "Check the spelling, the gender, and un or une before any voice or picture.",
+          "check": "Lexique"
         },
         {
           "n": "03",
-          "h": "Images",
-          "p": "Generate a picture for each word.",
-          "check": "Quality check"
+          "h": "Voice",
+          "p": "Speak the intro and each word, slowly and again faster.",
+          "check": "Pronunciation"
         },
         {
           "n": "04",
-          "h": "Cutouts",
-          "p": "Cut the picture out into a flashcard."
+          "h": "Pictures",
+          "p": "Use a stored picture or make one, then check that it matches the word and cuts out cleanly.",
+          "check": "Picture check"
         },
         {
           "n": "05",
-          "h": "Audio",
-          "p": "Voice each word in French.",
-          "check": "Pronunciation check"
+          "h": "Video",
+          "p": "Render the lesson with the cat mascot."
         },
         {
           "n": "06",
-          "h": "Video",
-          "p": "Assemble the cards, audio and captions."
+          "h": "Audio and video",
+          "p": "Check the mixed audio and the finished video, including the on-screen labels.",
+          "check": "Audio and video"
         },
         {
           "n": "07",
-          "h": "Publish",
-          "p": "Post to TikTok, labelled as AI-generated."
+          "h": "Schedule",
+          "p": "Upload the video and schedule Buffer at least 24 hours ahead, labelled as AI-generated."
         }
       ],
-      "pipeStack": "Cursor · Gemini, OpenAI and Claude models · Hugging Face audio models · Microsoft voice models · a lower-cost image generator · GitHub Actions",
-      "evalLine": "Each check is an eval: a test with a clear pass or fail that runs on every video before the next stage starts.",
-      "evals": [],
-      "results": [
+      "pipeStack": "GitHub Actions · Lexique · Edge and Phonon voices · faster-whisper · stored pictures, fal FLUX, and Gemini · Buffer",
+      "evalLine": "Each check has a pass or a fail. A failed check blocks the post.",
+      "evals": [
         {
-          "n": "Daily",
-          "what": "videos posted with no human in the loop."
+          "stage": "Script",
+          "what": "Spelling, gender, article, and the teaser word.",
+          "how": "Checked against Lexique before voice or pictures.",
+          "fail": "The build stops. Nothing is uploaded."
         },
         {
-          "n": "7",
-          "what": "stages from word list to TikTok."
+          "stage": "Voice",
+          "what": "The intro and both reads of each word.",
+          "how": "A local Whisper transcript is compared with the script.",
+          "fail": "The failed clips are spoken again. A remaining miss blocks the video."
+        },
+        {
+          "stage": "Pictures",
+          "what": "The picture matches the word and cuts out cleanly.",
+          "how": "A vision check on the picture and the cutout.",
+          "fail": "Another picture is tried. A remaining miss blocks the video. No substitute picture is used."
+        },
+        {
+          "stage": "Audio",
+          "what": "Loudness, silence, and a voice in each word slot.",
+          "how": "The mixed audio is measured.",
+          "fail": "The upload is blocked."
+        },
+        {
+          "stage": "Video",
+          "what": "Length, size, and the on-screen labels.",
+          "how": "The finished file is checked, including the labels.",
+          "fail": "The upload is blocked."
+        },
+        {
+          "stage": "Schedule",
+          "what": "A passing video, at least 24 hours ahead.",
+          "how": "Buffer is given the next noon slot that is at least a day away.",
+          "fail": "A failed check means nothing is scheduled."
+        }
+      ],
+      "results": [
+        {
+          "n": "5",
+          "what": "words in each part. A queued set is two parts, about 35 seconds each."
+        },
+        {
+          "n": "24h",
+          "what": "minimum before a scheduled post. A failed check blocks it."
         }
       ],
       "artifacts": [],
@@ -1110,7 +1149,7 @@
     {
       "kind": "AI pipeline",
       "name": "French vocab, daily",
-      "line": "Writes, renders and posts a French vocab video to TikTok every day, on its own.",
+      "line": "Makes one five-word half of a queued French lesson, checks it, and schedules it to TikTok.",
       "link": "Case study →",
       "href": "/work/frenchvocab/",
       "color": "#C6FF3D",
@@ -1203,7 +1242,7 @@
       "cta": "Read it"
     },
     "Lab": {
-      "text": "Today’s French word was posted by a pipeline I built",
+      "text": "Today’s French lesson is five words, checked and scheduled by a pipeline I built",
       "cta": "See the lab",
       "go": null
     }
