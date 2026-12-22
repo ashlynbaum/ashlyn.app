@@ -177,7 +177,7 @@ All of these are pure CSS except the copy button. Every one has a `prefers-reduc
 | Footer keycaps (Email, LinkedIn, GitHub) | `box-shadow: 0 6px 0 <key-shadow>, 0 14px 30px <accent @ 50%>` | `translateY(3px)`, shadow `0 3px 0` and glow `0 8px 18px`; 0.1s | `translateY(6px)`, shadow `0 0 0` |
 | Keycap icons (↵, ↗) | static | glow `text-shadow: 0 0 2px, 0 0 10px, 0 0 18px` in the key's accent @ 50%; nudge ↵ `-2px, 1px`, ↗ `2px, -2px`; 0.25s `cubic-bezier(.2,.8,.2,1)`; stays while hovered | — |
 | hey@ashlyn.app | mono, secondary colour | underline draws in left→right (1px, 0.3s), text turns lime, ⧉ icon slides in, tooltip above: "Click to copy" | copies via `navigator.clipboard.writeText` (fallback: hidden textarea + `execCommand('copy')`); tooltip turns lime, "Copied to clipboard ✓", icon becomes ✓, resets after 1.8s; `aria-live` announces "Email address copied to clipboard" |
-| "Rather just talk?" bubble (bottom right, end of the camera move) | surface pill, avatar with 2px lime ring | lifts 3px, 1px lime outline; avatar ring pulses outward like a video-call speaking indicator (`0 0 0 2px → 0 0 0 12px transparent`, 1.2s, repeats); arrow nudges 3px right with a lime glow | opens the booking link (mailto for now) |
+| "Rather just talk?" bubble (bottom right, end of the camera move) | surface pill, avatar with 2px lime ring | lifts 3px, 1px lime outline; avatar ring pulses outward like a video-call speaking indicator (`0 0 0 2px → 0 0 0 12px transparent`, 1.2s, repeats); arrow nudges 3px right with a lime glow | opens the booking link in a new tab |
 | "Case study →" (work rows) and "Read the case study →" (case cards) | label in the row/card colour | highlighter sweep behind the words: the colour at 32% (`color-mix`), lower 45% of the line, `background-size 0% → 100%`, 0.32s; arrow slides 6px right, 0.3s | opens the case |
 | Fit cards | 4px top border in role colour | lift 4px, border and glow in role colour | swap to tabs (see section 4) |
 | Tabs | muted | text and underline take the tab's colour | — |
@@ -220,7 +220,7 @@ These replace the current sections on the homepage. Design source for each is in
 
 ## 11. Open to-dos (content Ashlyn still needs to supply)
 
-- [ ] Calendar booking link for "Book a call" and the "Rather just talk?" bubble (currently `mailto:`); with a booking link the bubble can say "Book 20 minutes →"
+- [x] Booking link is a Google Calendar appointment page (`ui.bookCallHref`), opened in a new tab from the "Rather just talk?" bubble and the laptop "Book 20 min" button
 - [x] No downloadable résumé by design: `/resume/` is a web page, LinkedIn covers the rest
 - [ ] Real testimonial quotes (section is hidden until then)
 - [ ] Product screenshots for Gig Wage (Accreditron and Freshpaint now have real ones)

@@ -46,10 +46,10 @@
     },
     "laptopCall": {
       "nameTag": "Ashlyn Baum · Valley AI, Austin",
-      "cta": "Book a call (mailto:hey@ashlyn.app?subject=Intro%20call - swap for booking link)",
+      "cta": "Book a call",
       "pip": {
-        "title": "Still on the call?",
-        "link": "Book 20 min with Ashlyn →"
+        "title": "Rather just talk?",
+        "link": "Grab 20 minutes with me →"
       }
     },
     "workHeading": "Where I’ve worked",
@@ -1463,7 +1463,7 @@
     "laptopTimer": "00:42",
     "you": "You",
     "bookCall": "Book 20 min",
-    "bookCallHref": "mailto:hey@ashlyn.app?subject=Intro%20call",
+    "bookCallHref": "https://calendar.app.google/DH2QwGQzj7zSkGLw6",
     "emailLabel": "Email ↵",
     "linkedinLabel": "LinkedIn ↗",
     "githubLabel": "GitHub ↗",

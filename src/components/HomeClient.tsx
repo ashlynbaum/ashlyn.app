@@ -574,7 +574,7 @@ export function HomeClient() {
                       <path d="M16 10l5-3v10l-5-3z" />
                     </svg>
                   </span>
-                  <a className="book" href={site.ui.bookCallHref}>
+                  <a className="book" href={site.ui.bookCallHref} target="_blank" rel="noopener noreferrer">
                     {site.ui.bookCall}
                   </a>
                 </div>
@@ -733,6 +733,8 @@ export function HomeClient() {
         ref={pipRef}
         className="pip"
         href={site.ui.bookCallHref}
+        target="_blank"
+        rel="noopener noreferrer"
         inert={!pipVisible}
         style={{
           opacity: 0,
