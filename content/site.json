@@ -61,7 +61,7 @@
         "I still build. Most evenings that means shipping something small with AI tools, just to see if it works."
       ]
     },
-    "casesHeading": "Three calls I’d make again",
+    "casesHeading": "Case studies",
     "labHeading": "The lab",
     "testimonials": {
       "heading": "What people say",
@@ -405,6 +405,156 @@
     }
   ],
   "caseStudies": {
+    "valleyai": {
+      "color": "#C6FF3D",
+      "where": "Valley AI · Navable",
+      "title": "A code factory that ships 50x faster",
+      "dek": "Navable needed a whole new product, fast, in a domain where nobody on the team was an expert. With a small team, I helped build a code factory: people write the spec and judge the result, and agents do the building, testing and merging in between.",
+      "meta": [
+        {
+          "k": "Role",
+          "v": "Founder, Valley AI: product, process and UX"
+        },
+        {
+          "k": "When",
+          "v": "2026, ongoing"
+        },
+        {
+          "k": "Team",
+          "v": "A domain lead, an engineer and me, plus the factory"
+        },
+        {
+          "k": "Client",
+          "v": "Navable, building a new product from scratch"
+        }
+      ],
+      "problem": "A whole new product, a hard domain, and a team of three. Hiring a big engineering team wasn’t an option, and neither was waiting a year to find out if the product worked.",
+      "did": [
+        {
+          "n": "01",
+          "h": "Put people where judgement matters",
+          "p": "The team writes the functional spec, calculations and acceptance criteria, and fills the backlog by milestone. People validate the result end to end and refine the UX."
+        },
+        {
+          "n": "02",
+          "h": "Let agents do the middle",
+          "p": "The factory pulls the next issue, opens a pull request, runs the tests, merges, and files follow-up work, around the clock."
+        },
+        {
+          "n": "03",
+          "h": "Tune the factory like a product",
+          "p": "We measure where it stalls (queue order, follow-up noise, test time) and fix the factory itself, the same way we’d fix a product."
+        }
+      ],
+      "pipeTitle": "The factory, stage by stage",
+      "pipeLine": "Every issue goes through the same loop. People own the two ends; the factory owns the middle, with a check at every hand-off.",
+      "pipe": [
+        {
+          "n": "01",
+          "h": "Spec",
+          "p": "People write the spec, data model and acceptance criteria.",
+          "check": "Human"
+        },
+        {
+          "n": "02",
+          "h": "Backlog",
+          "p": "Issues grouped into milestones with due dates.",
+          "check": "Human"
+        },
+        {
+          "n": "03",
+          "h": "Pull",
+          "p": "The factory takes the next issue, by due date.",
+          "check": "TODO: check"
+        },
+        {
+          "n": "04",
+          "h": "Build",
+          "p": "Agents write the code and open a pull request.",
+          "check": "TODO: check"
+        },
+        {
+          "n": "05",
+          "h": "Test",
+          "p": "The full suite runs before anything ships.",
+          "check": "Test suite"
+        },
+        {
+          "n": "06",
+          "h": "Merge",
+          "p": "A merge gate lands work in order.",
+          "check": "Merge gate"
+        },
+        {
+          "n": "07",
+          "h": "Ship",
+          "p": "Staging updates continuously; production ships in batches.",
+          "check": "Human review"
+        }
+      ],
+      "pipeStack": "TODO: the tools and models the factory runs on (e.g. Claude, Cursor, Linear, GitHub Actions, Heroku)",
+      "evalTitle": "Guardrails: how the factory stays honest",
+      "evalLine": "Speed only counts if the work is right. These are the checks every change passes before it reaches a customer.",
+      "evals": [
+        {
+          "stage": "Pull",
+          "what": "The next issue is the one due soonest",
+          "how": "The queue sorts purely by milestone due date",
+          "fail": "TODO"
+        },
+        {
+          "stage": "Follow-ups",
+          "what": "New tickets serve the acceptance criteria",
+          "how": "Follow-ups that don’t are held, not built",
+          "fail": "Held for a person to review"
+        },
+        {
+          "stage": "Test",
+          "what": "Nothing breaks what already works",
+          "how": "TODO: the suite, and how it is split across workers",
+          "fail": "TODO"
+        },
+        {
+          "stage": "Merge",
+          "what": "Changes land cleanly, one at a time",
+          "how": "A merge gate checks each run before it merges",
+          "fail": "TODO"
+        }
+      ],
+      "callsTitle": "Three things we changed",
+      "calls": [
+        {
+          "k": "Queue",
+          "h": "Sort by due date, not by theme",
+          "p": "The factory was spreading work across every milestone. Now people decide what matters when they fill the backlog, and the queue simply works in due-date order."
+        },
+        {
+          "k": "Noise",
+          "h": "Fewer, bigger pull requests",
+          "p": "The factory filed follow-up tickets so eagerly that many were duplicates. Now a follow-up only counts if it serves the acceptance criteria."
+        },
+        {
+          "k": "Speed",
+          "h": "Don’t block building on the slowest test",
+          "p": "Lighter checks on every change, the full suite on the way to production, and a test suite rebalanced as the codebase grows."
+        }
+      ],
+      "results": [
+        {
+          "n": "50x",
+          "what": "faster shipping. TODO: faster than what, measured how."
+        },
+        {
+          "n": "1,500+",
+          "what": "issues planned across the product’s milestones."
+        },
+        {
+          "n": "3",
+          "what": "people, with the factory doing the building in between."
+        }
+      ],
+      "artifacts": []
+    },
     "freshpaint": {
       "color": "#C6FF3D",
       "where": "Freshpaint · AI Products",
@@ -816,7 +966,8 @@
       ],
       "artifacts": [],
       "liveHref": "https://nowthenapp.com",
-      "liveLabel": "nowthenapp.com"
+      "liveLabel": "nowthenapp.com",
+      "labOnly": true
     },
     "frenchvocab": {
       "color": "#C6FF3D",
@@ -932,11 +1083,15 @@
       "kind": "App",
       "name": "Nowthen",
       "line": "A health habit tracker for routines, protocols and wellbeing data.",
-      "link": "Case study →",
-      "href": "/work/nowthen/",
-      "color": "#FF5C39",
-      "caseId": "nowthen",
-      "image": "/assets/cases/nowthen/nowthen-today.jpg"
+      "link": "nowthenapp.com",
+      "href": "https://nowthenapp.com",
+      "color": "#B07CFF",
+      "image": "/assets/cases/nowthen/nowthen-today.jpg",
+      "images": [
+        "/assets/cases/nowthen/nowthen-claim.jpg",
+        "/assets/cases/nowthen/nowthen-today.jpg",
+        "/assets/cases/nowthen/nowthen-mosaic.jpg"
+      ]
     },
     {
       "kind": "Calculator",
@@ -1253,7 +1408,7 @@
     "caseStudy": "Case study →",
     "caseStudyHint": "  · case study →",
     "readCase": "Read the case study →",
-    "casesLabel": "Case studies",
+    "casesLabel": "Four projects, start to finish",
     "labLabel": "Side projects, mostly for fun",
     "context": "Context",
     "did": "What I did",
@@ -1298,5 +1453,93 @@
     "evalWhat": "What’s checked",
     "evalHow": "How it’s tested",
     "evalFail": "On a fail"
+  },
+  "fitQuestion": {
+    "title": "What are you hiring for?",
+    "line": "Hands-on IC or people manager, whichever the team needs. At my best in small startups, side by side with engineering.",
+    "order": [
+      "agents",
+      "growth",
+      "martech",
+      "regulated",
+      "zero"
+    ],
+    "default": "agents"
+  },
+  "homeCases": [
+    {
+      "id": "valleyai",
+      "where": "Valley AI · Navable",
+      "title": "A code factory that ships 50x faster",
+      "n": "50x",
+      "line": "faster shipping, with a team of three",
+      "color": "#C6FF3D",
+      "visual": "factory-board",
+      "span": 7
+    },
+    {
+      "id": "freshpaint",
+      "where": "Freshpaint · AI products",
+      "title": "From a feature request to a product strategy",
+      "n": "45",
+      "line": "customers using it within two weeks of launch",
+      "color": "#C6FF3D",
+      "visual": "/assets/cases/freshpaint-ai.jpg",
+      "span": 5
+    },
+    {
+      "id": "onesignal",
+      "where": "OneSignal · Email",
+      "title": "Turning a new channel into a growth driver",
+      "n": "4x",
+      "line": "revenue in six months, 6x within a year",
+      "color": "#FF5C39",
+      "visual": "/assets/work/onesignal.jpg",
+      "span": 5
+    },
+    {
+      "id": "accreditron",
+      "where": "Traject · Founder & CEO",
+      "title": "From first interview to acquisition",
+      "n": "Exit",
+      "line": "Accreditron, acquired by Bamboo Creative",
+      "color": "#3D7BFF",
+      "visual": [
+        "/assets/cases/accreditron-request.jpg",
+        "/assets/cases/accreditron-profile.jpg"
+      ],
+      "span": 7
+    }
+  ],
+  "about": {
+    "photo": "/assets/about/ashlyn-paris.jpg",
+    "photoAlt": "Ashlyn smiling in front of the Eiffel Tower",
+    "caption": "Paris, looking up",
+    "title": "Hi, I’m Ashlyn.",
+    "paragraphs": [
+      "I’m a product leader in Austin, and I’ve spent 13+ years building products at startups and established tech companies, including two YC-backed teams.",
+      "I started out as a software engineer, then founded Traject, a product and research studio. We held MBIE’s first agile contract, ran Immigration New Zealand’s first round of usability research, and built Accreditron, which Bamboo Creative acquired.",
+      "Since then I’ve built products at OneSignal, Gig Wage and Freshpaint, and launched AI factories at Freshpaint and Navable. Now I run Valley AI, helping product teams ship AI, not just pilot it.",
+      "I still build. Most evenings that means shipping something small with AI tools, just to see if it works."
+    ],
+    "facts": [
+      {
+        "n": "13+",
+        "label": "years in product"
+      },
+      {
+        "n": "2",
+        "label": "YC-backed teams"
+      },
+      {
+        "n": "1",
+        "label": "company sold"
+      },
+      {
+        "n": "2",
+        "label": "AI factories launched"
+      }
+    ],
+    "now": "Running Valley AI, a product and AI transformation practice in Austin, TX."
   }
 }

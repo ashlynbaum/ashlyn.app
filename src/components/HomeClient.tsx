@@ -5,7 +5,9 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExter
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Avatar } from "@/components/Avatar";
+import { AboutStory } from "@/components/AboutStory";
 import { FitSection } from "@/components/FitSection";
+import { HomeCases } from "@/components/HomeCases";
 import { LabBento } from "@/components/LabBento";
 import {
   LAPTOP_H,
@@ -89,7 +91,9 @@ export function HomeClient() {
   const [view, setView] = useState({ w: 1440, h: 900 });
   const urlRole = useSyncExternalStore(subscribeSearch, readSearchRole, () => null);
   const [picked, setPicked] = useState<FitRoleId | null | undefined>(undefined);
+  const [showAllWork, setShowAllWork] = useState(false);
   const role = picked === undefined ? urlRole : picked;
+  const fitRole = role ?? (site.fitQuestion.default as FitRoleId);
   const [fading, setFading] = useState(false);
   const [copied, setCopied] = useState(false);
   const [emailCopied, setEmailCopied] = useState(false);
@@ -369,17 +373,16 @@ export function HomeClient() {
   };
 
   const pickRole = (next: FitRoleId | null) => {
-    if (next === role) return;
+    const chosen = next ?? fitRole;
+    if (chosen === fitRole && picked !== undefined) return;
+    setShowAllWork(false);
     const apply = () => {
-      setPicked(next);
+      setPicked(chosen);
       setCopied(false);
       setFading(false);
       const url = new URL(window.location.href);
-      if (!next) url.searchParams.delete("for");
-      else {
-        const key = Object.entries(forParam).find(([param, id]) => id === next && param !== "health")?.[0];
-        if (key) url.searchParams.set("for", key);
-      }
+      const key = Object.entries(forParam).find(([param, id]) => id === chosen && param !== "health")?.[0];
+      if (key) url.searchParams.set("for", key);
       window.history.replaceState(null, "", url);
     };
     if (reduce) {
@@ -422,10 +425,9 @@ export function HomeClient() {
   };
 
   const copyLink = async () => {
-    if (!role) return;
-    const url = site.fitRoles[role].url.startsWith("http")
-      ? site.fitRoles[role].url
-      : `https://${site.fitRoles[role].url}`;
+    const url = site.fitRoles[fitRole].url.startsWith("http")
+      ? site.fitRoles[fitRole].url
+      : `https://${site.fitRoles[fitRole].url}`;
     let ok = false;
     try {
       if (navigator.clipboard?.writeText) {
@@ -460,7 +462,8 @@ export function HomeClient() {
   // section (which has its own email CTA) and while the mobile menu is open.
   const pipVisible = stageFlags.pipActive && !contactInView && !menuOpen;
 
-  const selected = role ? site.fitRoles[role] : null;
+  const selected = showAllWork ? null : site.fitRoles[fitRole];
+  const shownRole = site.fitRoles[fitRole];
   const callout = site.heroCallouts.Now;
   const headline = site.copy.hero.headline.original;
   const accent = site.copy.hero.headline.accentWord.original;
@@ -553,6 +556,7 @@ export function HomeClient() {
                     {site.ui.brand}{" "}
                     <span>· {site.copy.laptopCall.nameTag.split(" · ").slice(1).join(" · ")}</span>
                   </div>
+                  <p className="call-caption">{shownRole.caption}</p>
                 </div>
                 <div className="call-controls" inert={stageFlags.workActive}>
                   <span className="ctrl" aria-hidden="true">
@@ -593,7 +597,7 @@ export function HomeClient() {
                 >
                   <FitSection
                     compact={false}
-                    role={role}
+                    role={fitRole}
                     fading={fading}
                     copied={copied}
                     onPick={pickRole}
@@ -614,7 +618,7 @@ export function HomeClient() {
                   pointerEvents: stageFlags.screenActive ? "auto" : "none",
                 }}
               >
-                <FitSection compact role={role} fading={fading} copied={copied} onPick={pickRole} onCopy={copyLink} />
+                <FitSection compact role={fitRole} fading={fading} copied={copied} onPick={pickRole} onCopy={copyLink} />
               </div>
             )}
 
@@ -757,14 +761,14 @@ export function HomeClient() {
               <span className="work-note" style={{ color: selected.color }}>
                 <span className="work-note-desktop">
                   {site.ui.highlightedFor} {selected.label}
-                  <button type="button" onClick={() => pickRole(null)}>
+                  <button type="button" onClick={() => setShowAllWork(true)}>
                     {site.ui.showAll}
                   </button>
                 </span>
                 <button
                   type="button"
                   className="work-note-mobile"
-                  onClick={() => pickRole(null)}
+                  onClick={() => setShowAllWork(true)}
                   style={{ color: selected.color }}
                 >
                   {site.ui.highlightedFor} {selected.label} · {site.ui.showAll}
@@ -791,7 +795,7 @@ export function HomeClient() {
                         boxShadow: highlighted && selected ? `0 0 18px ${selected.color}80` : "none",
                       }}
                     />
-                    <span className="work-name" style={{ color: active ? color : "var(--text)" }}>
+                    <span className="work-name" style={{ color: active || (selected && highlighted) ? color : "var(--text)" }}>
                       {item.name}
                     </span>
                     <span className="work-title work-title-desktop">{parts.title}</span>
@@ -819,8 +823,8 @@ export function HomeClient() {
               );
               const rowStyle = {
                 opacity,
-                background: active ? `${color}24` : "transparent",
-                boxShadow: active ? `inset 5px 0 0 ${color}` : "none",
+                background: active ? `${color}24` : selected && highlighted ? `${color}14` : "transparent",
+                boxShadow: active || (selected && highlighted) ? `inset 5px 0 0 ${color}` : "none",
               } as const;
               const hoverProps = {
                 onMouseEnter: () => setHover(item.name),
@@ -850,31 +854,7 @@ export function HomeClient() {
         </section>
 
         <section className="section-tight" id="about" aria-labelledby="about-heading">
-          <h2 id="about-heading" className="section-label section-label-heading about-heading">
-            {site.copy.about.label}
-          </h2>
-          <div className="about-grid">
-            <div>
-              <p className="about-lead">{site.copy.about.lead}</p>
-              {site.copy.about.body.map((paragraph) => (
-                <p className="about-body" key={paragraph}>
-                  {paragraph}
-                </p>
-              ))}
-            </div>
-            <div className="keys">
-              {site.aboutKeys.map((key) => (
-                <div
-                  className="key"
-                  key={key.label}
-                  style={{ "--glow": key.glow } as React.CSSProperties}
-                >
-                  <strong>{key.label}</strong>
-                  <span>{key.line}</span>
-                </div>
-              ))}
-            </div>
-          </div>
+          <AboutStory />
         </section>
 
         <section className="cases-block" aria-labelledby="cases-heading">
@@ -882,40 +862,7 @@ export function HomeClient() {
             <h2 id="cases-heading">{site.copy.casesHeading}</h2>
             <span className="section-label desktop-only">{site.ui.casesLabel}</span>
           </div>
-          {site.caseSummaries.map((item) => (
-            <Link className="case-row" href={`/work/${item.id}/`} key={item.id}>
-              <span className="case-primary">
-                <span className="case-where" style={{ color: item.color }}>
-                  {item.where}
-                </span>
-                <span className="case-title">{item.title}</span>
-                <span className="case-read desktop-only" style={{ color: item.color, ["--case" as string]: item.color }}>
-                  <span className="case-sweep">{site.ui.readCase.replace(/\s*→\s*$/, "")}</span>
-                  <span className="case-arrow" aria-hidden="true">→</span>
-                </span>
-              </span>
-              <span className="case-col">
-                <span className="section-label case-col-label">{site.ui.context}</span>
-                <span className="case-col-body">{item.context}</span>
-              </span>
-              <span className="case-col">
-                <span className="section-label case-col-label">{site.ui.did}</span>
-                <span className="case-col-body">{item.did}</span>
-              </span>
-              <span className="case-col">
-                <span className="section-label case-col-label">{site.ui.result}</span>
-                <span className="case-col-result">{item.result}</span>
-              </span>
-              <span className="case-mobile">
-                <span className="case-mobile-did">{item.did}</span>
-                <span className="case-mobile-result">{item.result}</span>
-                <span className="case-mobile-read" style={{ color: item.color, ["--case" as string]: item.color }}>
-                  <span className="case-sweep">{site.ui.readCase.replace(/\s*→\s*$/, "")}</span>
-                  <span className="case-arrow" aria-hidden="true">→</span>
-                </span>
-              </span>
-            </Link>
-          ))}
+          <HomeCases />
         </section>
 
         <section className="lab-block" id="lab" aria-labelledby="lab-heading">

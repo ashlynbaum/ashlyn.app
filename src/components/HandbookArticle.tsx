@@ -154,6 +154,13 @@ export function HandbookIndex({ edition }: { edition: HandbookEdition }) {
             ? "The pre-AI edition, for teams of specialists. These are the chapters from the existing handbook."
             : handbook.dek}
         </p>
+        {edition === "v2" ? (
+          <div className="handbook-body">
+            {handbook.chapters[0]?.blocks.map((block, blockIndex) => (
+              <Block block={block} key={blockIndex} />
+            ))}
+          </div>
+        ) : null}
         <ol className="handbook-toc">
           {handbook.chapters.map((chapter, index) => (
             <li key={chapter.slug}>

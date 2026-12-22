@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Desk — Lab, Studio-style grid</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&amp;family=Martian+Mono:wght@300;400&amp;display=swap" rel="stylesheet">
+<style>
+.it { display: block; color: #FAFAFA; text-decoration: none; }
+.fr { position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 18px; transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+.fr > * { will-change: transform; }
+.it:hover .fr { transform: translateY(-4px); }
+.it:hover .go { color: var(--c); }
+.it:hover .arr { transform: translateX(5px); }
+.arr { display: inline-block; transition: transform .25s; }
+.cap { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding-top: 16px; }
+.nm { margin: 0; font-weight: 700; font-size: 24px; letter-spacing: -.025em; line-height: 1.1; }
+.ln { margin: 6px 0 0; font-size: 15px; line-height: 1.5; color: #D4D4D4; }
+.kd { font-family: 'Martian Mono', monospace; font-size: 11px; color: var(--c); }
+.go { font-family: 'Martian Mono', monospace; font-size: 12px; color: #A3A3A3; transition: color .25s; white-space: nowrap; }
+.mono { font-family: 'Martian Mono', monospace; }
+.ph { border: 1px dashed rgba(10,10,10,.45); display: flex; align-items: center; justify-content: center; text-align: center; font-family: 'Martian Mono', monospace; font-size: 11px; padding: 12px; box-sizing: border-box; }
+@media (prefers-reduced-motion: reduce) { .fr, .arr { transition: none; } .it:hover .fr, .it:hover .arr { transform: none; } }
+</style>
+</helmet>
+
+<div style="width: 1440px; background: #0A0A0A; color: #FAFAFA; font-family: 'Schibsted Grotesk', sans-serif; padding: 96px 120px 112px; box-sizing: border-box">
+
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 32px">
+<h2 style="margin: 0; font-weight: 800; font-size: 56px; letter-spacing: -.04em; line-height: 1">The lab</h2>
+<span class="mono" style="font-size: 13px; color: #A3A3A3">Side projects, mostly for fun</span>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 56px; align-items: start">
+
+<a class="it" href="https://product-handbook.ashlyn.app/" target="_blank" rel="noopener" style="--c: #3D7BFF; grid-column: span 7">
+<div class="fr" style="height: 440px; background: #141414; border: 1px solid #262626; gap: 28px">
+<div class="ob" style="width: 190px; aspect-ratio: 3 / 4; background: #222222; border: 1px solid #404040; border-radius: 6px; padding: 18px; box-sizing: border-box; transform: rotate(-6deg); display: flex; flex-direction: column; justify-content: space-between">
+<span style="font-weight: 800; font-size: 22px; line-height: .95; letter-spacing: -.02em; color: #D4D4D4">Product<br>Development<br>Handbook</span>
+<span class="mono" style="font-size: 10px; color: #A3A3A3">v1 · pre-AI</span>
+</div>
+<div class="ob" style="width: 210px; aspect-ratio: 3 / 4; background: #3D7BFF; border-radius: 6px; padding: 20px; box-sizing: border-box; transform: rotate(4deg); display: flex; flex-direction: column; justify-content: space-between; color: #0A0A0A">
+<span style="font-weight: 800; font-size: 25px; line-height: .95; letter-spacing: -.02em">Product<br>Development<br>Handbook</span>
+<span class="mono" style="font-size: 10px">v2 · after AI · coming soon</span>
+</div>
+</div>
+<div class="cap"><div><span class="kd">Writing</span><p class="nm" style="margin-top: 6px">Product Development Handbook</p><p class="ln">v1 is the pre-AI edition, for teams of specialists. v2, on how the roles merge with AI, is coming soon.</p></div><span class="go">Read v1 <span class="arr">→</span></span></div>
+</a>
+
+<a class="it" href="https://www.tiktok.com/@french.vocab" target="_blank" rel="noopener" style="--c: #C6FF3D; grid-column: span 5">
+<div class="fr" style="height: 440px; background: #C6FF3D">
+<div class="ob" style="position: relative; width: 168px; background: #0A0A0A; border-radius: 34px; padding: 6px; box-sizing: border-box; transform: rotate(3deg); box-shadow: inset 0 0 0 1px #2E2E2E">
+<div style="position: relative; aspect-ratio: 9 / 19.5; border-radius: 28px; background: #FDEEDB; overflow: hidden"><img src="/_blob/597f66cc6330441c097b66df35f2e7f3" alt="A French vocab video on TikTok: a macaron with the caption un macaron, a macaron" style="display: block; width: 100%; height: 100%; object-fit: cover"></div>
+</div>
+</div>
+<div class="cap"><div><span class="kd">AI pipeline</span><p class="nm" style="margin-top: 6px">French vocab, daily</p><p class="ln">Writes, renders and posts a French vocab video to TikTok every day, on its own.</p></div><span class="go">@french.vocab <span class="arr">↗</span></span></div>
+</a>
+
+<a class="it" href="https://nowthenapp.com" style="--c: #B07CFF; grid-column: span 5">
+<div class="fr" style="height: 400px; background: #B07CFF; gap: 14px">
+<div class="ob" style="width: 112px; background: #0A0A0A; border-radius: 24px; padding: 5px; box-sizing: border-box; box-shadow: inset 0 0 0 1px #2E2E2E; transform: translateY(10px) rotate(-5deg)"><div style="aspect-ratio: 9 / 19.5; border-radius: 19px; overflow: hidden"><img src="/_blob/ff2f47d33bf4bddc02c9b65a03c15cb7" alt="Nowthen claim screen" style="display: block; width: 100%; height: 100%; object-fit: cover"></div></div>
+<div class="ob" style="width: 122px; background: #0A0A0A; border-radius: 25px; padding: 5px; box-sizing: border-box; box-shadow: inset 0 0 0 1px #2E2E2E; transform: translateY(0px) rotate(0deg)"><div style="aspect-ratio: 9 / 19.5; border-radius: 20px; overflow: hidden"><img src="/_blob/18b15822f291dd4c8f4df15bd8fa9b15" alt="Nowthen Today screen" style="display: block; width: 100%; height: 100%; object-fit: cover"></div></div>
+<div class="ob" style="width: 112px; background: #0A0A0A; border-radius: 24px; padding: 5px; box-sizing: border-box; box-shadow: inset 0 0 0 1px #2E2E2E; transform: translateY(10px) rotate(5deg)"><div style="aspect-ratio: 9 / 19.5; border-radius: 19px; overflow: hidden"><img src="/_blob/8eee51362ae576c5ef9f46fec24d9d72" alt="Nowthen mosaic screen" style="display: block; width: 100%; height: 100%; object-fit: cover"></div></div>
+</div>
+<div class="cap"><div><span class="kd">App</span><p class="nm" style="margin-top: 6px">Nowthen</p><p class="ln">A health habit tracker for routines, protocols and wellbeing data.</p></div><span class="go">nowthenapp.com <span class="arr">↗</span></span></div>
+</a>
+
+<a class="it" href="https://whencaniquitmyjob.com" style="--c: #FF5C39; grid-column: span 7">
+<div class="fr" style="height: 400px; background: #141414; border: 1px solid #262626">
+<div class="ob" style="width: 82%; border-radius: 12px; background: #F5F5F5; color: #0A0A0A; box-shadow: 0 6px 0 #BDBDBD; overflow: hidden; transform: rotate(-2deg)">
+<div style="display: flex; gap: 6px; padding: 10px 14px; background: #E5E5E5"><span style="width: 9px; height: 9px; border-radius: 50%; background: #BDBDBD"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #BDBDBD"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #BDBDBD"></span><span class="mono" style="font-size: 10px; color: #737373; margin-left: 8px">whencaniquitmyjob.com</span></div>
+<img src="/_blob/6e03706eb3072c94f450898d92355865" alt="When Can I Quit My Job: comparing the Cruise scenario, with years to coast, years to quit and retirement net worth" style="display: block; width: 100%">
+</div>
+</div>
+<div class="cap"><div><span class="kd">Calculator</span><p class="nm" style="margin-top: 6px">When Can I Quit My Job</p><p class="ln">A financial-independence calculator that makes retirement maths approachable.</p></div><span class="go">whencaniquitmyjob.com <span class="arr">↗</span></span></div>
+</a>
+
+<a class="it" href="/_blob/12fa12c45ff4270d6ec6861629340f9a" style="--c: #C6FF3D; grid-column: span 3">
+<div class="fr" style="height: 300px; background: #222222">
+<img class="ob" src="/_blob/9640678b378b964754921adcd9f0096f" alt="Cover of Traject’s Design Research guide" style="width: 62%; border-radius: 4px; transform: rotate(-4deg)">
+</div>
+<div style="padding-top: 16px"><span class="kd">Resource</span><p class="nm" style="margin-top: 6px; font-size: 20px">Design Research, a six-minute guide</p><span class="go">Download PDF ↓</span></div>
+</a>
+
+<a class="it" href="https://minimal.cards" style="--c: #3D7BFF; grid-column: span 3">
+<div class="fr" style="height: 300px; background: #3D7BFF">
+<div style="position: relative; width: 190px; height: 196px">
+<img class="ob" src="/_blob/1c1e627d48817793b8746ea560689d8f" alt="" style="position: absolute; left: 0; top: 22px; width: 118px; border-radius: 6px; transform: rotate(-12deg); box-shadow: 0 10px 24px rgba(0,0,0,.25)">
+<img class="ob" src="/_blob/f2b0c94b2cddddf6746f643266c56a2a" alt="" style="position: absolute; left: 34px; top: 8px; width: 118px; border-radius: 6px; transform: rotate(-2deg); box-shadow: 0 10px 24px rgba(0,0,0,.25)">
+<img class="ob" src="/_blob/c6b71f07e62674fb4fdb7749b252b706" alt="Minimum Viable Ceremonies cards: Retrospective, Hackathon and The Void" style="position: absolute; left: 70px; top: 0; width: 118px; border-radius: 6px; transform: rotate(8deg); box-shadow: 0 10px 24px rgba(0,0,0,.25)">
+</div>
+</div>
+<div style="padding-top: 16px"><span class="kd">App</span><p class="nm" style="margin-top: 6px; font-size: 20px">Minimum Viable Ceremonies</p><span class="go">minimal.cards <span class="arr">↗</span></span></div>
+</a>
+
+<a class="it" href="https://www.alignedthebook.com/" style="--c: #B07CFF; grid-column: span 3">
+<div class="fr" style="height: 300px; background: #F5F5F5">
+<img class="ob" src="/_blob/1572ff4c67d0667707d55b0aa0af3438" alt="Cover of Aligned: Stakeholder Management for Product Leaders" style="height: 230px; mix-blend-mode: multiply; transform: rotate(4deg)">
+</div>
+<div style="padding-top: 16px"><span class="kd">Editing</span><p class="nm" style="margin-top: 6px; font-size: 20px">Aligned</p><span class="go">alignedthebook.com <span class="arr">↗</span></span></div>
+</a>
+
+<a class="it" href="https://colabcohorts.com" style="--c: #3D7BFF; grid-column: span 3">
+<div class="fr" style="height: 300px; background: #141414; border: 1px solid #262626; flex-direction: column; gap: 8px">
+<span class="ob" style="display: block; font-weight: 800; font-size: 88px; letter-spacing: -.05em; line-height: .9; color: #3D7BFF">100+</span>
+<span class="mono" style="font-size: 12px; color: #D4D4D4">PMs mentored · 9+ NPS</span>
+</div>
+<div style="padding-top: 16px"><span class="kd">Mentoring</span><p class="nm" style="margin-top: 6px; font-size: 20px">COLAB Cohorts</p><span class="go">colabcohorts.com <span class="arr">↗</span></span></div>
+</a>
+
+</div>
+
+<p class="mono" style="margin: 40px 0 0; font-size: 12px; color: #A3A3A3">On hover the frame lifts and the phone, book or card inside tilts in 3D towards your cursor, on a spring, the way the sticker does on the current ashlyn.app. The link takes the project’s colour.</p>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2000}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+componentDidMount() {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (window.matchMedia && !window.matchMedia('(hover: hover)').matches) return;
+  const items = [];
+  document.querySelectorAll('.it').forEach((it) => {
+    const els = Array.from(it.querySelectorAll('.fr > *')).map((el) => ({ el: el, base: el.style.transform || '' }));
+    const st = { it: it, els: els, tx: 0, ty: 0, ts: 1, x: 0, y: 0, s: 1, vx: 0, vy: 0, vs: 0 };
+    it.addEventListener('pointermove', (e) => { const r = it.getBoundingClientRect(); const px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5; st.tx = -py * 18; st.ty = px * 22; st.ts = 1.06; });
+    it.addEventListener('pointerleave', () => { st.tx = 0; st.ty = 0; st.ts = 1; });
+    items.push(st);
+  });
+  const k = 0.09, d = 0.78;
+  const tick = () => {
+    items.forEach((st) => {
+      st.vx = (st.vx + (st.tx - st.x) * k) * d; st.x += st.vx;
+      st.vy = (st.vy + (st.ty - st.y) * k) * d; st.y += st.vy;
+      st.vs = (st.vs + (st.ts - st.s) * k) * d; st.s += st.vs;
+      const t = 'perspective(800px) rotateX(' + st.x.toFixed(2) + 'deg) rotateY(' + st.y.toFixed(2) + 'deg) scale(' + st.s.toFixed(3) + ') ';
+      st.els.forEach((o) => { o.el.style.transform = t + o.base; });
+    });
+    this.raf = requestAnimationFrame(tick);
+  };
+  this.raf = requestAnimationFrame(tick);
+}
+componentWillUnmount() { if (this.raf) cancelAnimationFrame(this.raf); }
+}
+</script>
+</body>
+</html>

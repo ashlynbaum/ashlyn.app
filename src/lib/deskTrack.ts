@@ -62,17 +62,34 @@ function clamp(value: number, min: number, max: number) {
   return Math.max(min, Math.min(max, value));
 }
 
+type FlatQuad = { f: number; cx: number; cy: number; w: number; h: number };
+
 /** Maps a w×h rectangle onto the four corners stored for one frame. Same maths as quadM in the prototype. */
-export function quadM(tab: number[], frame: number, w: number, h: number) {
+export function quadM(tab: number[], frame: number, w: number, h: number, flat?: FlatQuad) {
   const o = frame * 8;
-  const x0 = tab[o];
-  const y0 = tab[o + 1];
-  const x1 = tab[o + 2];
-  const y1 = tab[o + 3];
-  const x2 = tab[o + 4];
-  const y2 = tab[o + 5];
-  const x3 = tab[o + 6];
-  const y3 = tab[o + 7];
+  let x0 = tab[o];
+  let y0 = tab[o + 1];
+  let x1 = tab[o + 2];
+  let y1 = tab[o + 3];
+  let x2 = tab[o + 4];
+  let y2 = tab[o + 5];
+  let x3 = tab[o + 6];
+  let y3 = tab[o + 7];
+  if (flat && flat.f > 0) {
+    const left = flat.cx - flat.w / 2;
+    const right = flat.cx + flat.w / 2;
+    const top = flat.cy - flat.h / 2;
+    const bottom = flat.cy + flat.h / 2;
+    const mix = (from: number, to: number) => from + (to - from) * flat.f;
+    x0 = mix(x0, left);
+    y0 = mix(y0, top);
+    x1 = mix(x1, right);
+    y1 = mix(y1, top);
+    x2 = mix(x2, right);
+    y2 = mix(y2, bottom);
+    x3 = mix(x3, left);
+    y3 = mix(y3, bottom);
+  }
   const dx1 = x1 - x2;
   const dx2 = x3 - x2;
   const dy1 = y1 - y2;
@@ -92,8 +109,14 @@ export function quadM(tab: number[], frame: number, w: number, h: number) {
     .join(",")})`;
 }
 
-export function monitorMatrix(frame: number) {
-  return quadM(MON, frame, MONITOR_W, MONITOR_H);
+export function monitorMatrix(frame: number, flatAmount = 0) {
+  return quadM(MON, frame, MONITOR_W, MONITOR_H, {
+    f: flatAmount,
+    cx: MCX,
+    cy: MCY,
+    w: MONITOR_GLASS_W,
+    h: MONITOR_GLASS_W * (MONITOR_H / MONITOR_W),
+  });
 }
 
 export function laptopMatrix(frame: number) {
@@ -135,7 +158,7 @@ export function cameraLayout(
   return {
     kind,
     transform: `translate(${(x + px).toFixed(2)}px, ${(y + py).toFixed(2)}px) scale(${scale.toFixed(5)}) translate(${MCX}px, ${MCY}px) scale(${pz.toFixed(4)}) translate(${-MCX}px, ${-MCY}px)`,
-    mon: monitorMatrix(frame),
+    mon: monitorMatrix(frame, smooth(progress, 0.6, 0.88, reduce)),
     lap: laptopMatrix(frame),
     // Laptop stays on for desktop and a narrowed landscape window; phone/portrait hide it.
     showLaptop: kind === "desktop" || (width >= 768 && width > height),

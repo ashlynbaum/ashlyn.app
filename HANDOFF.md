@@ -196,6 +196,28 @@ On mobile there is no hover: keycaps press on tap (`:active`), and the email add
 - **Hover tilt:** the phones, books and cards tilt in 3D towards the cursor on a spring, like the sticker on the old ashlyn.app (`react-spring`, `useSpring` with `{ mass: 5, tension: 350, friction: 40 }`, `perspective(600–800px) rotateX/rotateY`, scale about 1.06). Use `@react-spring/web` (current version), track the pointer relative to the tile, not the window; max roughly 9° on X and 11° on Y; keep each object’s resting rotation. Skip it for `prefers-reduced-motion` and on touch (`hover: none`).
 - **Links:** French vocab → https://www.tiktok.com/@french.vocab · Handbook v1 → https://product-handbook.ashlyn.app/ · Aligned → https://www.alignedthebook.com/
 
+**Screen straightening (fix):** the monitor overlay is pinned to the photo's four corners, which are skewed by perspective (in the last frame the top edge drops 32px and the left side is 48px taller than the right). As the camera pushes in, the corners now blend to a flat rectangle centred on the monitor (centre 617.1, 335.8 in video pixels; 900.8 × 502.9), using smoothstep over scroll progress 0.60–0.88. At full push the site is perfectly square and fills the viewport. See `quadM(..., flat)` in `Desk-Desktop.dc.html`.
+
+## 14. New in this drop: Where I fit best, Case studies and About, redesigned
+
+These replace the current sections on the homepage. Design source for each is in `reference/design-source/` (`Desk-Fit-v2`, `Desk-Cases-v2`, `Desk-About-v2`); content is in `content/site.json`.
+
+**Where I fit best: one question** (`fitQuestion`, plus the existing `fit` / role data). Lives inside the monitor screen (1440×804).
+- Heading "What are you hiring for?" with the how-I-work line beside it (it replaces the three how-I-work columns).
+- Five keycaps in a radio group (`role="radiogroup"`, each `role="radio"` with `aria-checked`): AI & agents, Growth, Martech & lifecycle, Regulated, 0→1. Resting: #F5F5F5 with a 6px #BDBDBD shadow and the role's colour as a dot; hover presses 3px; selected fills with the role colour, shadow 2px, soft glow.
+- Picking one swaps the answer below: kicker in the role colour, 38px headline, a case study link card, and three proof points (48px number + line + where). The answer fades up (0.45s, staggered) and does nothing under reduced motion. Default: AI & agents. "Share this view" shows the role's `?for=` URL; picking a key should update the URL with `history.replaceState`, and the laptop avatar caption should follow the selection.
+- Case links in the role data now use the current Freshpaint title ("From a feature request to a product strategy").
+
+**Case studies: visual** (`homeCases`). Four tiles in the lab rhythm, 12 columns, gap 24px: Valley AI (7) + Freshpaint (5), then OneSignal (5) + Traject (7). Frame heights 460px then 420px. Caption: mono kicker in the case colour, 28px title, a 34px result number with one line, then "Read the case study →" with the highlighter sweep. The same spring tilt as the lab (section 13).
+- Valley AI's visual is drawn in HTML, not an image: a dark board on a dot grid, "code factory · running" with a glowing lime dot, and five lanes (Backlog, Building, Testing, Merge gate, Shipped) of blank cards, one lime card in Building. No client data in it, on purpose.
+- Traject shows two browser windows (request and profile). Freshpaint and OneSignal each show one window.
+- Nowthen is no longer a case study: it lives in the lab only (three phones on violet #B07CFF, linking to nowthenapp.com) and was removed from the case tabs. Its case data stays in `caseStudies.nowthen` with `labOnly: true` in case it comes back.
+
+**Valley AI case** (`caseStudies.valleyai`, first case tab): problem, what I did, "The factory, stage by stage" (7 stages; reuses the pipeline section with custom `pipeTitle`), "Guardrails" table (reuses the evals table with `evalTitle`), "Three things we changed" (`callsTitle`), results. The case template now takes `pipeTitle`, `evalTitle` and `callsTitle`.
+- TODOs to fill: what 50x is measured against (keep the claim only with a clear baseline), the factory's tools and models (`pipeStack`), and the remaining guardrail cells. Keep client details high level: no staff names, ticket numbers or product-domain details.
+
+**About: photo and story** (`about`). Two columns, 5/7: the photo (`assets/about/ashlyn-paris.jpg`, 3:4, radius 22px, rotated −2°, sticky, spring tilt) with a mono caption; then "About", "Hi, I’m Ashlyn." (64px), four paragraphs at 19px/1.6 (the last one in full white), four fact keycaps (13+, 2, 1, 2) and a "Now" line with a glowing lime dot. Ashlyn to confirm: "started out as a software engineer", the Gig Wage wording and the photo caption.
+
 ## 11. Open to-dos (content Ashlyn still needs to supply)
 
 - [ ] Calendar booking link for "Book a call" and the "Rather just talk?" bubble (currently `mailto:`); with a booking link the bubble can say "Book 20 minutes →"

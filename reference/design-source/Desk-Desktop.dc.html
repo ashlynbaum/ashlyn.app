@@ -13,8 +13,16 @@
 body{margin:0;background:#0A0A0A}
 a{color:#F2E8DC;text-decoration:none}a:hover{opacity:.7}
 .scr::-webkit-scrollbar{width:0}
-.key{transition:transform .12s ease, box-shadow .2s ease}
+.key{transition:transform .1s ease, box-shadow .1s ease}
 .key:hover{transform:translateY(3px)}
+.key[data-ic]:hover,.key[data-ic]:focus-visible{transform:translateY(3px);box-shadow:0 3px 0 var(--ks), 0 8px 18px var(--kg)!important;opacity:1}
+.key[data-ic]:active{transform:translateY(6px);box-shadow:0 0 0 var(--ks), 0 4px 10px var(--kg)!important}
+.kicw{display:inline-block;overflow:hidden;width:1.15em;height:1.25em;vertical-align:-.22em;text-align:center}
+.kic{display:inline-block;transition:translate .25s cubic-bezier(.2,.8,.2,1), text-shadow .25s ease}
+.key[data-ic]:hover .kic,.key[data-ic]:focus-visible .kic{text-shadow:0 0 2px var(--kg), 0 0 10px var(--kg), 0 0 18px var(--kg)}
+.key[data-ic=ret]:hover .kic,.key[data-ic=ret]:focus-visible .kic{translate:-2px 1px}
+.key[data-ic=out]:hover .kic,.key[data-ic=out]:focus-visible .kic{translate:2px -2px}
+@media (prefers-reduced-motion: reduce){.kic{transition:none}.key[data-ic]:hover .kic{translate:none}}
 .chip{transition:background .15s, color .15s}
 @keyframes dcin{from{filter:opacity(0);translate:0 12px}}
 .dcin{animation:dcin .38s cubic-bezier(.2,.7,.2,1)}
@@ -28,6 +36,28 @@ a{color:#F2E8DC;text-decoration:none}a:hover{opacity:.7}
 @keyframes avbob{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -5px;rotate:-1.2deg}}
 .avbob{animation:avbob 5.5s ease-in-out infinite}
 @media (prefers-reduced-motion: reduce){.avbob{animation:none}}
+.pip{transition:translate .25s cubic-bezier(.2,.8,.2,1), border-color .25s ease, box-shadow .25s ease}
+.pip:hover,.pip:focus-visible{opacity:1;translate:0 -3px;border-color:var(--pc)!important;box-shadow:0 20px 44px rgba(0,0,0,.55), 0 0 0 1px var(--pc)!important}
+@keyframes speak{0%{box-shadow:0 0 0 2px var(--pc), 0 0 0 2px var(--pc)}100%{box-shadow:0 0 0 2px var(--pc), 0 0 0 12px transparent}}
+.pip:hover .pipav,.pip:focus-visible .pipav{animation:speak 1.2s ease-out infinite}
+.pip .kic{transition:translate .25s cubic-bezier(.2,.8,.2,1), text-shadow .25s ease}
+.pip:hover .kic,.pip:focus-visible .kic{translate:3px 0;text-shadow:0 0 8px var(--pc)}
+@media (prefers-reduced-motion: reduce){.pip,.pip .kic{transition:none}.pip:hover{translate:none}.pip:hover .pipav{animation:none}.pip:hover .kic{translate:none}}
+.em{position:relative;display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:6px 2px;cursor:pointer;font:inherit;color:inherit}
+.em .eml{background:linear-gradient(currentColor,currentColor) no-repeat 0 100%/0% 1px;transition:background-size .3s cubic-bezier(.2,.8,.2,1), color .2s}
+.em:hover .eml,.em:focus-visible .eml{background-size:100% 1px;color:var(--ec)}
+.em .emi{opacity:0;translate:-4px 0;transition:opacity .2s, translate .25s cubic-bezier(.2,.8,.2,1);color:var(--ec)}
+.em:hover .emi,.em:focus-visible .emi,.em.done .emi{opacity:1;translate:0 0}
+.em .tip{position:absolute;left:50%;bottom:calc(100% + 8px);translate:-50% 4px;white-space:nowrap;padding:6px 10px;border-radius:8px;background:#FAFAFA;color:#0A0A0A;font-size:12px;opacity:0;pointer-events:none;transition:opacity .18s, translate .2s cubic-bezier(.2,.8,.2,1)}
+.em:hover .tip,.em:focus-visible .tip,.em.done .tip{opacity:1;translate:-50% 0}
+.em.done .tip{background:var(--ec)}
+@media (prefers-reduced-motion: reduce){.em .eml,.em .emi,.em .tip{transition:none}}
+.csl .csw{background:linear-gradient(color-mix(in srgb, var(--cc) 32%, transparent),color-mix(in srgb, var(--cc) 32%, transparent)) no-repeat 0 88%/0% 45%;padding:0 3px;margin:0 -3px;transition:background-size .32s cubic-bezier(.2,.8,.2,1)}
+.csl .csa{display:inline-block;margin-left:6px;transition:translate .3s cubic-bezier(.2,.8,.2,1)}
+.wrow:hover .csw,.cscard:hover .csw,.cscard:focus-visible .csw{background-size:100% 45%}
+.wrow:hover .csa,.cscard:hover .csa,.cscard:focus-visible .csa{translate:6px 0}
+.cscard:hover{opacity:1}
+@media (prefers-reduced-motion: reduce){.csl .csw,.csl .csa{transition:none}}
 </style>
 </helmet>
 <div data-desk="" style="position: relative; width: 1440px; height: 900px; overflow: hidden; background: {{ t.bg }}; color: {{ t.text }}; font-family: 'Schibsted Grotesk', sans-serif">
@@ -129,6 +159,7 @@ a{color:#F2E8DC;text-decoration:none}a:hover{opacity:.7}
 <sc-if value="{{ hlSpec }}" hint-placeholder-val="{{ false }}">
 <h1 style="margin: 0 auto; max-width: 1080px; font-weight: 800; font-size: 96px; line-height: .95; letter-spacing: -.045em">I ship AI products people <span style="color: {{ accent }}">actually use</span>.</h1>
 </sc-if>
+<p style="margin: 22px auto 0; max-width: 760px; font-size: 20px; line-height: 1.45; color: {{ t.text2 }}">Principal PM for AI products. Most recently, Freshpaint CRO: 45 customers using it within two weeks of launch.</p>
 <sc-if value="{{ pillOn }}" hint-placeholder-val="{{ true }}">
 <div style="display: inline-flex; align-items: center; gap: 14px; margin-top: 34px; padding: 8px 8px 8px 22px; border-radius: 40px; background: rgba(10,10,10,.72); backdrop-filter: blur(8px); pointer-events: {{ heroPE }}">
 <span style="width: 8px; height: 8px; border-radius: 50%; background: {{ accent }}; box-shadow: 0 0 10px {{ accent }}"></span>
@@ -160,13 +191,13 @@ a{color:#F2E8DC;text-decoration:none}a:hover{opacity:.7}
 </div>
 <div onMouseLeave="{{ clearHover }}" style="position: relative">
 <sc-for list="{{ work }}" as="w" hint-placeholder-count="5">
-<div onMouseEnter="{{ w.enter }}" onClick="{{ w.open }}" style="cursor: {{ w.cursor }}; display: grid; grid-template-columns: 20px minmax(330px, 3.6fr) 180px 92px minmax(0, 5fr) 110px; gap: 22px; align-items: center; min-height: 76px; box-sizing: border-box; padding: 14px 16px; border-top: 1px solid {{ t.line }}; border-radius: 8px; background: {{ w.bg }}; box-shadow: {{ w.bar }}; opacity: {{ w.op }}; transition: opacity .15s, background .15s">
+<div class="wrow" onMouseEnter="{{ w.enter }}" onClick="{{ w.open }}" style="cursor: {{ w.cursor }}; display: grid; grid-template-columns: 20px minmax(330px, 3.6fr) 180px 92px minmax(0, 5fr) 110px; gap: 22px; align-items: center; min-height: 76px; box-sizing: border-box; padding: 14px 16px; border-top: 1px solid {{ t.line }}; border-radius: 8px; background: {{ w.bg }}; box-shadow: {{ w.bar }}; opacity: {{ w.op }}; transition: opacity .15s, background .15s">
 <span style="width: 14px; height: 14px; border-radius: 4px; background: {{ w.dot }}; box-shadow: 0 0 18px {{ w.glow }}; transition: background .3s ease, box-shadow .3s ease"></span>
 <span style="font-weight: 700; font-size: 30px; letter-spacing: -.035em; line-height: 1; white-space: nowrap; color: {{ w.nameC }}">{{ w.name }}</span>
 <span style="font-family: 'Martian Mono', monospace; font-size: 13px; color: {{ t.text2 }}; white-space: nowrap">{{ w.title }}</span>
 <span style="font-family: 'Martian Mono', monospace; font-size: 13px; color: {{ t.muted }}; white-space: nowrap">{{ w.years }}</span>
 <span style="font-size: 16px; line-height: 1.45; color: {{ t.text2 }}">{{ w.desc }}</span>
-<span style="justify-self: end; font-family: 'Martian Mono', monospace; font-size: 12px; white-space: nowrap; color: {{ w.caseC }}">{{ w.caseLbl }}</span>
+<span class="csl" style="--cc: {{ w.caseCol }}; justify-self: end; font-family: 'Martian Mono', monospace; font-size: 12px; white-space: nowrap; color: {{ w.caseC }}"><span class="csw">{{ w.caseWord }}</span><span class="csa">{{ w.caseArr }}</span></span>
 </div>
 </sc-for>
 
@@ -200,11 +231,11 @@ a{color:#F2E8DC;text-decoration:none}a:hover{opacity:.7}
 <span style="font-family: 'Martian Mono', monospace; font-size: 13px; color: {{ t.muted }}">Case studies</span>
 </div>
 <sc-for list="{{ cases }}" as="cs" hint-placeholder-count="3">
-<a href="#" onClick="{{ cs.open }}" style="display: grid; grid-template-columns: minmax(0, 4fr) repeat(3, minmax(0, 3fr)); gap: 32px; padding: 32px 0; border-top: 1px solid {{ t.line }}">
+<a class="cscard" href="#" onClick="{{ cs.open }}" style="display: grid; grid-template-columns: minmax(0, 4fr) repeat(3, minmax(0, 3fr)); gap: 32px; padding: 32px 0; border-top: 1px solid {{ t.line }}">
 <span style="display: flex; flex-direction: column; gap: 10px">
 <span style="font-family: 'Martian Mono', monospace; font-size: 12px; color: {{ cs.color }}">{{ cs.where }}</span>
 <span style="font-weight: 700; font-size: 30px; line-height: 1.1; letter-spacing: -.025em">{{ cs.title }}</span>
-<span style="font-size: 14px; color: {{ cs.color }}">Read the case study →</span>
+<span class="csl" style="--cc: {{ cs.color }}; font-size: 14px; color: {{ cs.color }}"><span class="csw">Read the case study</span><span class="csa">→</span></span>
 </span>
 <span><span style="display: block; font-family: 'Martian Mono', monospace; font-size: 11px; color: {{ t.muted }}; margin-bottom: 8px">Context</span><span style="font-size: 15px; line-height: 1.5; color: {{ t.text2 }}">{{ cs.context }}</span></span>
 <span><span style="display: block; font-family: 'Martian Mono', monospace; font-size: 11px; color: {{ t.muted }}; margin-bottom: 8px">What I did</span><span style="font-size: 15px; line-height: 1.5; color: {{ t.text2 }}">{{ cs.did }}</span></span>
@@ -236,7 +267,7 @@ a{color:#F2E8DC;text-decoration:none}a:hover{opacity:.7}
 <span style="font-family: 'Martian Mono', monospace; font-size: 13px; color: {{ t.muted }}">Side projects, mostly for fun</span>
 </div>
 <sc-for list="{{ lab }}" as="lb" hint-placeholder-count="7">
-<a class="key" href="{{ lb.href }}" target="_blank" rel="noopener" style="display: grid; grid-template-columns: 120px minmax(0, 4fr) minmax(0, 6fr) minmax(0, 2fr); gap: 24px; align-items: center; padding: 22px 0; border-top: 1px solid {{ t.line }}">
+<a class="key" href="{{ lb.href }}" onClick="{{ lb.go }}" target="_blank" rel="noopener" style="display: grid; grid-template-columns: 120px minmax(0, 4fr) minmax(0, 6fr) minmax(0, 2fr); gap: 24px; align-items: center; padding: 22px 0; border-top: 1px solid {{ t.line }}">
 <span style="justify-self: start; padding: 5px 12px; border-radius: 999px; border: 1px solid {{ lb.color }}; color: {{ lb.color }}; font-family: 'Martian Mono', monospace; font-size: 11px">{{ lb.kind }}</span>
 <span style="font-weight: 700; font-size: 28px; letter-spacing: -.025em; line-height: 1.1">{{ lb.name }}</span>
 <span style="font-size: 16px; line-height: 1.45; color: {{ t.text2 }}">{{ lb.line }}</span>
@@ -249,10 +280,10 @@ a{color:#F2E8DC;text-decoration:none}a:hover{opacity:.7}
 <h2 style="margin: 0; font-weight: 800; font-size: 104px; line-height: .92; letter-spacing: -.045em">Building something ambitious? Let’s talk.</h2>
 <p style="margin: 28px 0 0; font-size: 20px; color: {{ t.text2 }}"><span style="display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: {{ accent }}; box-shadow: 0 0 10px {{ accent }}; margin-right: 12px"></span>Currently running Valley AI, and always up for a conversation about the right product leadership role. Based in Austin, open to remote or Seattle.</p>
 <div style="display: flex; gap: 16px; margin-top: 48px; align-items: center">
-<a class="key" href="mailto:hey@ashlyn.app" style="min-width: 150px; padding: 20px 24px; background: {{ t.key }}; color: {{ t.keytext }}; border-radius: 12px; font-weight: 700; font-size: 18px; box-shadow: 0 6px 0 {{ t.keyshadow }}, 0 14px 30px {{ terraGlow }}">Email ↵</a>
-<a class="key" href="https://www.linkedin.com/in/ashlynbaum" target="_blank" rel="noopener" style="min-width: 150px; padding: 20px 24px; background: {{ t.key }}; color: {{ t.keytext }}; border-radius: 12px; font-weight: 700; font-size: 18px; box-shadow: 0 6px 0 {{ t.keyshadow }}, 0 14px 30px {{ ochreGlow }}">LinkedIn ↗</a>
-<a class="key" href="https://github.com/ashlynbaum" target="_blank" rel="noopener" style="min-width: 150px; padding: 20px 24px; background: {{ t.key }}; color: {{ t.keytext }}; border-radius: 12px; font-weight: 700; font-size: 18px; box-shadow: 0 6px 0 {{ t.keyshadow }}, 0 14px 30px {{ sageGlow }}">GitHub ↗</a>
-<a href="mailto:hey@ashlyn.app" style="margin-left: 16px; font-family: 'Martian Mono', monospace; font-size: 14px; color: {{ t.text2 }}">hey@ashlyn.app</a>
+<a class="key" data-ic="ret" href="mailto:hey@ashlyn.app" style="min-width: 150px; padding: 20px 24px; background: {{ t.key }}; color: {{ t.keytext }}; border-radius: 12px; font-weight: 700; font-size: 18px; --ks: {{ t.keyshadow }}; --kg: {{ terraGlow }}; display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 6px 0 {{ t.keyshadow }}, 0 14px 30px {{ terraGlow }}">Email <span class="kicw" aria-hidden="true"><span class="kic">↵</span></span></a>
+<a class="key" data-ic="out" href="https://www.linkedin.com/in/ashlynbaum" target="_blank" rel="noopener" style="min-width: 150px; padding: 20px 24px; background: {{ t.key }}; color: {{ t.keytext }}; border-radius: 12px; font-weight: 700; font-size: 18px; --ks: {{ t.keyshadow }}; --kg: {{ ochreGlow }}; display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 6px 0 {{ t.keyshadow }}, 0 14px 30px {{ ochreGlow }}">LinkedIn <span class="kicw" aria-hidden="true"><span class="kic">↗</span></span></a>
+<a class="key" data-ic="out" href="https://github.com/ashlynbaum" target="_blank" rel="noopener" style="min-width: 150px; padding: 20px 24px; background: {{ t.key }}; color: {{ t.keytext }}; border-radius: 12px; font-weight: 700; font-size: 18px; --ks: {{ t.keyshadow }}; --kg: {{ sageGlow }}; display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 6px 0 {{ t.keyshadow }}, 0 14px 30px {{ sageGlow }}">GitHub <span class="kicw" aria-hidden="true"><span class="kic">↗</span></span></a>
+<button type="button" class="em {{ emCls }}" onClick="{{ copyEmail }}" aria-label="Copy hey@ashlyn.app to clipboard" style="--ec: {{ accent }}; margin-left: 16px; font-family: 'Martian Mono', monospace; font-size: 14px; color: {{ t.text2 }}"><span class="eml">hey@ashlyn.app</span><span class="emi" aria-hidden="true">{{ emIcon }}</span><span class="tip" aria-hidden="true">{{ emTip }}</span><span aria-live="polite" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">{{ emLive }}</span></button>
 </div>
 <p style="margin: 80px 0 0; font-family: 'Martian Mono', monospace; font-size: 12px; color: {{ t.muted }}">© 2026 Ashlyn Baum · Austin, TX</p>
 </section>
@@ -270,11 +301,11 @@ a{color:#F2E8DC;text-decoration:none}a:hover{opacity:.7}
 <dc-import name="Desk-Case" caseid="{{ caseId }}" palette="{{ palName }}"></dc-import>
 </div>
 </sc-if>
-<a href="mailto:hey@ashlyn.app?subject=Intro%20call" style="position: absolute; right: 32px; bottom: 32px; display: flex; align-items: center; gap: 14px; padding: 8px 22px 8px 8px; border-radius: 48px; background: {{ t.surf }}; border: 1px solid {{ t.line }}; box-shadow: 0 16px 40px rgba(0,0,0,.5); opacity: {{ pipO }}; pointer-events: {{ pipPE }}">
-<span style="position: relative; width: 64px; height: 64px; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 2px {{ accent }}; background: {{ t.surf2 }}; flex: none">
+<a class="pip" href="mailto:hey@ashlyn.app?subject=Intro%20call" style="--pc: {{ accent }}; position: absolute; right: 32px; bottom: 32px; display: flex; align-items: center; gap: 14px; padding: 8px 22px 8px 8px; border-radius: 48px; background: {{ t.surf }}; border: 1px solid {{ t.line }}; box-shadow: 0 16px 40px rgba(0,0,0,.5); opacity: {{ pipO }}; pointer-events: {{ pipPE }}">
+<span class="pipav" style="position: relative; width: 64px; height: 64px; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 2px {{ accent }}; background: {{ t.surf2 }}; flex: none">
 <img src="/_blob/df96cb988577e0be3fab63e6b4362361" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #2a2a2a">
 </span>
-<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700; font-size: 15px">Still on the call?</span><span style="font-size: 13px; color: {{ accent }}">Book 20 min with Ashlyn →</span></span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700; font-size: 15px">Rather just talk?</span><span style="font-size: 13px; color: {{ accent }}">Grab 20 minutes with me <span class="kic">→</span></span></span>
 </a>
 </div>
 </x-dc>
@@ -371,8 +402,9 @@ this.setState({ reduce: this.mq.matches });
 this.mq.addEventListener && this.mq.addEventListener('change', this.onMq);
 }
 }
-swap(next){ if (this.state.reduce) { this.setState(next); return; } clearTimeout(this.ft); this.setState({ fade: true }); this.ft = setTimeout(() => this.setState(Object.assign({}, next, { fade: false })), 170); }
+swap(next){ if (this.state.reduce) { this.setState(next); return; } clearTimeout(this.et); clearTimeout(this.ft); this.setState({ fade: true }); this.ft = setTimeout(() => this.setState(Object.assign({}, next, { fade: false })), 170); }
 componentWillUnmount(){ clearTimeout(this.vt); clearTimeout(this.ft); clearTimeout(this.ct); if (this.mq && this.mq.removeEventListener) this.mq.removeEventListener('change', this.onMq); }
+fallbackCopy(v){ try { const ta = document.createElement('textarea'); ta.value = v; ta.setAttribute('readonly', ''); ta.style.position = 'absolute'; ta.style.left = '-9999px'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); } catch (e) {} }
 renderVals() {
 const PALS = {
 'Signal': { bg: '#0A0A0A', surf: '#141414', surf2: '#222222', line: '#262626', line2: '#404040', muted: '#A3A3A3', text2: '#D4D4D4', text: '#FAFAFA', term: '#0E0E0E', chip: '#2E2E2E', key: '#F5F5F5', keyshadow: '#BDBDBD', termtext: '#EDEDED', keytext: '#0A0A0A', a1: '#C6FF3D', a2: '#FF5C39', a3: '#3D7BFF', a4: '#B07CFF' },
@@ -394,7 +426,7 @@ const NF = QT.mon.length / 8;
 const frameOf = (q) => { const c = (x) => Math.max(0, Math.min(1, x)); if (rd) return q < 0.3 ? 0 : NF - 1; if (q < 0.05) return 0; return Math.round(c((q - 0.05) / 0.45) * (NF - 1)); };
 this.frameOf = frameOf;
 const fr = (!fixed && typeof this.state.vf === 'number') ? Math.max(0, Math.min(NF - 1, this.state.vf)) : frameOf(p);
-const quadM = (tab, k, w, h) => { const o = k * 8; const x0 = tab[o], y0 = tab[o + 1], x1 = tab[o + 2], y1 = tab[o + 3], x2 = tab[o + 4], y2 = tab[o + 5], x3 = tab[o + 6], y3 = tab[o + 7]; const dx1 = x1 - x2, dx2 = x3 - x2, dy1 = y1 - y2, dy2 = y3 - y2, sx = x0 - x1 + x2 - x3, sy = y0 - y1 + y2 - y3; const den = dx1 * dy2 - dx2 * dy1; if (Math.abs(den) < 1e-6) return 'scale(0)'; const g = (sx * dy2 - dx2 * sy) / den, hh = (dx1 * sy - sx * dy1) / den; const a = x1 - x0 + g * x1, b = x3 - x0 + hh * x3, d = y1 - y0 + g * y1, e = y3 - y0 + hh * y3; return 'matrix3d(' + [a / w, d / w, 0, g / w, b / h, e / h, 0, hh / h, 0, 0, 1, 0, x0, y0, 0, 1].map((v) => +v.toFixed(6)).join(',') + ')'; };
+const quadM = (tab, k, w, h, flat) => { const o = k * 8; let x0 = tab[o], y0 = tab[o + 1], x1 = tab[o + 2], y1 = tab[o + 3], x2 = tab[o + 4], y2 = tab[o + 5], x3 = tab[o + 6], y3 = tab[o + 7]; if (flat && flat.f > 0) { const f = flat.f, L = flat.cx - flat.w / 2, Rr = flat.cx + flat.w / 2, T = flat.cy - flat.h / 2, B = flat.cy + flat.h / 2, lp = (a, b) => a + (b - a) * f; x0 = lp(x0, L); y0 = lp(y0, T); x1 = lp(x1, Rr); y1 = lp(y1, T); x2 = lp(x2, Rr); y2 = lp(y2, B); x3 = lp(x3, L); y3 = lp(y3, B); } const dx1 = x1 - x2, dx2 = x3 - x2, dy1 = y1 - y2, dy2 = y3 - y2, sx = x0 - x1 + x2 - x3, sy = y0 - y1 + y2 - y3; const den = dx1 * dy2 - dx2 * dy1; if (Math.abs(den) < 1e-6) return 'scale(0)'; const g = (sx * dy2 - dx2 * sy) / den, hh = (dx1 * sy - sx * dy1) / den; const a = x1 - x0 + g * x1, b = x3 - x0 + hh * x3, d = y1 - y0 + g * y1, e = y3 - y0 + hh * y3; return 'matrix3d(' + [a / w, d / w, 0, g / w, b / h, e / h, 0, hh / h, 0, 0, 1, 0, x0, y0, 0, 1].map((v) => +v.toFixed(6)).join(',') + ')'; };
 const ez = sm(0.62, 0.95);
 const VS = Math.max(1440 / 1920, 900 / 1080), VX = (1440 - 1920 * VS) / 2, VY = (900 - 1080 * VS) / 2;
 const MCX = 617.1, MCY = 335.8, PZ = 1 + ez * (1440 / (900.8 * VS) - 1);
@@ -412,18 +444,18 @@ martech: { color: C.mint, label: 'Martech & lifecycle', line: 'Built the tools m
  caption: 'I’m Ashlyn. I build products marketers depend on, from messaging to data and attribution.',
  kicker: 'If your customers are marketers', head: 'I build the messaging, data and attribution tools marketers come to depend on.', need: 'Your customers are marketers, and they expect tools that just work.', case: 'Turning a new channel into a growth driver',
  pts: [ { n: '12B', what: 'messages a day on the OneSignal platform, where I shipped Email onboarding and deliverability.', where: 'OneSignal' }, { n: '6x', what: 'Email revenue within a year, 4x in the first six months.', where: 'OneSignal' }, { n: '40%', what: 'of customers adopted AI chat on Freshpaint’s marketing data platform in one quarter.', where: 'Freshpaint' } ] },
-regulated: { color: C.rose, label: 'Regulated', line: 'Healthcare, fintech and energy: shipping fast where compliance is strict.', hi: ['Freshpaint', 'Gig Wage', 'Forsyth Barr', 'Flux Federation', 'Accreditron'], url: 'ashlyn.app/?for=regulated', caseId: 'freshpaint', proof: ['40%', '26x', '2→15'],
+regulated: { color: C.rose, label: 'Regulated', line: 'Healthcare, fintech and energy: shipping fast where compliance is strict.', hi: ['Freshpaint', 'Gig Wage', 'Forsyth Barr', 'Flux Federation', 'Traject'], url: 'ashlyn.app/?for=regulated', caseId: 'freshpaint', proof: ['40%', '26x', '2→15'],
  caption: 'I’m Ashlyn. I ship fast where trust and compliance matter, across healthcare, fintech and energy.',
  kicker: 'If you work under strict rules', head: 'I move fast where trust and compliance matter.', need: 'You need to move fast without breaking trust or compliance.', case: 'Making chat the product',
  pts: [ { n: 'HIPAA', what: 'AI for healthcare marketers at Freshpaint, with 40% adoption in one quarter.', where: 'Freshpaint · healthcare' }, { n: '26x', what: 'revenue in payroll fintech at Gig Wage, and Forsyth Barr’s first consumer investing app.', where: 'Gig Wage · Forsyth Barr · fintech' }, { n: 'Energy', what: 'Owned the consumer experience for energy retailers on Flux, including Powershop’s buy-in-packs model.', where: 'Flux Federation · energy' } ] },
-zero: { color: C.sage, label: '0→1', line: 'Founded Accreditron and took it from first interviews to acquisition; launched Forsyth Barr’s first consumer product.', hi: ['Accreditron', 'Forsyth Barr', 'Valley AI', 'Software engineer'], url: 'ashlyn.app/?for=0to1', caseId: 'accreditron', proof: ['Exit', '2→15'],
+zero: { color: C.sage, label: '0→1', line: 'Founded Traject and took Accreditron from first interviews to acquisition; launched Forsyth Barr’s first consumer product.', hi: ['Traject', 'Forsyth Barr', 'Valley AI', 'Software engineer'], url: 'ashlyn.app/?for=0to1', caseId: 'accreditron', proof: ['Exit', '2→15'],
  caption: 'I’m Ashlyn. I founded a company and sold it, and I still build new products from zero.',
  kicker: 'If you’re starting something new', head: 'I’ve been the founder, so I know what a first version has to prove.', need: 'You need a blank page turned into a first version that proves something.', case: 'From first interview to acquisition',
- pts: [ { n: 'Exit', what: 'Founded Accreditron, grew it to 15 people and recurring revenue, then sold it.', where: 'Accreditron' }, { n: '2→15', what: 'Launched Forsyth Barr’s first consumer product and built the team in nine months.', where: 'Forsyth Barr' }, { n: '2', what: 'side products live today, built and shipped myself: Nowthen and When Can I Quit My Job.', where: 'The lab' } ] }
+ pts: [ { n: 'Exit', what: 'Founded Traject, grew it to 15 people, and sold its product, Accreditron, to Bamboo Creative.', where: 'Traject' }, { n: '2→15', what: 'Launched Forsyth Barr’s first consumer product and built the team in nine months.', where: 'Forsyth Barr' }, { n: '2', what: 'side products live today, built and shipped myself: Nowthen and When Can I Quit My Job.', where: 'The lab' } ] }
 };
 const sel = this.state.role ? R[this.state.role] : null;
-const PV = { 'Valley AI': { k: 'valley', title: 'An AI factory for Navable' }, 'Freshpaint': { k: 'fresh', title: 'Making chat the product' }, 'OneSignal': { k: 'one', title: 'Turning a new channel into a growth driver' }, 'Gig Wage': { k: 'gig', title: '26x through experimentation' }, 'Flux Federation': { k: 'flux', title: 'Powershop: energy bought in packs' }, 'Forsyth Barr': { k: 'fb', title: 'A first consumer product' }, 'Accreditron': { k: 'acc', title: 'From first interview to acquisition' }, 'Software engineer': { k: 'eng', title: 'Three years shipping production code' } };
-const CASEOF = { 'Freshpaint': 'freshpaint', 'OneSignal': 'onesignal', 'Accreditron': 'accreditron' };
+const PV = { 'Valley AI': { k: 'valley', title: 'An AI factory for Navable' }, 'Freshpaint': { k: 'fresh', title: 'Making chat the product' }, 'OneSignal': { k: 'one', title: 'Turning a new channel into a growth driver' }, 'Gig Wage': { k: 'gig', title: '26x through experimentation' }, 'Flux Federation': { k: 'flux', title: 'Powershop: energy bought in packs' }, 'Forsyth Barr': { k: 'fb', title: 'A first consumer product' }, 'Traject': { k: 'acc', title: 'From first interview to acquisition' }, 'Software engineer': { k: 'eng', title: 'Three years shipping production code' } };
+const CASEOF = { 'Freshpaint': 'freshpaint', 'OneSignal': 'onesignal', 'Traject': 'accreditron' };
 const openCase = (id) => this.setState({ caseId: id, hover: null });
 const base = [
 { c: C.terra, name: 'Valley AI', role: 'Founder · 2026–now', desc: 'Product and AI transformation; stood up an AI factory for Navable.' },
@@ -432,10 +464,12 @@ const base = [
 { c: C.rose, name: 'Gig Wage', role: 'Senior PM · 2021–22', desc: '26x revenue through experimentation; a launch that doubled the user base.' },
 { c: C.terra, name: 'Flux Federation', role: 'Group PM · 2020–21', desc: 'Led a four-team enterprise portfolio and the company’s most successful client project.' },
 { c: C.ochre, name: 'Forsyth Barr', role: 'Head of Product · 2019–20', desc: 'Launched their first consumer product; grew the team from 2 to 15+ in nine months.' },
-{ c: C.sage, name: 'Accreditron', role: 'Founding CEO · 2016–20', desc: 'Founded and built to recurring revenue and a team of 15, then acquired.' },
+{ c: C.sage, name: 'Traject', role: 'Founder & CEO · 2016–20', desc: 'Product and research studio: MBIE’s first agile contract, Immigration New Zealand’s first usability research, and Accreditron, acquired by Bamboo Creative.' },
 { c: C.ochre, name: 'Software engineer', role: 'Full-stack engineer · pre-2016', desc: 'Three years writing production code, full stack, mostly JavaScript, before founding Accreditron.' }
 ];
 return {
+emCls: this.state.emCopied ? 'done' : '', emTip: this.state.emCopied ? 'Copied to clipboard ✓' : 'Click to copy', emIcon: this.state.emCopied ? '✓' : '⧉', emLive: this.state.emCopied ? 'Email address copied to clipboard' : '',
+copyEmail: () => { const v = 'hey@ashlyn.app'; const done = () => { this.setState({ emCopied: true }); clearTimeout(this.et); this.et = setTimeout(() => this.setState({ emCopied: false }), 1800); }; try { navigator.clipboard.writeText(v).then(done, () => { this.fallbackCopy(v); done(); }); } catch (e) { this.fallbackCopy(v); done(); } },
 t: t, accent: accent, glow: glow, sage: C.sage, ochre: C.ochre, sageGlow: C.sage + '80', ochreGlow: C.ochre + '80', terraGlow: accent + '80',
 showSlot: !fixed, notSlot: fixed,
 onScroll: (e) => { const v = Math.min(1, e.currentTarget.scrollTop / 2500); if (Math.abs(v - this.state.p) > 0.002) this.setState({ p: v }); if (this.seekVid) this.seekVid(v); },
@@ -445,7 +479,7 @@ hiEnd: () => this.setState({ hi: false }),
 heroO: 1 - h, heroT: rd ? 'none' : 'translateY(' + (-60 * h) + 'px)',
 uid: this.uid || (this.uid = 'v' + Math.random().toString(36).slice(2, 9)),
 vidF: 'brightness(' + (0.62 + 0.3 * sm(0.2, 0.5)).toFixed(3) + ')',
-monM: quadM(QT.mon, fr, 1440, 804),
+monM: quadM(QT.mon, fr, 1440, 804, { f: sm(0.6, 0.88), cx: 617.1, cy: 335.8, w: 900.8, h: 900.8 * 804 / 1440 }),
 lapM: quadM(QT.lap, fr, 860, 560),
 camT: 'translate(' + (VX + PX).toFixed(1) + 'px, ' + (VY + PY).toFixed(1) + 'px) scale(' + VS.toFixed(5) + ') translate(' + MCX + 'px, ' + MCY + 'px) scale(' + PZ.toFixed(4) + ') translate(' + (-MCX) + 'px, ' + (-MCY) + 'px)',
 stillO: p >= 0.5 ? 1 : 0,
@@ -477,7 +511,7 @@ pvDesc: (() => { const w = base.find((x) => x.name === this.state.hover); return
 heroPE: h < 0.5 ? 'auto' : 'none', hasQuotes: false,
 pillOn: this.props.callout !== 'Off',
 pill: (() => { const sc = (id) => (e) => { const root = e.currentTarget.closest('[data-desk]'); if (!root) return; const el = root.querySelector('.scr'); const target = root.querySelector('[data-sec="' + id + '"]'); if (el && target) el.scrollTo({ top: target.offsetTop, behavior: this.state.reduce ? 'auto' : 'smooth' }); };
-const P = { Now: { text: 'Now: building AI factories with product teams at Valley AI', cta: 'See the work', go: sc('work') }, Proof: { text: '40% of customers adopted my AI chat in its first quarter', cta: 'How', go: () => openCase('freshpaint') }, Case: { text: 'New case study: Making chat the product', cta: 'Read it', go: () => openCase('freshpaint') }, Lab: { text: 'Today’s French word was posted by a pipeline I built', cta: 'See the lab', go: sc('lab') } };
+const P = { Now: { text: 'Now: building AI factories with product teams at Valley AI', cta: 'See the work', go: sc('work') }, Proof: { text: '40% of customers adopted my AI chat in its first quarter', cta: 'How', go: () => openCase('freshpaint') }, Case: { text: 'New case study: From a feature request to a product strategy', cta: 'Read it', go: () => openCase('freshpaint') }, Lab: { text: 'Today’s French word was posted by a pipeline I built', cta: 'See the lab', go: sc('lab') } };
 return P[this.props.callout] || P.Now; })(),
 hlOrig: this.props.headline !== 'Specific', hlSpec: this.props.headline === 'Specific',
 palName: this.props.palette || 'Signal',
@@ -485,7 +519,7 @@ nav: (() => { const go = (id) => (e) => { const root = e.currentTarget.closest('
 caseOn: !!this.state.caseId, caseId: this.state.caseId || 'freshpaint',
 closeCase: () => this.setState({ caseId: null }),
 openSelCase: () => { if (sel) openCase(sel.caseId); },
-caseTabs: [['freshpaint', 'Freshpaint', C.terra], ['onesignal', 'OneSignal', C.ochre], ['accreditron', 'Accreditron', C.sage]].map((x) => { const on = this.state.caseId === x[0]; return { label: x[1], color: x[2], cur: on ? 'page' : 'false', under: on ? x[2] : 'transparent', fg: on ? t.text : t.muted, pick: () => this.setState({ caseId: x[0] }) }; }),
+caseTabs: [['valleyai', 'Valley AI', C.terra], ['freshpaint', 'Freshpaint', C.terra], ['onesignal', 'OneSignal', C.ochre], ['accreditron', 'Accreditron', C.sage], ['frenchvocab', 'French vocab', C.terra]].map((x) => { const on = this.state.caseId === x[0]; return { label: x[1], color: x[2], cur: on ? 'page' : 'false', under: on ? x[2] : 'transparent', fg: on ? t.text : t.muted, pick: () => this.setState({ caseId: x[0] }) }; }),
 pvCta: this.state.hover && CASEOF[this.state.hover] ? 'Click to open the case study →' : 'Case study coming soon',
 quotes: [ { text: 'Add a line from a former manager: what changed because Ashlyn was there.', who: 'Name · Role, Company', color: C.terra }, { text: 'Add a line from an engineer or designer: what it was like to build with her.', who: 'Name · Role, Company', color: C.ochre }, { text: 'Add a line from a customer or founder you advised.', who: 'Name · Role, Company', color: C.sage } ],
 hasSel: !!sel, noSel: !sel, cardsOn: !sel && !this.state.other, fadeO: this.state.fade ? 0 : 1, fadeTr: this.state.fade ? '0 10px' : '0 0', workNote: sel ? 'Highlighted for ' + sel.label : '',
@@ -498,28 +532,29 @@ fitLine: sel ? sel.line : 'Pick what you’re hiring for, and I’ll show where 
 shareUrl: sel ? sel.url : '',
 work: base.map((w, i) => { const on = !sel || !sel.hi || sel.hi.indexOf(w.name) >= 0; const hv = this.state.hover === w.name, any = !!this.state.hover, col = sel ? sel.color : w.c; const fk = Object.keys(R).filter((k) => R[k].hi.indexOf(w.name) >= 0); return Object.assign({}, w, {
 fitLabel: 'Relevant to: ' + (fk.map((k) => R[k].label).join(', ') || 'general'),
-fits: Object.keys(R).map((k) => { const has = fk.indexOf(k) >= 0, focus = this.state.role === k, dim = !!this.state.role && !focus; return { size: focus && has ? '14px' : '10px', bg: has ? (dim ? t.line2 : R[k].color) : 'transparent', bd: has ? (dim ? t.line2 : R[k].color) : t.line2, glow: focus && has ? R[k].color + '90' : 'transparent' }; }), enter: () => this.setState({ hover: w.name }), open: () => { if (CASEOF[w.name]) openCase(CASEOF[w.name]); }, cursor: CASEOF[w.name] ? 'pointer' : 'default', bg: hv ? col + '24' : 'transparent', bar: hv ? 'inset 5px 0 0 ' + col : 'none', nameC: hv ? col : t.text, title: w.role.split(' · ')[0], years: w.role.split(' · ')[1], op: any && !hv ? (on ? 0.55 : 0.3) : (on ? 1 : 0.3), caseLbl: CASEOF[w.name] ? 'Case study →' : '', caseC: hv ? col : t.muted, dot: on ? (sel ? sel.color : w.c) : t.line2, glow: on && sel ? sel.color + '80' : 'transparent' }); }),
+fits: Object.keys(R).map((k) => { const has = fk.indexOf(k) >= 0, focus = this.state.role === k, dim = !!this.state.role && !focus; return { size: focus && has ? '14px' : '10px', bg: has ? (dim ? t.line2 : R[k].color) : 'transparent', bd: has ? (dim ? t.line2 : R[k].color) : t.line2, glow: focus && has ? R[k].color + '90' : 'transparent' }; }), enter: () => this.setState({ hover: w.name }), open: () => { if (CASEOF[w.name]) openCase(CASEOF[w.name]); }, cursor: CASEOF[w.name] ? 'pointer' : 'default', bg: hv ? col + '24' : 'transparent', bar: hv ? 'inset 5px 0 0 ' + col : 'none', nameC: hv ? col : t.text, title: w.role.split(' · ')[0], years: w.role.split(' · ')[1], op: any && !hv ? (on ? 0.55 : 0.3) : (on ? 1 : 0.3), caseWord: CASEOF[w.name] ? 'Case study' : '', caseArr: CASEOF[w.name] ? '→' : '', caseCol: col, caseC: hv ? col : t.muted, dot: on ? (sel ? sel.color : w.c) : t.line2, glow: on && sel ? sel.color + '80' : 'transparent' }); }),
 proofs: ((ps) => { if (!sel) return ps.map((x) => Object.assign({}, x, { op: 1 })); const on = ps.filter((x) => sel.proof.indexOf(x.n) >= 0), off = ps.filter((x) => sel.proof.indexOf(x.n) < 0); return on.map((x) => Object.assign({}, x, { op: 1 })).concat(off.map((x) => Object.assign({}, x, { op: 0.35 }))); })([
 { n: '40%', what: 'of customers adopted AI chat within one quarter', where: 'Freshpaint', color: C.terra },
 { n: '6x', what: 'Email revenue in a year, 4x in the first six months', where: 'OneSignal', color: C.ochre },
 { n: '26x', what: 'revenue growth through product experimentation', where: 'Gig Wage', color: C.sage },
 { n: '2→15', what: 'product and engineering team built in nine months', where: 'Forsyth Barr', color: C.rose },
-{ n: 'Exit', what: 'founded, grew to 15 people, acquired', where: 'Accreditron', color: t.text }
+{ n: 'Exit', what: 'founded, grew to 15 people, acquired', where: 'Traject', color: t.text }
 ]),
 cases: [
-{ open: (e) => { e.preventDefault(); openCase('freshpaint'); }, where: 'Freshpaint · AI Products', title: 'Making chat the product', color: C.terra, context: 'Hundreds of hours with healthcare marketers surfaced the same privacy, measurement and performance problems.', did: 'Led the shift to AI chat as the main interface: an AI that analyzes marketing data, recommends, and runs agents to act on it.', result: '40% customer adoption in one quarter, and millions in retained accounts.' },
+{ open: (e) => { e.preventDefault(); openCase('freshpaint'); }, where: 'Freshpaint · AI Products', title: 'From a feature request to a product strategy', color: C.terra, context: 'Customers asked for session replay; the real gap was everything between the ad click and the booking.', did: 'Reframed it into CRO built for healthcare, led by AI, and put it in every tier.', result: '20 customers asked for early access; 45 were using it within two weeks.' },
 { open: (e) => { e.preventDefault(); openCase('onesignal'); }, where: 'OneSignal · Email', title: 'Turning a new channel into a growth driver', color: C.ochre, context: 'Email was an emerging product on a platform sending 12B messages a day, mostly push.', did: 'Set priorities across four engineering teams and launched onboarding, deliverability and platform capabilities.', result: '4x revenue in six months, 6x within a year.' },
-{ open: (e) => { e.preventDefault(); openCase('accreditron'); }, where: 'Accreditron · Founder', title: 'From first interview to acquisition', color: C.sage, context: 'GovTech and social-sector organizations with complex, many-stakeholder needs.', did: 'Ran hundreds of customer interviews, built a team of up to 15, and won government, enterprise and nonprofit contracts.', result: 'Recurring revenue, then an acquisition.' }
+{ open: (e) => { e.preventDefault(); openCase('accreditron'); }, where: 'Traject · Founder & CEO', title: 'From first interview to acquisition', color: C.sage, context: 'A product and research studio for government and the social sector; providers re-supplied 50–80% of the same information for every audit.', did: 'Won MBIE’s first agile contract, ran Immigration New Zealand’s first usability research, and built Accreditron.', result: 'Accreditron was acquired by Bamboo Creative.' },
 ],
 lab: [
 { kind: 'App', name: 'Nowthen', line: 'A health habit tracker for routines, protocols and wellbeing data.', link: 'nowthenapp.com', href: 'https://nowthenapp.com', color: C.terra },
 { kind: 'Calculator', name: 'When Can I Quit My Job', line: 'A financial-independence calculator that makes retirement math approachable.', link: 'whencaniquitmyjob.com', href: 'https://whencaniquitmyjob.com', color: C.terra },
-{ kind: 'AI pipeline', name: 'French vocab, daily', line: 'Writes, renders and posts a French vocab video to TikTok every day, on its own.', link: 'TikTok', href: '#', color: C.terra },
+{ kind: 'AI pipeline', name: 'French vocab, daily', line: 'Writes, renders and posts a French vocab video to TikTok every day, on its own.', link: 'Case study →', href: 'https://www.tiktok.com/@french.vocab', caseId: 'frenchvocab', color: C.terra },
 { kind: 'App', name: 'Minimum Viable Ceremonies', line: 'An app for designing better team rituals, built around a deck of ceremony cards.', link: 'minimal.cards', href: 'https://minimal.cards', color: C.sage },
-{ kind: 'Writing', name: 'Product Handbooks', line: 'Wrote shared playbooks for building good digital products.', link: 'Handbooks', href: '#', color: C.sage },
+{ kind: 'Resource', name: 'Design Research, a six-minute guide', line: 'Traject’s conference guide to interviews, workshops and usability testing, from my time as CEO.', link: 'Download PDF ↓', href: '/_blob/12fa12c45ff4270d6ec6861629340f9a', color: C.terra },
+{ kind: 'Writing', name: 'Product Development Handbook', line: 'v1 is the pre-AI edition, for teams of specialists. v2, on how the roles merge with AI, is coming soon.', link: 'Read v1', href: 'https://product-handbook.ashlyn.app/', color: C.sage },
 { kind: 'Mentoring', name: 'COLAB Cohorts', line: 'Mentored 100+ product managers through cohort-based training, with a 9+ NPS.', link: 'colabcohorts.com', href: 'https://colabcohorts.com', color: C.sage },
-{ kind: 'Editing', name: 'Aligned', line: 'Reviewed and edited “Aligned: Stakeholder Management for Product Leaders”; named in the thanks.', link: 'Book', href: '#', color: C.rose }
-],
+{ kind: 'Editing', name: 'Aligned', line: 'Reviewed and edited “Aligned: Stakeholder Management for Product Leaders”; named in the thanks.', link: 'Book', href: 'https://www.alignedthebook.com/', color: C.rose }
+].map((x) => Object.assign({ go: x.caseId ? (e) => { e.preventDefault(); openCase(x.caseId); } : null }, x)),
 keys: [
 { label: 'Strategy', line: 'Find the problem worth solving and the bet worth making.', glow: C.terra + '80' },
 { label: 'Commercial', line: 'Tie every roadmap to how the business wins.', glow: C.ochre + '80' },

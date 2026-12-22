@@ -23,19 +23,34 @@ a{color:#F2E8DC;text-decoration:none}a:hover{opacity:.7}
 @keyframes avbob{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -5px;rotate:-1.2deg}}
 .avbob{animation:avbob 5.5s ease-in-out infinite}
 @media (prefers-reduced-motion: reduce){.avbob{animation:none}}
+.key{transition:transform .08s ease, box-shadow .08s ease}
+.key:active{transform:translateY(5px);box-shadow:0 0 0 var(--ks)!important}
+.kicw{display:inline-block;overflow:hidden;width:1.15em;height:1.25em;vertical-align:-.22em}
+.kic{display:inline-block}
+.em{position:relative;display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:6px 2px;cursor:pointer;font:inherit;color:inherit}
+.em .eml{background:linear-gradient(currentColor,currentColor) no-repeat 0 100%/0% 1px;transition:background-size .3s cubic-bezier(.2,.8,.2,1), color .2s}
+.em:hover .eml,.em:focus-visible .eml{background-size:100% 1px;color:var(--ec)}
+.em .emi{opacity:0;translate:-4px 0;transition:opacity .2s, translate .25s cubic-bezier(.2,.8,.2,1);color:var(--ec)}
+.em:hover .emi,.em:focus-visible .emi,.em.done .emi{opacity:1;translate:0 0}
+.em .tip{position:absolute;left:50%;bottom:calc(100% + 8px);translate:-50% 4px;white-space:nowrap;padding:6px 10px;border-radius:8px;background:#FAFAFA;color:#0A0A0A;font-size:12px;opacity:0;pointer-events:none;transition:opacity .18s, translate .2s cubic-bezier(.2,.8,.2,1)}
+.em:hover .tip,.em:focus-visible .tip,.em.done .tip{opacity:1;translate:-50% 0}
+.em.done .tip{background:var(--ec)}
+@media (prefers-reduced-motion: reduce){.em .eml,.em .emi,.em .tip{transition:none}}
 </style>
 </helmet>
-<div data-desk style="position: relative; width: 390px; height: 844px; overflow: hidden; background: {{ t.bg }}; color: {{ t.text }}; font-family: 'Schibsted Grotesk', sans-serif">
+<div data-desk="" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: {{ t.bg }}; color: {{ t.text }}; font-family: 'Schibsted Grotesk', sans-serif">
 <div class="scr" onScroll="{{ onScroll }}" style="position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: none">
 <div style="position: relative; height: 2400px">
 <div style="position: sticky; top: 0; height: 844px; overflow: hidden">
 
-<img src="/_blob/3c7b7c2d95db548afccfe619eeeea0b3" alt="Ashlyn’s split keyboard glowing blue on a wooden desk, seen from above" style="position: absolute; left: -218px; top: 0; width: 1500px; height: 844px; max-width: none; object-fit: cover; filter: brightness(.62); transform: {{ aT }}; opacity: {{ aO }}; transform-origin: 13% 0%">
 
-<div style="position: absolute; left: -283px; top: 0; width: 1500px; height: 844px; transform-origin: 485px 258.5px; transform: {{ bT }}; opacity: {{ bO }}; filter: {{ bF }}">
-<img src="/_blob/72ed8cec9fd94c00ace5dae2327da1ae" alt="Ashlyn’s desk: monitor, laptop on a stand and split keyboard, against a violet wall" style="width: 100%; height: 100%; display: block; filter: brightness(.92)">
-<div style="position: absolute; left: 8.93%; top: 7.41%; width: 46.80%; height: 46.43%; overflow: hidden; background: {{ t.bg }}; clip-path: polygon(0% 0%, 99.52% 4.27%, 100% 98.58%, 0.32% 100%)">
-<div style="position: relative; width: 1440px; height: 804px; transform: scale(0.4875); transform-origin: 0 0; background: {{ t.surf }}">
+
+<div style="position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; transform: {{ camT }}">
+<video data-deskvid="{{ uid }}" muted playsinline preload="auto" poster="/_blob/c7efa2955e8adf08c70cd5cbbc7ad63c" aria-label="The camera tilts up from Ashlyn’s split keyboard to her desk" style="pointer-events: none; position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: block; filter: {{ vidF }}"><source src="/_blob/ec5dcee2acf5d8b1c1f5da3c46609125" type="video/webm"><source src="/_blob/d7dc7f540dab3d00e06fd79692615e4b" type="video/mp4"></video>
+<img src="/_blob/180847b6be878bb0414ea11ff5cb7c44" alt="" aria-hidden="true" style="pointer-events: none; position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; max-width: none; display: block; opacity: {{ stillO }}; filter: {{ vidF }}">
+<div aria-hidden="true" style="position: absolute; inset: -2000px; background: {{ t.bg }}; opacity: {{ dimO }}; pointer-events: none"></div>
+<div style="position: absolute; left: 0; top: 0; width: 1440px; height: 804px; overflow: hidden; background: {{ t.bg }}; transform-origin: 0 0; transform: {{ monM }}">
+<div style="position: relative; width: 1440px; height: 804px; background: {{ t.surf }}">
 <div style="position: absolute; left: 380px; right: 380px; top: 40px; height: 640px; border-radius: 22px; overflow: hidden; background: #050505">
 <img class="avbob" src="/_blob/3be17da1aceb168c56401c3e6a61a51e" alt="Ashlyn’s 3D avatar: long brown hair, round tortoiseshell glasses, smiling" style="position: absolute; left: 50%; top: -210px; width: 1000px; margin-left: -500px; transform-origin: 50% 70%">
 <div style="position: absolute; left: 28px; top: 28px; padding: 10px 16px; border-radius: 10px; background: rgba(20,17,15,.75); font-size: 26px; font-weight: 600">Ashlyn Baum</div>
@@ -96,6 +111,7 @@ a{color:#F2E8DC;text-decoration:none}a:hover{opacity:.7}
 <sc-if value="{{ hlSpec }}" hint-placeholder-val="{{ false }}">
 <h1 style="margin: 0; font-weight: 800; font-size: 50px; line-height: .95; letter-spacing: -.045em">I ship AI products people <span style="color: {{ accent }}">actually use</span>.</h1>
 </sc-if>
+<p style="margin: 14px auto 0; max-width: 760px; font-size: 14px; line-height: 1.45; color: {{ t.text2 }}">Principal PM for AI products. Most recently, Freshpaint CRO: 45 customers using it within two weeks of launch.</p>
 <sc-if value="{{ pillOn }}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; align-items: center; gap: 10px; margin-top: 22px; padding: 8px 8px 8px 14px; border-radius: 16px; background: rgba(10,10,10,.75); backdrop-filter: blur(8px); pointer-events: {{ heroPE }}">
 <span style="flex: none; width: 7px; height: 7px; border-radius: 50%; background: {{ accent }}; box-shadow: 0 0 8px {{ accent }}"></span>
@@ -175,7 +191,7 @@ a{color:#F2E8DC;text-decoration:none}a:hover{opacity:.7}
 <h2 style="margin: 0 0 4px; font-weight: 800; font-size: 34px; letter-spacing: -.035em; line-height: 1">The lab</h2>
 <p style="margin: 0 0 16px; font-family: 'Martian Mono', monospace; font-size: 11px; color: {{ t.muted }}">Side projects, mostly for fun</p>
 <sc-for list="{{ lab }}" as="lb" hint-placeholder-count="7">
-<a href="{{ lb.href }}" target="_blank" rel="noopener" style="display: block; padding: 14px 0; border-top: 1px solid {{ t.line }}">
+<a href="{{ lb.href }}" onClick="{{ lb.go }}" target="_blank" rel="noopener" style="display: block; padding: 14px 0; border-top: 1px solid {{ t.line }}">
 <span style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-weight: 700; font-size: 18px; letter-spacing: -.02em">{{ lb.name }}</span><span style="flex: none; padding: 3px 9px; border-radius: 999px; border: 1px solid {{ lb.color }}; color: {{ lb.color }}; font-family: 'Martian Mono', monospace; font-size: 9px">{{ lb.kind }}</span></span>
 <span style="display: block; margin-top: 4px; font-size: 13px; line-height: 1.4; color: {{ t.text2 }}">{{ lb.line }}</span>
 </a>
@@ -186,11 +202,11 @@ a{color:#F2E8DC;text-decoration:none}a:hover{opacity:.7}
 <h2 style="margin: 0; font-weight: 800; font-size: 46px; line-height: .95; letter-spacing: -.045em">Building something ambitious? Let’s talk.</h2>
 <p style="margin: 16px 0 0; font-size: 14px; line-height: 1.45; color: {{ t.text2 }}"><span style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: {{ accent }}; margin-right: 8px"></span>Currently running Valley AI, and always up for a conversation about the right product leadership role. Based in Austin, open to remote or Seattle.</p>
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 28px">
-<a href="mailto:hey@ashlyn.app" style="padding: 16px 10px; text-align: center; background: {{ t.key }}; color: {{ t.keytext }}; border-radius: 10px; font-weight: 700; font-size: 15px; box-shadow: 0 5px 0 {{ t.keyshadow }}">Email</a>
-<a href="https://www.linkedin.com/in/ashlynbaum" target="_blank" rel="noopener" style="padding: 16px 10px; text-align: center; background: {{ t.key }}; color: {{ t.keytext }}; border-radius: 10px; font-weight: 700; font-size: 15px; box-shadow: 0 5px 0 {{ t.keyshadow }}">LinkedIn</a>
+<a class="key" href="mailto:hey@ashlyn.app" style="padding: 16px 10px; text-align: center; background: {{ t.key }}; color: {{ t.keytext }}; border-radius: 10px; font-weight: 700; font-size: 15px; --ks: {{ t.keyshadow }}; box-shadow: 0 5px 0 {{ t.keyshadow }}">Email <span class="kicw" aria-hidden="true"><span class="kic">↵</span></span></a>
+<a class="key" href="https://www.linkedin.com/in/ashlynbaum" target="_blank" rel="noopener" style="padding: 16px 10px; text-align: center; background: {{ t.key }}; color: {{ t.keytext }}; border-radius: 10px; font-weight: 700; font-size: 15px; --ks: {{ t.keyshadow }}; box-shadow: 0 5px 0 {{ t.keyshadow }}">LinkedIn <span class="kicw" aria-hidden="true"><span class="kic">↗</span></span></a>
 <a href="https://github.com/ashlynbaum" target="_blank" rel="noopener" style="padding: 16px 10px; text-align: center; background: {{ t.key }}; color: {{ t.keytext }}; border-radius: 10px; font-weight: 700; font-size: 15px; box-shadow: 0 5px 0 {{ t.keyshadow }}">GitHub</a>
 </div>
-<p style="margin: 20px 0 0; font-family: 'Martian Mono', monospace; font-size: 13px; color: {{ t.text2 }}">hey@ashlyn.app</p>
+<p style="margin: 14px 0 0"><button type="button" class="em {{ emCls }}" onClick="{{ copyEmail }}" aria-label="Copy hey@ashlyn.app to clipboard" style="--ec: {{ accent }}; margin-left: 0; font-family: 'Martian Mono', monospace; font-size: 13px; color: {{ t.text2 }}"><span class="eml">hey@ashlyn.app</span><span class="emi" aria-hidden="true">{{ emIcon }}</span><span class="tip" aria-hidden="true">{{ emTip }}</span><span aria-live="polite" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">{{ emLive }}</span></button></p>
 <p style="margin: 32px 0 0; font-family: 'Martian Mono', monospace; font-size: 10px; color: {{ t.muted }}">© 2026 Ashlyn Baum · Austin, TX</p>
 </section>
 </div>
@@ -229,6 +245,14 @@ a{color:#F2E8DC;text-decoration:none}a:hover{opacity:.7}
 class Component extends DCLogic {
 constructor(p){ super(p); this.state = { hi: false, p: 0, reduce: false, role: this.props.role || null, fade: false, copied: false, caseId: this.props.caseOpen || null, menu: false }; }
 componentDidMount(){
+this.vt = setTimeout(() => {
+const v = document.querySelector('video[data-deskvid="' + this.uid + '"]'); if (!v) return; this.vid = v;
+const go = (t) => { this.wantT = t; if (!this.seeking) { this.seeking = true; try { v.currentTime = t; } catch (e) { this.seeking = false; } } };
+this.seekVid = (q) => { if (!this.frameOf) return; const f = this.frameOf(q); if (f === this.lastF) return; this.lastF = f; go((f + 0.5) / 24); };
+v.addEventListener('seeked', () => { const f = Math.round(v.currentTime * 24 - 0.5); if (Math.abs(v.currentTime - this.wantT) > 0.002) { try { v.currentTime = this.wantT; } catch (e) {} return; } this.seeking = false; if (typeof this.props.at !== 'number') this.setState({ vf: f }); });
+const first = () => { this.lastF = null; this.seekVid(typeof this.props.at === 'number' ? this.props.at : this.state.p); };
+if (v.readyState >= 1) first(); else v.addEventListener('loadedmetadata', first, { once: true });
+}, 0);
 if (window.matchMedia) {
 this.mq = window.matchMedia('(prefers-reduced-motion: reduce)');
 this.onMq = (e) => this.setState({ reduce: e.matches });
@@ -236,8 +260,9 @@ this.setState({ reduce: this.mq.matches });
 this.mq.addEventListener && this.mq.addEventListener('change', this.onMq);
 }
 }
-swap(next){ if (this.state.reduce) { this.setState(next); return; } clearTimeout(this.ft); this.setState({ fade: true }); this.ft = setTimeout(() => this.setState(Object.assign({}, next, { fade: false })), 170); }
-componentWillUnmount(){ clearTimeout(this.ft); clearTimeout(this.ct); if (this.mq && this.mq.removeEventListener) this.mq.removeEventListener('change', this.onMq); }
+swap(next){ if (this.state.reduce) { this.setState(next); return; } clearTimeout(this.et); clearTimeout(this.ft); this.setState({ fade: true }); this.ft = setTimeout(() => this.setState(Object.assign({}, next, { fade: false })), 170); }
+componentWillUnmount(){ clearTimeout(this.vt); clearTimeout(this.ft); clearTimeout(this.ct); if (this.mq && this.mq.removeEventListener) this.mq.removeEventListener('change', this.onMq); }
+fallbackCopy(v){ try { const ta = document.createElement('textarea'); ta.value = v; ta.setAttribute('readonly', ''); ta.style.position = 'absolute'; ta.style.left = '-9999px'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); } catch (e) {} }
 renderVals() {
 const PALS = {
 'Signal': { bg: '#0A0A0A', surf: '#141414', surf2: '#222222', line: '#262626', line2: '#404040', muted: '#A3A3A3', text2: '#D4D4D4', text: '#FAFAFA', term: '#0E0E0E', chip: '#2E2E2E', key: '#F5F5F5', keyshadow: '#BDBDBD', termtext: '#EDEDED', keytext: '#0A0A0A', a1: '#C6FF3D', a2: '#FF5C39', a3: '#3D7BFF', a4: '#B07CFF' },
@@ -254,6 +279,16 @@ const cl = (x) => Math.max(0, Math.min(1, x));
 const sm = (a, b) => { if (rd) return p >= (a + b) / 2 ? 1 : 0; const t = cl((p - a) / (b - a)); return t * t * (3 - 2 * t); };
 const t1 = sm(0.08, 0.45), t2 = sm(0.22, 0.45), t3 = sm(0.66, 0.9), h = sm(0.10, 0.22);
 const scrO = sm(0.8, 0.95), pipO = sm(0.9, 0.98);
+const QT = this.QT3 || (this.QT3 = { mon: '-109,-993,1174,-904,1146,-188,-63,98,-108,-992,1174,-903,1146,-181,-63,97,-108,-991,1174,-902,1146,-185,-62,98,-108,-991,1174,-902,1146,-183,-62,98,-107,-990,1175,-901,1146,-184,-62,99,-107,-989,1175,-900,1146,-182,-62,99,-106,-988,1175,-899,1146,-181,-61,99,-106,-987,1175,-898,1146,-179,-61,99,-105,-986,1175,-896,1146,-178,-61,99,-104,-985,1175,-895,1146,-177,-60,100,-104,-984,1175,-893,1146,-178,-60,100,-103,-982,1175,-892,1146,-178,-59,101,-102,-981,1176,-890,1146,-177,-59,101,-101,-979,1176,-888,1146,-177,-58,102,-100,-978,1176,-886,1146,-175,-58,103,-99,-976,1176,-884,1146,-173,-57,103,-98,-974,1176,-881,1146,-171,-57,104,-97,-972,1177,-879,1146,-170,-56,105,-96,-969,1177,-876,1147,-169,-55,106,-94,-966,1177,-873,1147,-167,-54,107,-93,-964,1178,-869,1147,-166,-53,108,-91,-961,1178,-866,1147,-164,-52,109,-89,-957,1178,-862,1146,-161,-51,110,-87,-954,1178,-858,1146,-157,-50,111,-85,-950,1178,-853,1146,-155,-48,113,-83,-945,1178,-848,1146,-152,-47,114,-81,-940,1178,-843,1146,-148,-45,115,-78,-935,1178,-837,1145,-146,-44,117,-76,-930,1178,-832,1145,-144,-42,120,-73,-924,1178,-826,1145,-139,-40,121,-71,-918,1178,-819,1144,-136,-38,124,-68,-912,1178,-812,1144,-131,-36,126,-65,-905,1177,-805,1143,-126,-33,128,-62,-898,1177,-798,1143,-121,-31,130,-59,-891,1176,-790,1142,-116,-29,133,-56,-883,1176,-782,1141,-111,-26,136,-53,-875,1175,-774,1141,-106,-23,139,-50,-866,1175,-765,1140,-100,-21,142,-46,-857,1174,-756,1140,-94,-18,145,-43,-848,1174,-747,1139,-87,-15,149,-39,-839,1173,-737,1138,-80,-12,152,-36,-829,1172,-728,1137,-73,-9,156,-33,-818,1171,-717,1137,-66,-6,160,-29,-808,1171,-707,1136,-59,-3,164,-26,-797,1170,-696,1135,-51,1,168,-21,-787,1169,-685,1134,-43,4,172,-17,-775,1168,-674,1133,-35,7,177,-13,-763,1167,-662,1132,-26,11,182,-10,-750,1165,-650,1131,-17,15,187,-7,-735,1163,-637,1130,-8,19,192,-5,-720,1160,-625,1128,1,23,198,-1,-706,1159,-612,1127,11,27,203,2,-691,1157,-599,1126,21,31,208,7,-678,1155,-586,1125,30,35,214,10,-664,1154,-572,1124,40,38,220,14,-649,1153,-559,1123,49,42,226,17,-634,1150,-545,1122,59,46,232,20,-618,1148,-531,1120,69,50,238,21,-600,1145,-518,1119,79,54,245,23,-582,1141,-504,1118,89,58,251,24,-563,1137,-490,1117,99,62,257,24,-543,1133,-476,1115,110,65,264,25,-524,1129,-462,1114,120,69,270,27,-508,1126,-449,1113,130,72,277,29,-492,1125,-435,1112,140,75,283,31,-477,1123,-422,1111,150,78,290,33,-463,1122,-409,1110,160,81,297,35,-448,1121,-397,1109,170,83,303,36,-433,1119,-384,1108,180,85,310,38,-419,1116,-371,1108,190,88,317,39,-404,1114,-359,1106,200,90,324,40,-390,1113,-346,1105,210,92,330,41,-375,1112,-334,1104,220,94,337,42,-361,1110,-322,1103,229,96,344,42,-345,1109,-310,1102,239,97,351,42,-330,1108,-298,1102,249,99,357,42,-315,1106,-287,1101,258,100,364,41,-300,1103,-275,1100,267,101,371,40,-286,1102,-264,1099,277,102,378,41,-273,1100,-253,1099,286,103,385,42,-260,1099,-243,1098,294,104,391,43,-248,1098,-232,1097,303,106,398,44,-238,1097,-222,1096,312,107,404,45,-226,1095,-212,1096,320,108,410,47,-216,1093,-202,1095,328,109,415,48,-206,1091,-192,1095,336,111,420,50,-197,1090,-183,1095,344,112,426,52,-188,1089,-173,1094,352,113,431,54,-180,1087,-164,1093,360,115,436,56,-172,1086,-156,1092,367,116,441,58,-164,1086,-147,1092,374,117,447,60,-156,1085,-139,1091,381,118,452,61,-149,1084,-131,1090,387,119,456,63,-142,1083,-124,1089,394,120,461,64,-134,1082,-116,1089,400,121,465,65,-128,1082,-109,1088,406,122,470,66,-121,1080,-102,1088,412,123,474,67,-115,1079,-96,1087,418,124,479,68,-108,1079,-89,1087,423,124,483,69,-102,1078,-83,1086,429,125,487,70,-96,1077,-77,1086,434,126,491,71,-90,1076,-71,1085,439,126,494,72,-84,1076,-65,1085,444,127,498,74,-78,1075,-60,1084,449,128,502,77,-73,1075,-54,1084,453,129,505,80,-68,1074,-49,1083,458,131,508,83,-63,1074,-44,1083,462,132,511,86,-59,1073,-39,1082,467,133,514,90,-54,1073,-34,1082,471,134,517,93,-50,1072,-29,1082,475,135,520,95,-46,1072,-25,1082,479,135,523,98,-42,1071,-20,1081,482,137,526,101,-38,1070,-16,1081,486,138,529,103,-34,1070,-12,1081,490,139,531,105,-31,1069,-8,1081,493,140,534,107,-27,1069,-4,1080,496,141,537,109,-24,1068,0,1080,500,142,539,111,-20,1067,4,1080,503,143,541,113,-17,1067,8,1080,506,144,544,116,-14,1067,11,1079,510,145,546,118,-11,1066,15,1079,513,145,548,120,-8,1066,18,1079,515,147,550,122,-5,1066,21,1079,518,147,552,124,-2,1066,24,1078,521,148,554,126,1,1065,27,1078,524,149,556,127,4,1065,30,1078,526,150,558,129,7,1064,33,1078,529,151,560,131,10,1064,36,1078,531,151,562,132,13,1064,39,1078,534,152,564,134,16,1063,42,1078,536,153,565,136,19,1063,45,1078,538,153,567,137,22,1063,48,1078,540,154,568,138,24,1063,50,1077,542,155,569,139,26,1063,53,1077,544,155,571,140,28,1063,55,1077,545,156,572,141,30,1063,57,1077,547,157,573,142,32,1062,60,1077,548,157,575,143,34,1062,62,1076,550,158,576,145,36,1062,64,1076,551,158,577,145,38,1062,66,1076,553,159,578,147,40,1062,68,1076,554,159,579,147,41,1062,69,1076,556,160,580,148,43,1062,71,1076,557,160,581,149,44,1061,73,1076,558,161,582,150,46,1061,75,1076,559,161,583,151,47,1061,76,1076,560,161,583,152,49,1061,78,1076,562,162,584,153,50,1061,79,1076,562,162,585,154,51,1061,81,1076,563,162,586,155,53,1061,82,1076,564,162,586,155,54,1061,84,1076,565,163,587,156,55,1061,85,1076,566,163,588,156,56,1061,86,1076,567,163,588,157,57,1061,87,1076,568,164,589,157,58,1061,88,1076,569,164,589,158,59,1060,89,1076,569,164,590,158,59,1061,90,1076,570,164,591,158,60,1060,91,1076,570,165,591,158,61,1060,92,1076,571,165,592,158,61,1060,93,1076,572,165,592,159,62,1060,93,1076,572,166,592,159,63,1060,94,1076,573,166,593,160,64,1060,95,1075,573,166,593,161,64,1060,95,1075,574,166,593,161,65,1060,96,1075,574,166,594,161,65,1060,97,1075,575,166,594,161,66,1060,97,1075,575,166,594,161,66,1060,98,1076,576,167,594,160,67,1060,98,1075,576,167,595,161,67,1060,99,1076,576,167,595,161,68,1060,99,1076,577,167,595,162,68,1060,99,1076,577,167,595,163,68,1060,100,1075,577,167,596,163,68,1060,100,1076,577,167,596,163,69,1060,101,1075,578,167,596,163,69,1060,101,1076,578,167,596,164,69,1060,101,1075,578,167,596,163,70,1060,101,1075,578,168,597,164,70,1060,102,1075,579,168,597,163,70,1060,102,1075,579,168,597,163,70,1060,102,1075,579,168,597,163,70,1060,102,1075,579,168,597,163,70,1060,102,1075,579,168,597,164,70,1060,102,1075,579,168,597,164,71,1060,103,1075,579,168,597,166,70,1061,102,1074,577,167,593'.split(',').map(Number) });
+const NF = QT.mon.length / 8;
+const frameOf = (q) => { const c = (x) => Math.max(0, Math.min(1, x)); if (rd) return q < 0.3 ? 0 : NF - 1; if (q < 0.05) return 0; return Math.round(c((q - 0.05) / 0.45) * (NF - 1)); };
+this.frameOf = frameOf;
+const fr = (!fixed && typeof this.state.vf === 'number') ? Math.max(0, Math.min(NF - 1, this.state.vf)) : frameOf(p);
+const quadM = (tab, k, w, h, flat) => { const o = k * 8; let x0 = tab[o], y0 = tab[o + 1], x1 = tab[o + 2], y1 = tab[o + 3], x2 = tab[o + 4], y2 = tab[o + 5], x3 = tab[o + 6], y3 = tab[o + 7]; if (flat && flat.f > 0) { const f = flat.f, L = flat.cx - flat.w / 2, Rr = flat.cx + flat.w / 2, T = flat.cy - flat.h / 2, B = flat.cy + flat.h / 2, lp = (a, b) => a + (b - a) * f; x0 = lp(x0, L); y0 = lp(y0, T); x1 = lp(x1, Rr); y1 = lp(y1, T); x2 = lp(x2, Rr); y2 = lp(y2, B); x3 = lp(x3, L); y3 = lp(y3, B); } const dx1 = x1 - x2, dx2 = x3 - x2, dy1 = y1 - y2, dy2 = y3 - y2, sx = x0 - x1 + x2 - x3, sy = y0 - y1 + y2 - y3; const den = dx1 * dy2 - dx2 * dy1; if (Math.abs(den) < 1e-6) return 'scale(0)'; const g = (sx * dy2 - dx2 * sy) / den, hh = (dx1 * sy - sx * dy1) / den; const a = x1 - x0 + g * x1, b = x3 - x0 + hh * x3, d = y1 - y0 + g * y1, e = y3 - y0 + hh * y3; return 'matrix3d(' + [a / w, d / w, 0, g / w, b / h, e / h, 0, hh / h, 0, 0, 1, 0, x0, y0, 0, 1].map((v) => +v.toFixed(6)).join(',') + ')'; };
+const ez = sm(0.66, 0.9);
+const VS = 844 / 1080, FX = 0.28 + 0.045 * sm(0.2, 0.5), VX = Math.max(390 - 1920 * VS, Math.min(0, 195 - FX * 1920 * VS));
+const MCX = 617.1, MCY = 335.8, PZ = 1 + ez * 0.6;
+const PX = ez * (195 - (VX + MCX * VS)), PY = ez * (400 - MCY * VS);
 const R = {
 agents: { color: C.terra, label: 'AI & agents', line: 'Made AI chat the primary interface at Freshpaint, with agents that act on insights: 40% adoption in one quarter.', hi: ['Freshpaint', 'Valley AI', 'Software engineer'], url: 'ashlyn.app/?for=ai', caseId: 'freshpaint', proof: ['40%'],
  caption: 'I’m Ashlyn. I take AI from demo to daily habit: 40% adoption in one quarter at Freshpaint.',
@@ -267,17 +302,17 @@ martech: { color: C.mint, label: 'Martech & lifecycle', line: 'Built the tools m
  caption: 'I’m Ashlyn. I build products marketers depend on, from messaging to data and attribution.',
  kicker: 'If your customers are marketers', head: 'I build the messaging, data and attribution tools marketers come to depend on.', need: 'Your customers are marketers, and they expect tools that just work.', case: 'Turning a new channel into a growth driver',
  pts: [ { n: '12B', what: 'messages a day on the OneSignal platform, where I shipped Email onboarding and deliverability.', where: 'OneSignal' }, { n: '6x', what: 'Email revenue within a year, 4x in the first six months.', where: 'OneSignal' }, { n: '40%', what: 'of customers adopted AI chat on Freshpaint’s marketing data platform in one quarter.', where: 'Freshpaint' } ] },
-regulated: { color: C.rose, label: 'Regulated', line: 'Healthcare, fintech and energy: shipping fast where compliance is strict.', hi: ['Freshpaint', 'Gig Wage', 'Forsyth Barr', 'Flux Federation', 'Accreditron'], url: 'ashlyn.app/?for=regulated', caseId: 'freshpaint', proof: ['40%', '26x', '2→15'],
+regulated: { color: C.rose, label: 'Regulated', line: 'Healthcare, fintech and energy: shipping fast where compliance is strict.', hi: ['Freshpaint', 'Gig Wage', 'Forsyth Barr', 'Flux Federation', 'Traject'], url: 'ashlyn.app/?for=regulated', caseId: 'freshpaint', proof: ['40%', '26x', '2→15'],
  caption: 'I’m Ashlyn. I ship fast where trust and compliance matter, across healthcare, fintech and energy.',
  kicker: 'If you work under strict rules', head: 'I move fast where trust and compliance matter.', need: 'You need to move fast without breaking trust or compliance.', case: 'Making chat the product',
  pts: [ { n: 'HIPAA', what: 'AI for healthcare marketers at Freshpaint, with 40% adoption in one quarter.', where: 'Freshpaint · healthcare' }, { n: '26x', what: 'revenue in payroll fintech at Gig Wage, and Forsyth Barr’s first consumer investing app.', where: 'Gig Wage · Forsyth Barr · fintech' }, { n: 'Energy', what: 'Owned the consumer experience for energy retailers on Flux, including Powershop’s buy-in-packs model.', where: 'Flux Federation · energy' } ] },
-zero: { color: C.sage, label: '0→1', line: 'Founded Accreditron and took it from first interviews to acquisition; launched Forsyth Barr’s first consumer product.', hi: ['Accreditron', 'Forsyth Barr', 'Valley AI', 'Software engineer'], url: 'ashlyn.app/?for=0to1', caseId: 'accreditron', proof: ['Exit', '2→15'],
+zero: { color: C.sage, label: '0→1', line: 'Founded Traject and took Accreditron from first interviews to acquisition; launched Forsyth Barr’s first consumer product.', hi: ['Traject', 'Forsyth Barr', 'Valley AI', 'Software engineer'], url: 'ashlyn.app/?for=0to1', caseId: 'accreditron', proof: ['Exit', '2→15'],
  caption: 'I’m Ashlyn. I founded a company and sold it, and I still build new products from zero.',
  kicker: 'If you’re starting something new', head: 'I’ve been the founder, so I know what a first version has to prove.', need: 'You need a blank page turned into a first version that proves something.', case: 'From first interview to acquisition',
- pts: [ { n: 'Exit', what: 'Founded Accreditron, grew it to 15 people and recurring revenue, then sold it.', where: 'Accreditron' }, { n: '2→15', what: 'Launched Forsyth Barr’s first consumer product and built the team in nine months.', where: 'Forsyth Barr' }, { n: '2', what: 'side products live today, built and shipped myself: Nowthen and When Can I Quit My Job.', where: 'The lab' } ] }
+ pts: [ { n: 'Exit', what: 'Founded Traject, grew it to 15 people, and sold its product, Accreditron, to Bamboo Creative.', where: 'Traject' }, { n: '2→15', what: 'Launched Forsyth Barr’s first consumer product and built the team in nine months.', where: 'Forsyth Barr' }, { n: '2', what: 'side products live today, built and shipped myself: Nowthen and When Can I Quit My Job.', where: 'The lab' } ] }
 };
 const sel = this.state.role ? R[this.state.role] : null;
-const CASEOF = { 'Freshpaint': 'freshpaint', 'OneSignal': 'onesignal', 'Accreditron': 'accreditron' };
+const CASEOF = { 'Freshpaint': 'freshpaint', 'OneSignal': 'onesignal', 'Traject': 'accreditron' };
 const openCase = (id) => this.setState({ caseId: id, menu: false });
 const base = [
 { c: C.terra, name: 'Valley AI', role: 'Founder · 2026–now', desc: 'Product and AI transformation; stood up an AI factory for Navable.' },
@@ -286,24 +321,28 @@ const base = [
 { c: C.rose, name: 'Gig Wage', role: 'Senior PM · 2021–22', desc: '26x revenue through experimentation; a launch that doubled the user base.' },
 { c: C.terra, name: 'Flux Federation', role: 'Group PM · 2020–21', desc: 'Led a four-team enterprise portfolio and the company’s most successful client project.' },
 { c: C.ochre, name: 'Forsyth Barr', role: 'Head of Product · 2019–20', desc: 'Launched their first consumer product; grew the team from 2 to 15+ in nine months.' },
-{ c: C.sage, name: 'Accreditron', role: 'Founding CEO · 2016–20', desc: 'Founded and built to recurring revenue and a team of 15, then acquired.' },
+{ c: C.sage, name: 'Traject', role: 'Founder & CEO · 2016–20', desc: 'Product and research studio: MBIE’s first agile contract, Immigration New Zealand’s first usability research, and Accreditron, acquired by Bamboo Creative.' },
 { c: C.ochre, name: 'Software engineer', role: 'Full-stack engineer · pre-2016', desc: 'Three years writing production code, full stack, mostly JavaScript, before founding Accreditron.' }
 ];
 return {
+emCls: this.state.emCopied ? 'done' : '', emTip: this.state.emCopied ? 'Copied to clipboard ✓' : 'Click to copy', emIcon: this.state.emCopied ? '✓' : '⧉', emLive: this.state.emCopied ? 'Email address copied to clipboard' : '',
+copyEmail: () => { const v = 'hey@ashlyn.app'; const done = () => { this.setState({ emCopied: true }); clearTimeout(this.et); this.et = setTimeout(() => this.setState({ emCopied: false }), 1800); }; try { navigator.clipboard.writeText(v).then(done, () => { this.fallbackCopy(v); done(); }); } catch (e) { this.fallbackCopy(v); done(); } },
 t: t, accent: accent, glow: glow, sage: C.sage, ochre: C.ochre, sageGlow: C.sage + '80', ochreGlow: C.ochre + '80', terraGlow: accent + '80', showSlot: true,
-onScroll: (e) => { const v = Math.min(1, e.currentTarget.scrollTop / 1556); if (Math.abs(v - this.state.p) > 0.002) this.setState({ p: v }); },
+onScroll: (e) => { const v = Math.min(1, e.currentTarget.scrollTop / 1556); if (Math.abs(v - this.state.p) > 0.002) this.setState({ p: v }); if (this.seekVid) this.seekVid(v); },
 vidOn: !rd, vidOff: rd, hiOn: !rd && !!this.state.hi,
 sayHi: () => { if (rd) return; this.setState({ hi: false }); clearTimeout(this.hit); this.hit = setTimeout(() => this.setState({ hi: true }), 30); },
 hiEnd: () => this.setState({ hi: false }),
 heroO: 1 - h, heroT: rd ? 'none' : 'translateY(' + (-40 * h) + 'px)',
-aT: rd ? 'none' : 'translateY(' + (t1 * 560) + 'px) scale(' + (1 + 0.1 * t1) + ')',
-aO: 1 - sm(0.28, 0.45),
-bT: 'translate(' + (-7 * t3) + 'px, ' + (163.5 * t3 - (rd ? 0 : 480 * (1 - t2))) + 'px) scale(' + (1 + 0.6 * t3) + ')',
-bO: t2, bF: rd ? 'none' : 'blur(' + ((1 - t2) * 10).toFixed(2) + 'px)',
+uid: this.uid || (this.uid = 'm' + Math.random().toString(36).slice(2, 9)),
+vidF: 'brightness(' + (0.62 + 0.3 * sm(0.2, 0.5)).toFixed(3) + ')',
+stillO: p >= 0.5 ? 1 : 0,
+dimO: sm(0.74, 0.9),
+monM: quadM(QT.mon, fr, 1440, 804, { f: sm(0.6, 0.88), cx: 617.1, cy: 335.8, w: 900.8, h: 900.8 * 804 / 1440 }),
+camT: 'translate(' + (VX + PX).toFixed(1) + 'px, ' + PY.toFixed(1) + 'px) scale(' + VS.toFixed(5) + ') translate(' + MCX + 'px, ' + MCY + 'px) scale(' + PZ.toFixed(4) + ') translate(' + (-MCX) + 'px, ' + (-MCY) + 'px)',
 scrO: scrO, scrPE: scrO > 0.5 ? 'auto' : 'none', pipO: pipO, progO: 1 - pipO, pipPE: pipO > 0.5 ? 'auto' : 'none',
 heroPE: h < 0.5 ? 'auto' : 'none', hasQuotes: false, pillOn: this.props.callout !== 'Off',
 pill: (() => { const sc = (id) => (e) => { const root = e.currentTarget.closest('[data-desk]'); if (!root) return; const el = root.querySelector('.scr'); const target = root.querySelector('[data-sec="' + id + '"]'); if (el && target) el.scrollTo({ top: target.offsetTop, behavior: this.state.reduce ? 'auto' : 'smooth' }); };
-const P = { Now: { text: 'Now: building AI factories with product teams at Valley AI', cta: 'See work', go: sc('work') }, Proof: { text: '40% of customers adopted my AI chat in its first quarter', cta: 'How', go: () => openCase('freshpaint') }, Case: { text: 'New case study: Making chat the product', cta: 'Read', go: () => openCase('freshpaint') }, Lab: { text: 'Today’s French word was posted by a pipeline I built', cta: 'The lab', go: sc('lab') } };
+const P = { Now: { text: 'Now: building AI factories with product teams at Valley AI', cta: 'See work', go: sc('work') }, Proof: { text: '40% of customers adopted my AI chat in its first quarter', cta: 'How', go: () => openCase('freshpaint') }, Case: { text: 'New case study: From a feature request to a product strategy', cta: 'Read', go: () => openCase('freshpaint') }, Lab: { text: 'Today’s French word was posted by a pipeline I built', cta: 'The lab', go: sc('lab') } };
 return P[this.props.callout] || P.Now; })(),
 hlOrig: this.props.headline !== 'Specific', hlSpec: this.props.headline === 'Specific', palName: this.props.palette || 'Signal',
 howI: [ { k: 'IC or manager', h: 'I flex to the role', d: 'Hands-on Principal PM, or Group PM leading a team of PMs.' }, { k: 'Small startups', h: 'I fill the gaps', d: 'Two YC-backed companies and a founder seat. I pick up whatever moves the product forward.' }, { k: 'With engineering', h: 'I build alongside', d: 'A former engineer, I prototype with AI tools and ship with the team, not just hand over specs.' } ],
@@ -314,7 +353,7 @@ copyLabel: this.state.copied ? 'Copied ✓' : 'Copy link',
 copyLink: () => { try { navigator.clipboard.writeText('https://' + sel.url); } catch (e) {} this.setState({ copied: true }); clearTimeout(this.ct); this.ct = setTimeout(() => this.setState({ copied: false }), 1600); },
 openSelCase: () => { if (sel) openCase(sel.caseId); },
 caseOn: !!this.state.caseId, caseId: this.state.caseId || 'freshpaint', closeCase: () => this.setState({ caseId: null }),
-caseTabs: [['freshpaint', 'Freshpaint', C.terra], ['onesignal', 'OneSignal', C.ochre], ['accreditron', 'Accreditron', C.sage]].map((x) => { const on = this.state.caseId === x[0]; return { label: x[1], cur: on ? 'page' : 'false', under: on ? x[2] : 'transparent', fg: on ? t.text : t.muted, pick: () => this.setState({ caseId: x[0] }) }; }),
+caseTabs: [['valleyai', 'Valley AI', C.terra], ['freshpaint', 'Freshpaint', C.terra], ['onesignal', 'OneSignal', C.ochre], ['accreditron', 'Accreditron', C.sage], ['frenchvocab', 'French vocab', C.terra]].map((x) => { const on = this.state.caseId === x[0]; return { label: x[1], cur: on ? 'page' : 'false', under: on ? x[2] : 'transparent', fg: on ? t.text : t.muted, pick: () => this.setState({ caseId: x[0] }) }; }),
 menuOn: !!this.state.menu, menuExp: this.state.menu ? 'true' : 'false', toggleMenu: () => this.setState({ menu: !this.state.menu }),
 nav: (() => { const go = (id) => (e) => { const root = e.currentTarget.closest('[data-desk]'); this.setState({ menu: false }); if (!root) return; const sc = root.querySelector('.scr'); if (!sc) return; const el = id ? root.querySelector('[data-sec="' + id + '"]') : null; sc.scrollTo({ top: el ? el.offsetTop : 0, behavior: this.state.reduce ? 'auto' : 'smooth' }); }; return { fit: (e) => { const root = e.currentTarget.closest('[data-desk]'); const sc = root && root.querySelector('.scr'); if (sc) sc.scrollTo({ top: 1556, behavior: this.state.reduce ? 'auto' : 'smooth' }); }, top: go(null), work: go('work'), lab: go('lab'), about: go('about'), contact: go('contact') }; })(),
 quotes: [ { text: 'Add a line from a former manager: what changed because Ashlyn was there.', who: 'Name · Role, Company', color: C.terra }, { text: 'Add a line from an engineer or designer: what it was like to build with her.', who: 'Name · Role, Company', color: C.ochre }, { text: 'Add a line from a customer or founder you advised.', who: 'Name · Role, Company', color: C.sage } ],
@@ -328,22 +367,23 @@ proofs: ((ps) => { if (!sel) return ps; const on = ps.filter((x) => sel.proof.in
 { n: '6x', what: 'Email revenue in a year, 4x in the first six months', where: 'OneSignal', color: C.ochre },
 { n: '26x', what: 'revenue growth through product experimentation', where: 'Gig Wage', color: C.sage },
 { n: '2→15', what: 'product and engineering team built in nine months', where: 'Forsyth Barr', color: C.rose },
-{ n: 'Exit', what: 'founded, grew to 15 people, acquired', where: 'Accreditron', color: t.text }
+{ n: 'Exit', what: 'founded, grew to 15 people, acquired', where: 'Traject', color: t.text }
 ]),
 cases: [
-{ open: (e) => { e.preventDefault(); openCase('freshpaint'); }, where: 'Freshpaint · AI Products', title: 'Making chat the product', color: C.terra, context: 'Hundreds of hours with healthcare marketers surfaced the same privacy, measurement and performance problems.', did: 'Led the shift to AI chat as the main interface: an AI that analyzes marketing data, recommends, and runs agents to act on it.', result: '40% customer adoption in one quarter, and millions in retained accounts.' },
+{ open: (e) => { e.preventDefault(); openCase('freshpaint'); }, where: 'Freshpaint · AI Products', title: 'From a feature request to a product strategy', color: C.terra, context: 'Customers asked for session replay; the real gap was everything between the ad click and the booking.', did: 'Reframed it into CRO built for healthcare, led by AI, and put it in every tier.', result: '20 customers asked for early access; 45 were using it within two weeks.' },
 { open: (e) => { e.preventDefault(); openCase('onesignal'); }, where: 'OneSignal · Email', title: 'Turning a new channel into a growth driver', color: C.ochre, context: 'Email was an emerging product on a platform sending 12B messages a day, mostly push.', did: 'Set priorities across four engineering teams and launched onboarding, deliverability and platform capabilities.', result: '4x revenue in six months, 6x within a year.' },
-{ open: (e) => { e.preventDefault(); openCase('accreditron'); }, where: 'Accreditron · Founder', title: 'From first interview to acquisition', color: C.sage, context: 'GovTech and social-sector organizations with complex, many-stakeholder needs.', did: 'Ran hundreds of customer interviews, built a team of up to 15, and won government, enterprise and nonprofit contracts.', result: 'Recurring revenue, then an acquisition.' }
+{ open: (e) => { e.preventDefault(); openCase('accreditron'); }, where: 'Traject · Founder & CEO', title: 'From first interview to acquisition', color: C.sage, context: 'A product and research studio for government and the social sector; providers re-supplied 50–80% of the same information for every audit.', did: 'Won MBIE’s first agile contract, ran Immigration New Zealand’s first usability research, and built Accreditron.', result: 'Accreditron was acquired by Bamboo Creative.' },
 ],
 lab: [
 { kind: 'App', name: 'Nowthen', line: 'A health habit tracker for routines, protocols and wellbeing data.', link: 'nowthenapp.com', href: 'https://nowthenapp.com', color: C.terra },
 { kind: 'Calculator', name: 'When Can I Quit My Job', line: 'A financial-independence calculator that makes retirement math approachable.', link: 'whencaniquitmyjob.com', href: 'https://whencaniquitmyjob.com', color: C.terra },
-{ kind: 'AI pipeline', name: 'French vocab, daily', line: 'Writes, renders and posts a French vocab video to TikTok every day, on its own.', link: 'TikTok', href: '#', color: C.terra },
+{ kind: 'AI pipeline', name: 'French vocab, daily', line: 'Writes, renders and posts a French vocab video to TikTok every day, on its own.', link: 'Case study →', href: 'https://www.tiktok.com/@french.vocab', caseId: 'frenchvocab', color: C.terra },
 { kind: 'App', name: 'Minimum Viable Ceremonies', line: 'An app for designing better team rituals, built around a deck of ceremony cards.', link: 'minimal.cards', href: 'https://minimal.cards', color: C.sage },
-{ kind: 'Writing', name: 'Product Handbooks', line: 'Wrote shared playbooks for building good digital products.', link: 'Handbooks', href: '#', color: C.sage },
+{ kind: 'Resource', name: 'Design Research, a six-minute guide', line: 'Traject’s conference guide to interviews, workshops and usability testing, from my time as CEO.', link: 'Download PDF ↓', href: '/_blob/12fa12c45ff4270d6ec6861629340f9a', color: C.terra },
+{ kind: 'Writing', name: 'Product Development Handbook', line: 'v1 is the pre-AI edition, for teams of specialists. v2, on how the roles merge with AI, is coming soon.', link: 'Read v1', href: 'https://product-handbook.ashlyn.app/', color: C.sage },
 { kind: 'Mentoring', name: 'COLAB Cohorts', line: 'Mentored 100+ product managers through cohort-based training, with a 9+ NPS.', link: 'colabcohorts.com', href: 'https://colabcohorts.com', color: C.sage },
-{ kind: 'Editing', name: 'Aligned', line: 'Reviewed and edited “Aligned: Stakeholder Management for Product Leaders”; named in the thanks.', link: 'Book', href: '#', color: C.rose }
-],
+{ kind: 'Editing', name: 'Aligned', line: 'Reviewed and edited “Aligned: Stakeholder Management for Product Leaders”; named in the thanks.', link: 'Book', href: 'https://www.alignedthebook.com/', color: C.rose }
+].map((x) => Object.assign({ go: x.caseId ? (e) => { e.preventDefault(); openCase(x.caseId); } : null }, x)),
 keys: [
 { label: 'Strategy', line: 'Find the problem worth solving and the bet worth making.', glow: C.terra + '80' },
 { label: 'Commercial', line: 'Tie every roadmap to how the business wins.', glow: C.ochre + '80' },

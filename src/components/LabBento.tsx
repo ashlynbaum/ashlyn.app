@@ -20,7 +20,7 @@ const order = [
 const layout: Record<(typeof order)[number], { span: number; frame: number; tone: string }> = {
   "Product Development Handbook": { span: 7, frame: 440, tone: "plain" },
   "French vocab, daily": { span: 5, frame: 440, tone: "lime" },
-  Nowthen: { span: 5, frame: 400, tone: "coral" },
+  Nowthen: { span: 5, frame: 400, tone: "violet" },
   "When Can I Quit My Job": { span: 7, frame: 400, tone: "plain" },
   "Design Research, a six-minute guide": { span: 3, frame: 300, tone: "raised" },
   "Minimum Viable Ceremonies": { span: 3, frame: 300, tone: "blue" },
@@ -38,10 +38,10 @@ function canTilt() {
   );
 }
 
-function Visual({ item, deckApart }: { item: LabItem; deckApart: boolean }) {
+function Visual({ item, deckApart, bookOpen }: { item: LabItem; deckApart: boolean; bookOpen: boolean }) {
   if (item.name === "Product Development Handbook") {
     return (
-      <span className="lab-books">
+      <span className={bookOpen ? "lab-books is-open" : "lab-books"}>
         <span className="lab-book lab-book-v1">
           <span>Product Development Handbook</span>
           <span className="lab-book-ed">v1 · pre-AI</span>
@@ -58,6 +58,26 @@ function Visual({ item, deckApart }: { item: LabItem; deckApart: boolean }) {
       <span className="lab-stat">
         <span className="lab-stat-n">100+</span>
         <span className="lab-stat-l">PMs mentored · 9+ NPS</span>
+      </span>
+    );
+  }
+  if (item.name === "Nowthen" && "images" in item && item.images) {
+    return (
+      <span className="lab-phones">
+        {item.images.map((src, index) => (
+          <span
+            className={index === 1 ? "lab-phone lab-phone-mid" : "lab-phone lab-phone-side"}
+            key={src}
+            style={{ transform: index === 0 ? "translateY(10px) rotate(-5deg)" : index === 2 ? "translateY(10px) rotate(5deg)" : undefined }}
+          >
+            <span className="lab-phone-glass">
+              <img
+                src={src}
+                alt={index === 0 ? "Nowthen claim screen" : index === 1 ? "Nowthen Today screen" : "Nowthen mosaic screen"}
+              />
+            </span>
+          </span>
+        ))}
       </span>
     );
   }
@@ -91,14 +111,16 @@ function Visual({ item, deckApart }: { item: LabItem; deckApart: boolean }) {
     const wide = item.name === "French vocab, daily";
     return (
       <span className={wide ? "lab-phone lab-phone-lg" : "lab-phone lab-phone-sm"} style={{ transform: `rotate(${wide ? 3 : -4}deg)` }}>
-        <img
-          src={item.image}
-          alt={
-            wide
-              ? "A French vocab video on TikTok: a macaron with the caption un macaron, a macaron"
-              : "Nowthen Today screen: 5 down, 5 to go, with today’s tile and the next step"
-          }
-        />
+        <span className="lab-phone-glass">
+          <img
+            src={item.image}
+            alt={
+              wide
+                ? "A French vocab video on TikTok: a macaron with the caption un macaron, a macaron"
+                : "Nowthen Today screen: 5 down, 5 to go, with today’s tile and the next step"
+            }
+          />
+        </span>
       </span>
     );
   }
@@ -120,18 +142,29 @@ function Visual({ item, deckApart }: { item: LabItem; deckApart: boolean }) {
   );
 }
 
-function LabTile({ item }: { item: LabItem }) {
+function LabTile({
+  item,
+  hot,
+  dimmed,
+  onHot,
+}: {
+  item: LabItem;
+  hot: boolean;
+  dimmed: boolean;
+  onHot: (name: string | null) => void;
+}) {
   const place = layout[item.name as (typeof order)[number]];
   const tileRef = useRef<HTMLElement>(null);
   const deckTimer = useRef<number | null>(null);
   const [deckApart, setDeckApart] = useState(false);
+  const [bookOpen, setBookOpen] = useState(false);
   const isDeck = item.name === "Minimum Viable Ceremonies";
+  const isBooks = item.name === "Product Development Handbook";
   const [motion, api] = useSpring(() => ({
     rx: 0,
     ry: 0,
     s: 1,
-    grow: 1,
-    lift: 0,
+    shrink: 1,
     config: spring,
   }));
   const caseHref = "caseId" in item && item.caseId ? `/work/${item.caseId}/` : item.href;
@@ -160,14 +193,26 @@ function LabTile({ item }: { item: LabItem }) {
     if (deckTimer.current) window.clearTimeout(deckTimer.current);
   }, []);
 
+  useEffect(() => {
+    if (!canTilt()) {
+      api.start({ rx: 0, ry: 0, s: 1, shrink: 1 });
+      return;
+    }
+    api.start({ shrink: dimmed ? 0.94 : 1 });
+  }, [api, dimmed]);
+
   const rest = () => {
-    api.start({ rx: 0, ry: 0, s: 1, grow: 1, lift: 0 });
+    api.start({ rx: 0, ry: 0, s: 1, shrink: 1 });
     clearDeck();
+    setBookOpen(false);
+    onHot(null);
   };
   const highlight = () => {
+    onHot(item.name);
     playDeck();
+    if (isBooks && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) setBookOpen(true);
     if (!canTilt()) return;
-    api.start({ grow: 1.045, lift: -6 });
+    api.start({ s: 1.08, shrink: 1 });
   };
 
   const onPointerMove = (event: PointerEvent<HTMLElement>) => {
@@ -178,9 +223,8 @@ function LabTile({ item }: { item: LabItem }) {
     api.start({
       rx: Math.max(-9, Math.min(9, -py * 18)),
       ry: Math.max(-11, Math.min(11, px * 22)),
-      s: 1.1,
-      grow: 1.045,
-      lift: -6,
+      s: 1.08,
+      shrink: 1,
     });
   };
 
@@ -190,7 +234,7 @@ function LabTile({ item }: { item: LabItem }) {
         className={`lab-frame lab-frame-${place.tone}`}
         style={{
           height: place.frame,
-          transform: to([motion.grow, motion.lift], (grow, lift) => `translateY(${lift}px) scale(${grow})`),
+          transform: to([motion.shrink], (shrink) => `scale(${shrink})`),
         }}
       >
         <animated.div
@@ -201,7 +245,7 @@ function LabTile({ item }: { item: LabItem }) {
             ),
           }}
         >
-          <Visual item={item} deckApart={deckApart} />
+          <Visual item={item} deckApart={deckApart} bookOpen={bookOpen} />
         </animated.div>
       </animated.span>
       <span className="lab-caption">
@@ -223,16 +267,18 @@ function LabTile({ item }: { item: LabItem }) {
     onBlur: rest,
   };
 
+  const tileClass = hot ? "lab-tile is-hot" : "lab-tile";
+
   if (caseHref === "#") {
     return (
-      <div className="lab-tile" style={style} ref={tileRef as RefObject<HTMLDivElement>} {...hoverProps}>
+      <div className={tileClass} style={style} ref={tileRef as RefObject<HTMLDivElement>} {...hoverProps}>
         {body}
       </div>
     );
   }
   return (
     <a
-      className="lab-tile lab-tile-link"
+      className={`${tileClass} lab-tile-link`}
       style={style}
       ref={tileRef as RefObject<HTMLAnchorElement>}
       href={caseHref}
@@ -246,6 +292,7 @@ function LabTile({ item }: { item: LabItem }) {
 }
 
 export function LabBento() {
+  const [hot, setHot] = useState<string | null>(null);
   const items = order.map((name) => {
     const item = site.lab.find((entry) => entry.name === name);
     if (!item) throw new Error(`Missing lab item: ${name}`);
@@ -253,9 +300,15 @@ export function LabBento() {
   });
 
   return (
-    <div className="lab-bento">
+    <div className={hot ? "lab-bento is-hovering" : "lab-bento"}>
       {items.map((item) => (
-        <LabTile item={item} key={item.name} />
+        <LabTile
+          item={item}
+          key={item.name}
+          hot={hot === item.name}
+          dimmed={Boolean(hot && hot !== item.name)}
+          onHot={setHot}
+        />
       ))}
     </div>
   );

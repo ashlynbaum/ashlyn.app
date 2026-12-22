@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { caseIds, site, type CaseStudy } from "@/lib/site";
+import { FactoryBoard } from "@/components/FactoryBoard";
+import { caseTabIds, site, type CaseStudy } from "@/lib/site";
 
-const caseTabs = caseIds.map((tabId) => {
+const caseTabs = caseTabIds.map((tabId) => {
   const study = site.caseStudies[tabId as keyof typeof site.caseStudies];
   return {
     id: tabId,
@@ -33,7 +34,9 @@ function PhoneFrame({
         transform: `translateY(${y ?? "0px"}) rotate(${rot ?? "0deg"})`,
       }}
     >
-      <img src={img} alt={alt} width={756} height={1638} decoding="async" style={bg ? { background: bg } : undefined} />
+      <span className="phone-glass" style={bg ? { background: bg } : undefined}>
+        <img src={img} alt={alt} width={756} height={1638} decoding="async" />
+      </span>
     </figure>
   );
 }
@@ -91,7 +94,7 @@ export function CaseArticle({ id, study }: { id: string; study: CaseStudy }) {
           {study.heroPhones?.length ? (
             <div className="case-phones" style={{ background: `${study.color}22` }}>
               {study.heroPhones.map((phone) => (
-                <PhoneFrame key={phone.img} {...phone} width={study.heroPhones!.length > 1 ? 220 : 240} />
+                <PhoneFrame key={phone.img} {...phone} width={214} />
               ))}
             </div>
           ) : study.heroImg ? (
@@ -112,6 +115,10 @@ export function CaseArticle({ id, study }: { id: string; study: CaseStudy }) {
             />
           ) : study.heroSlot ? (
             <div className="case-slot">{study.heroSlot}</div>
+          ) : id === "valleyai" ? (
+            <div className="case-factory">
+              <FactoryBoard />
+            </div>
           ) : null}
           {study.img2 ? (
             <figure className="case-second">
@@ -200,7 +207,7 @@ export function CaseArticle({ id, study }: { id: string; study: CaseStudy }) {
           {study.pipe?.length ? (
             <section className="case-results">
               <h2>
-                {nextSection()} {site.ui.pipelineTitle}
+                {nextSection()} {study.pipeTitle ?? site.ui.pipelineTitle}
               </h2>
               {study.pipeLine ? <p className="screens-line">{study.pipeLine}</p> : null}
               <div className="pipe-grid">
@@ -229,7 +236,7 @@ export function CaseArticle({ id, study }: { id: string; study: CaseStudy }) {
           {study.evals?.length ? (
             <section className="case-results">
               <h2>
-                {nextSection()} {site.ui.evalsTitle}
+                {nextSection()} {study.evalTitle ?? site.ui.evalsTitle}
               </h2>
               {study.evalLine ? <p className="screens-line">{study.evalLine}</p> : null}
               <table className="eval-table">
@@ -257,7 +264,7 @@ export function CaseArticle({ id, study }: { id: string; study: CaseStudy }) {
           {study.calls?.length ? (
             <section className="case-results">
               <h2>
-                {nextSection()} {site.ui.calls}
+                {nextSection()} {study.callsTitle ?? site.ui.calls}
               </h2>
               <div className="result-grid">
                 {study.calls.map((call) => (

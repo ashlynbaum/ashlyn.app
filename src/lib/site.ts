@@ -88,6 +88,10 @@ export type CaseStudy = {
   liveHref?: string;
   liveLabel?: string;
   artifacts: { slot: string; cap: string }[];
+  labOnly?: boolean;
+  pipeTitle?: string;
+  evalTitle?: string;
+  callsTitle?: string;
 };
 
 export type Site = typeof siteJson;
@@ -97,6 +101,11 @@ export const site = siteJson as Site;
 export const fitRoleIds = Object.keys(site.fitRoles) as FitRoleId[];
 
 export const caseIds = Object.keys(site.caseStudies);
+
+export const caseTabIds = caseIds.filter((id) => {
+  const study = site.caseStudies[id as keyof typeof site.caseStudies] as { labOnly?: boolean };
+  return !study.labOnly;
+});
 
 export const forParam: Record<string, FitRoleId> = {
   ai: "agents",
