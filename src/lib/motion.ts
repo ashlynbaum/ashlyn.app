@@ -45,9 +45,25 @@ export function mobileMotion(progress: number, reduce: boolean, steps: string[])
   return {
     heroOpacity: 1 - hero,
     heroShift: reduce ? 0 : -40 * hero,
+    // Phone keeps the monitor dark; the native fit screen takes over after the push.
     workOpacity: 0,
     workInteractive: false,
     screenOpacity: screen,
+    pipOpacity: smoothstep(progress, 0.97, 1, reduce),
+    stepLabel: stepLabel(progress, steps),
+  };
+}
+
+/** Narrowed desktop and tablet keep the live fit section on the monitor. */
+export function tabletMotion(progress: number, reduce: boolean, steps: string[]): StageMotion {
+  const hero = smoothstep(progress, 0.1, 0.22, reduce);
+  const settled = smoothstep(progress, 0.72, 0.84, reduce);
+  return {
+    heroOpacity: 1 - hero,
+    heroShift: reduce ? 0 : -40 * hero,
+    workOpacity: 1,
+    workInteractive: settled > 0.5,
+    screenOpacity: 0,
     pipOpacity: smoothstep(progress, 0.97, 1, reduce),
     stepLabel: stepLabel(progress, steps),
   };

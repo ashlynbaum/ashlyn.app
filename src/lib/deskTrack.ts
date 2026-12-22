@@ -137,7 +137,8 @@ export function cameraLayout(
     transform: `translate(${(x + px).toFixed(2)}px, ${(y + py).toFixed(2)}px) scale(${scale.toFixed(5)}) translate(${MCX}px, ${MCY}px) scale(${pz.toFixed(4)}) translate(${-MCX}px, ${-MCY}px)`,
     mon: monitorMatrix(frame),
     lap: laptopMatrix(frame),
-    showLaptop: kind === "desktop",
+    // Laptop stays on for desktop and a narrowed landscape window; phone/portrait hide it.
+    showLaptop: kind === "desktop" || (width >= 768 && width > height),
   };
 }
 

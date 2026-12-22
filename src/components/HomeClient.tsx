@@ -20,7 +20,7 @@ import {
   stillOpacity,
   videoBrightness,
 } from "@/lib/deskTrack";
-import { desktopMotion, mobileMotion } from "@/lib/motion";
+import { desktopMotion, mobileMotion, tabletMotion } from "@/lib/motion";
 import { forParam, site, splitRole, type FitRoleId } from "@/lib/site";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -111,7 +111,6 @@ export function HomeClient() {
   const laptopRef = useRef<HTMLDivElement>(null);
   const camRef = useRef<HTMLDivElement>(null);
   const dimRef = useRef<HTMLDivElement>(null);
-  const shownFrame = useRef(0);
   const seeking = useRef(false);
   const wantTime = useRef(frameTime(0));
   const progressRef = useRef(0);
@@ -131,6 +130,7 @@ export function HomeClient() {
   const kind = stageKind(view.w, view.h);
   const scrollSpan = spanFor(kind);
   const narrow = kind !== "desktop";
+  const phone = kind === "phone";
 
   const applyMotion = useCallback(
     (progress: number) => {
@@ -139,21 +139,21 @@ export function HomeClient() {
       const height = window.innerHeight;
       const view = stageKind(width, height);
       const compactStage = view !== "desktop";
-      const m = compactStage
-        ? mobileMotion(progress, reduce, site.ui.steps)
-        : desktopMotion(progress, reduce, site.ui.steps);
+      const m = view === "desktop"
+        ? desktopMotion(progress, reduce, site.ui.steps)
+        : view === "tablet"
+          ? tabletMotion(progress, reduce, site.ui.steps)
+          : mobileMotion(progress, reduce, site.ui.steps);
 
       const video = videoRef.current;
       const frame = frameOf(progress, reduce);
       if (video && !reduce && video.readyState >= 1) {
         const time = frameTime(frame);
         if (Math.abs(video.currentTime - time) > 0.002) seekVideo(video, time, seeking, wantTime);
-        if (!video.seeking) {
-          shownFrame.current = Math.max(0, Math.min(185, Math.round(video.currentTime * 24 - 0.5)));
-        }
       }
-      const drawn = reduce ? frame : shownFrame.current;
-      const layout = cameraLayout(width, height, progress, drawn, reduce);
+      // Map overlays to the scroll frame immediately so they stay locked to the glass.
+      // Waiting for the video seeked event left the fit section and call drifting off-screen.
+      const layout = cameraLayout(width, height, progress, frame, reduce);
       if (camRef.current) camRef.current.style.transform = layout.transform;
       if (monitorRef.current) monitorRef.current.style.transform = layout.mon;
       if (laptopRef.current) {
@@ -194,10 +194,11 @@ export function HomeClient() {
       const workActive = m.workInteractive;
       const screenActive = m.screenOpacity > 0.5;
       const pipActive = m.pipOpacity > 0.5;
-      const avatarPaused = compactStage || reduce || progress >= 1;
+      const showLaptop = layout.showLaptop;
+      const avatarPaused = !showLaptop || reduce || progress >= 1;
 
       setStageFlags((prev) => {
-        const avatarShouldLoad = prev.avatarShouldLoad || (!compactStage && !reduce && progress > 0.04);
+        const avatarShouldLoad = prev.avatarShouldLoad || (showLaptop && !reduce && progress > 0.04);
         if (
           prev.heroActive === heroActive &&
           prev.workActive === workActive &&
@@ -228,7 +229,6 @@ export function HomeClient() {
     const video = videoRef.current;
     if (!video || reduce) return;
     const onSeeked = () => {
-      const frame = Math.round(video.currentTime * 24 - 0.5);
       if (Math.abs(video.currentTime - wantTime.current) > 0.002) {
         try {
           video.currentTime = wantTime.current;
@@ -238,7 +238,6 @@ export function HomeClient() {
         return;
       }
       seeking.current = false;
-      shownFrame.current = Math.max(0, Math.min(185, frame));
       applyMotion(progressRef.current);
     };
     video.addEventListener("seeked", onSeeked);
@@ -262,7 +261,7 @@ export function HomeClient() {
   }, [scrollSpan, applyMotion]);
 
   useEffect(() => {
-    if (mobile || reduce || stageFlags.avatarShouldLoad) return;
+    if (phone || reduce || stageFlags.avatarShouldLoad) return;
     const win = window as Window & {
       requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
       cancelIdleCallback?: (id: number) => void;
@@ -279,7 +278,7 @@ export function HomeClient() {
       1600,
     );
     return () => window.clearTimeout(timer);
-  }, [mobile, reduce, stageFlags.avatarShouldLoad]);
+  }, [phone, reduce, stageFlags.avatarShouldLoad]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -488,7 +487,7 @@ export function HomeClient() {
               style={{
                 width: LAPTOP_W,
                 height: LAPTOP_H,
-                visibility: narrow ? "hidden" : "visible",
+                visibility: phone || view.h >= view.w || view.w < 768 ? "hidden" : "visible",
               }}
             >
               <div className="call">
@@ -554,7 +553,7 @@ export function HomeClient() {
                   ref={workWrapRef}
                   inert={!stageFlags.workActive}
                   style={{
-                    opacity: narrow ? 0 : 1,
+                    opacity: phone ? 0 : 1,
                     pointerEvents: stageFlags.workActive ? "auto" : "none",
                     height: "100%",
                   }}
@@ -572,7 +571,7 @@ export function HomeClient() {
             </div>
           </div>
 
-            {narrow && (
+            {phone && (
               <div
                 ref={fitScreenRef}
                 className="fit-screen"
