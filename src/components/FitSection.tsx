@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { site, type FitRoleId } from "@/lib/site";
 
 type Props = {
@@ -10,11 +9,12 @@ type Props = {
   compact?: boolean;
   onPick: (role: FitRoleId | null) => void;
   onCopy: () => void;
+  onViewRoles: () => void;
 };
 
 const order = site.fitQuestion.order as FitRoleId[];
 
-export function FitSection({ role, fading, compact, onPick }: Props) {
+export function FitSection({ role, fading, compact, onPick, onViewRoles }: Props) {
   const selectedId = role ?? (site.fitQuestion.default as FitRoleId);
   const selected = site.fitRoles[selectedId];
   const headingId = compact ? "fit-hm" : "fit-h";
@@ -78,15 +78,12 @@ export function FitSection({ role, fading, compact, onPick }: Props) {
             <p className="fit-answer-kicker">{selected.kicker}</p>
             {compact ? <h3>{selected.head}</h3> : <p className="fit-answer-head">{selected.head}</p>}
           </div>
-          <Link className="fit-case" href={`/work/${selected.caseId}/`}>
-            <span>
-              <span className="fit-case-kicker">Case study</span>
-              <span className="fit-case-title">{selected.case}</span>
-            </span>
+          <button className="fit-case" type="button" onClick={onViewRoles}>
+            <span className="fit-case-title">{selected.rolesAction}</span>
             <span className="fit-case-arrow" aria-hidden="true">
               →
             </span>
-          </Link>
+          </button>
         </div>
         <div className="fit-proofs">
           {selected.pts.map((point) => (

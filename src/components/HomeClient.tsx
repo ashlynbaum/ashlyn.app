@@ -91,7 +91,7 @@ export function HomeClient() {
   const [view, setView] = useState({ w: 1440, h: 900 });
   const urlRole = useSyncExternalStore(subscribeSearch, readSearchRole, () => null);
   const [picked, setPicked] = useState<FitRoleId | null | undefined>(undefined);
-  const [showAllWork, setShowAllWork] = useState(false);
+  const [highlightRole, setHighlightRole] = useState<FitRoleId | null>(null);
   const role = picked === undefined ? urlRole : picked;
   const fitRole = role ?? (site.fitQuestion.default as FitRoleId);
   const [fading, setFading] = useState(false);
@@ -375,7 +375,6 @@ export function HomeClient() {
   const pickRole = (next: FitRoleId | null) => {
     const chosen = next ?? fitRole;
     if (chosen === fitRole && picked !== undefined) return;
-    setShowAllWork(false);
     const apply = () => {
       setPicked(chosen);
       setCopied(false);
@@ -462,7 +461,11 @@ export function HomeClient() {
   // section (which has its own email CTA) and while the mobile menu is open.
   const pipVisible = stageFlags.pipActive && !contactInView && !menuOpen;
 
-  const selected = showAllWork ? null : site.fitRoles[fitRole];
+  const selected = highlightRole ? site.fitRoles[highlightRole] : null;
+  const viewRoles = () => {
+    setHighlightRole(fitRole);
+    scrollToSection("work");
+  };
   const shownRole = site.fitRoles[fitRole];
   const callout = site.heroCallouts.Now;
   const headline = site.copy.hero.headline.original;
@@ -602,6 +605,7 @@ export function HomeClient() {
                     copied={copied}
                     onPick={pickRole}
                     onCopy={copyLink}
+                    onViewRoles={viewRoles}
                   />
                 </div>
               </div>
@@ -618,7 +622,7 @@ export function HomeClient() {
                   pointerEvents: stageFlags.screenActive ? "auto" : "none",
                 }}
               >
-                <FitSection compact role={fitRole} fading={fading} copied={copied} onPick={pickRole} onCopy={copyLink} />
+                <FitSection compact role={fitRole} fading={fading} copied={copied} onPick={pickRole} onCopy={copyLink} onViewRoles={viewRoles} />
               </div>
             )}
 
@@ -761,14 +765,14 @@ export function HomeClient() {
               <span className="work-note" style={{ color: selected.color }}>
                 <span className="work-note-desktop">
                   {site.ui.highlightedFor} {selected.label}
-                  <button type="button" onClick={() => setShowAllWork(true)}>
+                  <button type="button" onClick={() => setHighlightRole(null)}>
                     {site.ui.showAll}
                   </button>
                 </span>
                 <button
                   type="button"
                   className="work-note-mobile"
-                  onClick={() => setShowAllWork(true)}
+                  onClick={() => setHighlightRole(null)}
                   style={{ color: selected.color }}
                 >
                   {site.ui.highlightedFor} {selected.label} · {site.ui.showAll}

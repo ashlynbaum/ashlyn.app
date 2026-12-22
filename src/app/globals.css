@@ -1841,12 +1841,16 @@ button, input {
   justify-content: space-between;
   align-items: center;
   gap: 16px;
+  width: 100%;
   padding: 14px 16px;
   border-radius: 14px;
   background: #141414;
   border: 1px solid #262626;
   color: #fafafa;
+  font: inherit;
+  text-align: left;
   text-decoration: none;
+  cursor: pointer;
 }
 .fit-case-kicker { display: block; font-family: var(--font-mono); font-size: 11px; color: var(--muted); margin-bottom: 4px; }
 .fit-case-title { font-weight: 700; font-size: 16px; }

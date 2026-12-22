@@ -11,6 +11,7 @@ export type ProofPoint = {
 export type FitRole = {
   color: string;
   label: string;
+  rolesAction: string;
   line: string;
   hi: string[];
   url: string;

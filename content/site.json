@@ -88,6 +88,7 @@
     "agents": {
       "color": "#C6FF3D",
       "label": "AI & agents",
+      "rolesAction": "View AI roles",
       "line": "Built Freshpaint’s AI marketing analysis and recommendations product, with agents that act on its advice: 40% adoption in one quarter.",
       "hi": [
         "Freshpaint",
@@ -125,6 +126,7 @@
     "growth": {
       "color": "#FF5C39",
       "label": "Growth",
+      "rolesAction": "View Growth roles",
       "line": "Grew OneSignal Email 4x in six months and 6x in a year; drove 26x revenue at Gig Wage through experimentation.",
       "hi": [
         "OneSignal",
@@ -163,6 +165,7 @@
     "martech": {
       "color": "#2EE6C5",
       "label": "Martech",
+      "rolesAction": "View Martech roles",
       "line": "Built the tools marketers run on: OneSignal Email grew 6x in a year; Freshpaint’s AI recommendations product reached 40% adoption in a quarter.",
       "hi": [
         "OneSignal",
@@ -200,6 +203,7 @@
     "regulated": {
       "color": "#B07CFF",
       "label": "Regulated",
+      "rolesAction": "View regulator roles",
       "line": "Healthcare, fintech and energy: shipping fast where compliance is strict.",
       "hi": [
         "Freshpaint",
@@ -241,6 +245,7 @@
     "zero": {
       "color": "#3D7BFF",
       "label": "0→1",
+      "rolesAction": "View 0→1 roles",
       "line": "Founded Accreditron and took it from first interviews to acquisition; launched Forsyth Barr’s first consumer product.",
       "hi": [
         "Accreditron",
