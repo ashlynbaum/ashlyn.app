@@ -1943,13 +1943,13 @@ button, input {
 .lab-volumes-aligned { transform: scale(0.78); }
 .lab-volume-aligned { transform: translateY(6px) rotateY(20deg); }
 .lab-volume-aligned .lab-volume-spine span { color: #fff; font-family: var(--font-sans, inherit); font-weight: 700; font-size: 11px; }
-.lab-volume-cover { background: #1B5374 url("/assets/lab/aligned-cover-flat.jpg") center / cover no-repeat; }
 .lab-volume { position: relative; display: block; width: var(--w); height: var(--h); transform-style: preserve-3d; }
 .lab-volume-v1 { transform: translateY(6px) rotateY(20deg); }
 .lab-volume-v2 { transform: translateY(-2px) rotateY(20deg); }
 .lab-volume-back, .lab-volume-spine, .lab-volume-pages, .lab-volume-top, .lab-volume-front { position: absolute; }
 .lab-volume-back, .lab-volume-front { inset: 0; border-radius: 2px 5px 5px 2px; }
 .lab-volume-front { background: var(--c); transform: translateZ(calc(var(--d) / 2)); overflow: hidden; box-shadow: inset 6px 0 8px -4px rgba(0,0,0,.35), inset -1px 0 0 rgba(255,255,255,.12); }
+.lab-volume-front.lab-volume-cover { background: #1B5374 url("/assets/lab/aligned-cover-flat.jpg") center / cover no-repeat; }
 .lab-volume-front::before { content: ""; position: absolute; left: 9px; top: 0; bottom: 0; width: 1px; background: rgba(0,0,0,.22); box-shadow: 1px 0 0 rgba(255,255,255,.08); }
 .lab-volume-front::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,0) 38%, rgba(0,0,0,.10) 100%), repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 3px); }
 .lab-volume-back { background: var(--c2); transform: translateZ(calc(var(--d) / -2)); box-shadow: 14px 22px 34px rgba(0,0,0,.42), 2px 4px 8px rgba(0,0,0,.3); }
@@ -2641,7 +2641,7 @@ button, input {
   .home-case-n { font-size: 72px; }
   .video-reel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lab-block { padding-left: 32px; padding-right: 32px; }
-  .lab-bento { grid-template-columns: 1fr 1fr; }
+  .lab-bento { grid-template-columns: 1fr 1fr 1fr; }
   .lab-tile { grid-column: auto !important; }
   .lab-books { gap: 16px; max-width: 100%; }
   .lab-volumes { gap: 28px; transform: scale(0.82); }
