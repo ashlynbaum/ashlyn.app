@@ -47,7 +47,9 @@ export function FrenchVideoReel({ videos }: { videos: FrenchVideo[] }) {
                 onClick={() => playOnly(index)}
                 aria-label={`Play ${video.title}`}
               >
-                Play
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M8 5.2v13.6L19.2 12 8 5.2z" />
+                </svg>
               </button>
             )}
           </div>
