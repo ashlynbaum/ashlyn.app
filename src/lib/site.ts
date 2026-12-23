@@ -31,6 +31,7 @@ export type WorkItem = {
   role: string;
   desc: string;
   href?: string;
+  siteLabel?: string;
 };
 
 export type CasePhone = {

@@ -287,9 +287,10 @@
     {
       "c": "#C6FF3D",
       "name": "Valley AI",
-      "role": "Founder · 2026–present",
+      "role": "Founder · 2026-now",
       "desc": "Helping product teams adopt AI-native ways of working, from product strategy to engineering and delivery.",
-      "href": "https://valleyai.pro"
+      "href": "https://valleyai.pro",
+      "siteLabel": "valleyai.pro"
     },
     {
       "c": "#FF5C39",

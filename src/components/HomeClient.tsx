@@ -874,6 +874,7 @@ export function HomeClient() {
               const highlighted = !selected || selected.hi.includes(item.name);
               const caseId = site.caseFor[item.name as keyof typeof site.caseFor];
               const siteHref = "href" in item && typeof item.href === "string" ? item.href : undefined;
+              const siteLabel = "siteLabel" in item && typeof item.siteLabel === "string" ? item.siteLabel : undefined;
               const parts = splitRole(item.role);
               const color = selected ? selected.color : item.c;
               const filtered = Boolean(selected && highlighted);
@@ -890,7 +891,10 @@ export function HomeClient() {
                     />
                     <span className="work-name">{item.name}</span>
                     <span className="work-title work-title-desktop">{parts.title}</span>
-                    <span className="work-years">{parts.years}</span>
+                    <span className="work-years">
+                      {parts.years}
+                      {siteLabel ? <span className="work-site">{siteLabel}</span> : null}
+                    </span>
                     <span className="work-desc work-desc-desktop">{item.desc}</span>
                     <span className="work-case" style={{ color, ["--case" as string]: color }}>
                       {caseId ? (
@@ -907,6 +911,12 @@ export function HomeClient() {
                     <span className="work-title">
                       {parts.title}
                       {parts.years ? ` · ${parts.years}` : ""}
+                      {siteLabel ? (
+                        <>
+                          {" · "}
+                          <span className="work-site">{siteLabel}</span>
+                        </>
+                      ) : null}
                     </span>
                     <span className="work-desc">{item.desc}</span>
                   </span>
