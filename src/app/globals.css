@@ -2992,6 +2992,9 @@ button, input {
 
 @media (min-width: 768px) and (max-width: 1440px) {
   .section { padding-left: 40px; padding-right: 40px; }
+  /* About and the cases under it kept the 120px desktop gutter, which crushed the fact cards. */
+  .section-tight,
+  .cases-block { padding-left: 40px; padding-right: 40px; }
   .work-row { padding: 8px 0; }
   .work-name { font-size: 24px; }
   .work-mobile .work-title { font-size: 12px; }
