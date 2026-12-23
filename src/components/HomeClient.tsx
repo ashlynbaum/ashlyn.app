@@ -23,7 +23,7 @@ import {
   stillOpacity,
   videoBrightness,
 } from "@/lib/deskTrack";
-import { desktopMotion, mobileMotion, tabletMotion } from "@/lib/motion";
+import { desktopMotion, mobileMotion, smoothstep, tabletMotion } from "@/lib/motion";
 import { forParam, site, splitRole, type FitRoleId } from "@/lib/site";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -123,6 +123,7 @@ export function HomeClient() {
   const workWrapRef = useRef<HTMLDivElement>(null);
   const fitScreenRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLDivElement>(null);
+  const scrollInviteRef = useRef<HTMLDivElement>(null);
   const progressWrapRef = useRef<HTMLDivElement>(null);
   const progressLabelRef = useRef<HTMLSpanElement>(null);
   const progressFillRef = useRef<HTMLDivElement>(null);
@@ -186,6 +187,11 @@ export function HomeClient() {
       if (heroRef.current) {
         heroRef.current.style.opacity = String(m.heroOpacity);
         heroRef.current.style.transform = `translateY(${m.heroShift}px)`;
+      }
+      if (scrollInviteRef.current) {
+        const cueFade = 1 - smoothstep(progress, 0.02, 0.14, reduce);
+        scrollInviteRef.current.style.opacity = String(cueFade);
+        scrollInviteRef.current.style.transform = `translate3d(-50%, ${reduce ? 0 : (1 - cueFade) * 14}px, 0)`;
       }
       if (progressWrapRef.current) {
         progressWrapRef.current.style.opacity = String(1 - m.pipOpacity);
@@ -681,7 +687,25 @@ export function HomeClient() {
                   {callout.cta}
                 </a>
               </div>
-              <p className="scroll-invite">{site.copy.hero.scrollInvite}</p>
+            </div>
+
+            <div ref={scrollInviteRef} className="scroll-invite" aria-hidden="true">
+              <span className="scroll-invite-inner">
+                <span className="scroll-invite-label">{site.copy.hero.scrollInvite}</span>
+                <svg
+                  className="scroll-invite-arrow"
+                  width="40"
+                  height="48"
+                  viewBox="0 0 40 48"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M20 4v38M7 29l13 14 13-14" />
+                </svg>
+              </span>
             </div>
 
             <header className="site-header" inert={menuOpen}>

@@ -70,7 +70,7 @@ The camera move has three parts:
 
 - **Text:** eyebrow, headline and accent word (`copy.hero`), then the proof line under the headline (`copy.hero.proofLine`: "Principal PM for AI products. Most recently, Freshpaint CRO: 45 customers using it within two weeks of launch."), 22px desktop / 14px mobile, secondary text colour.
 - **Callout pill:** `heroCallouts.Now`, with a lime CTA that scrolls to the work.
-- **Scroll invitation** (`copy.hero.scrollInvite`, "Scroll, there's more on the desk"): plain text, not a button, so the intro is something to scroll through rather than skip. It fades in about 1.2s after load and goes with the hero as the page scrolls. The pill's "See the work" button is the one way to jump past the intro.
+- **Scroll invitation** (`copy.hero.scrollInvite`, `"scroll"`): a non-interactive cue anchored at the bottom center of the stage over a large lime downward arrow. It fades in shortly after load and fades out immediately as the user begins scrolling. The pill's "See the work" button is the one way to jump past the intro.
 - **Clicks:** hero text is `pointer-events: none`; only the pill is clickable while `h < .5`.
 
 ## 4. "Where I fit best" (inside the monitor)
