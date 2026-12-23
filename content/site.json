@@ -977,7 +977,7 @@
     "frenchvocab": {
       "color": "#C6FF3D",
       "where": "French vocab · Side project",
-      "title": "A French lesson, checked before it is scheduled",
+      "title": "A video producing pipeline that self publishes",
       "dek": "A daily job takes the next queued set and makes one five-word part, about 35 seconds, with un or une and a cat mascot. It checks the script, the voice, the pictures, the audio, and the video, then schedules Buffer at least 24 hours ahead. A failed check blocks the post.",
       "meta": [
         {
