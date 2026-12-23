@@ -2190,30 +2190,17 @@ button, input {
 .home-case-n { display: block; font-weight: 800; font-size: 84px; letter-spacing: -0.06em; line-height: 0.85; color: #0a0a0a; white-space: nowrap; }
 /* A phrase headline cannot sit at the metric size or stay on one line. */
 .home-case-n-phrase { font-size: 28px; letter-spacing: -0.035em; line-height: 1.08; white-space: normal; }
-/* Side-by-side cards are too narrow for this headline beside the graphic. */
-@media (min-width: 1101px) {
-  .home-case-accreditron .home-case-copy {
-    max-width: none;
-    width: 100%;
-    justify-content: flex-start;
-    gap: 22px;
-  }
-  .home-case-accreditron .home-case-n {
-    font-size: 60px;
-    letter-spacing: -0.05em;
-  }
-  .home-case-accreditron .home-case-msg { max-width: 58%; }
-  .home-case-accreditron .home-case-art-accreditron { width: 36%; right: 16px; bottom: 16px; }
+/* "0-1 GovTech" is wider than a metric, so it scales to the left column
+   and stays clear of the graphic that sits where the other cards place theirs. */
+.home-case-accreditron .home-case-n {
+  font-size: clamp(31px, 5.2vw - 26px, 48px);
+  letter-spacing: -0.05em;
 }
-@media (min-width: 1101px) and (max-width: 1319px) {
-  .home-case-accreditron .home-case-n { font-size: 48px; }
-  .home-case-accreditron .home-case-msg { max-width: 56%; }
-}
-@media (max-width: 1100px) {
-  .home-case-accreditron .home-case-n { font-size: 40px; }
+@media (max-width: 1100px) and (min-width: 768px) {
+  .home-case-accreditron .home-case-n { font-size: clamp(30px, 4.7vw, 42px); }
 }
 @media (max-width: 767px) {
-  .home-case-accreditron .home-case-n { font-size: 52px; }
+  .home-case-accreditron .home-case-n { font-size: 40px; }
 }
 .home-case-msg { display: block; margin-top: 14px; font-weight: 800; font-size: 21px; letter-spacing: -0.02em; line-height: 1.12; color: #0a0a0a; }
 .home-case-sub { display: block; margin-top: 8px; font-size: 14px; line-height: 1.45; color: #0a0a0a; opacity: 0.75; }
