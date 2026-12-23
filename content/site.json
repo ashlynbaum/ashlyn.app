@@ -1577,7 +1577,7 @@
       "color": "#C6FF3D",
       "visual": "/assets/cases/freshpaint-ai.jpg",
       "span": 6,
-      "msg": "45 of 270 customers using it within two weeks.",
+      "msg": "customers adopting within two weeks.",
       "sub": "A feature request became a CRO product for healthcare.",
       "style": "message"
     },
@@ -1587,17 +1587,18 @@
       "title": "Turning a new channel into a growth driver",
       "n": "6x",
       "color": "#FF5C39",
-      "visual": "/assets/work/onesignal.jpg",
+      "visual": "/assets/cases/onesignal-warmup-click.jpg",
       "span": 6,
       "style": "message",
       "msg": "revenue within a year.",
-      "sub": "Improved trust and deliverability."
+      "sub": "Improved trust and deliverability.",
+      "visualStyle": "art"
     },
     {
       "id": "accreditron",
-      "where": "Traject · 0-1 govtech",
+      "where": "Traject · Founder & CEO",
       "title": "From first interview to acquisition",
-      "n": "Exit",
+      "n": "0→1 govtech, from problem to customer",
       "color": "#3D7BFF",
       "visual": "/assets/cases/accreditron-audit-flow.png",
       "span": 6,

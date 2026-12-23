@@ -25,7 +25,7 @@ function visualAlt(item: HomeCase) {
     return "Freshpaint AI: answering which platforms send the most traffic, with a chart and a funnel";
   }
   if (item.id === "onesignal") {
-    return "OneSignal Email composer, with subject, preheader, and drag-and-drop content blocks";
+    return "OneSignal Auto Warm Up: months of manual work become a single click. Launch artwork by Jenny Dang for OneSignal";
   }
   return "Accreditron supports the audit process: which steps happen in the app and which happen outside it";
 }
@@ -84,7 +84,7 @@ function CaseTile({ item }: { item: HomeCase }) {
         <span className="home-case-copy">
           <span className="home-case-where">{item.where}</span>
           <span>
-            <strong className="home-case-n">{item.n}</strong>
+            <strong className={item.n.length > 8 ? "home-case-n home-case-n-phrase" : "home-case-n"}>{item.n}</strong>
             <span className="home-case-msg">{item.msg}</span>
             <span className="home-case-sub">{item.sub}</span>
           </span>

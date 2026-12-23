@@ -2188,6 +2188,8 @@ button, input {
   box-sizing: border-box;
 }
 .home-case-n { display: block; font-weight: 800; font-size: 84px; letter-spacing: -0.06em; line-height: 0.85; color: #0a0a0a; white-space: nowrap; }
+/* A phrase headline cannot sit at the metric size or stay on one line. */
+.home-case-n-phrase { font-size: 28px; letter-spacing: -0.035em; line-height: 1.08; white-space: normal; }
 .home-case-msg { display: block; margin-top: 14px; font-weight: 800; font-size: 21px; letter-spacing: -0.02em; line-height: 1.12; color: #0a0a0a; }
 .home-case-sub { display: block; margin-top: 8px; font-size: 14px; line-height: 1.45; color: #0a0a0a; opacity: 0.75; }
 .home-case-visual { position: absolute; inset: 0; pointer-events: none; }
@@ -2195,6 +2197,7 @@ button, input {
 .home-case-art { border-radius: 12px; box-shadow: 0 16px 30px rgba(0,0,0,.28); }
 .home-case-art-valleyai { right: 18px; bottom: 30px; width: 42%; transform: rotate(2deg); }
 .home-case-art-accreditron { right: 18px; bottom: 22px; width: 44%; transform: rotate(3deg); }
+.home-case-art-onesignal { right: 18px; bottom: 26px; width: 44%; transform: rotate(-3deg); }
 .home-case-shot {
   right: 22px;
   bottom: 30px;
@@ -2714,6 +2717,7 @@ button, input {
   .home-case-visual { position: relative; inset: auto; display: flex; justify-content: center; padding: 8px 18px 20px; }
   .home-case-art, .home-case-shot { position: relative; right: auto; bottom: auto; width: min(78%, 360px); }
   .home-case-n { font-size: 72px; }
+  .home-case-n-phrase { font-size: 26px; }
   .video-reel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lab-block { padding-left: 32px; padding-right: 32px; }
   .lab-bento { grid-template-columns: 1fr 1fr 1fr; }
@@ -2767,6 +2771,7 @@ button, input {
   .home-case-frame { height: auto !important; min-height: 0; }
   .home-case-copy { padding: 20px 18px 6px; }
   .home-case-n { font-size: 64px; }
+  .home-case-n-phrase { font-size: 24px; }
   .home-case-msg { font-size: 18px; }
   .home-case-art, .home-case-shot { width: min(86%, 320px); }
   .home-case-cap { flex-wrap: wrap; gap: 8px 16px; }
