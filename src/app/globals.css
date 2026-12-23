@@ -584,7 +584,7 @@ button, input {
   flex-direction: column;
   align-items: center;
   gap: 8px;
-  animation: invite-in 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.9s both;
+  animation: invite-in 0.85s cubic-bezier(0.22, 1, 0.36, 1) 1.9s both;
 }
 .scroll-invite-label {
   color: var(--text);
@@ -594,11 +594,11 @@ button, input {
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95), 0 0 12px rgba(0, 0, 0, 0.9), 0 2px 18px rgba(0, 0, 0, 0.85);
 }
 .scroll-invite-arrow {
-  width: 58px;
-  height: 70px;
+  width: 27px;
+  height: 63px;
   color: var(--lime);
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.92)) drop-shadow(0 0 14px rgba(0, 0, 0, 0.8));
-  animation: invite-drift 2.8s cubic-bezier(0.45, 0, 0.25, 1) 1.8s infinite;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.8)) drop-shadow(0 0 8px rgba(0, 0, 0, 0.55));
+  animation: invite-drift 2.8s cubic-bezier(0.45, 0, 0.25, 1) 2.8s infinite;
 }
 @keyframes invite-in {
   from { opacity: 0; transform: translateY(-10px); }
@@ -1346,7 +1346,7 @@ button, input {
 .stage-narrow .pill-cta { height: 44px; padding: 0 14px; font-size: 13px; border-radius: 12px; }
 .stage-narrow .scroll-invite { bottom: 68px; }
 .stage-narrow .scroll-invite-label { font-size: 11px; }
-.stage-narrow .scroll-invite-arrow { width: 34px; height: 40px; }
+.stage-narrow .scroll-invite-arrow { width: 20px; height: 46px; }
 .stage-narrow .site-header { padding: 12px 20px; }
 .stage-narrow .brand { font-size: 17px; min-height: 44px; }
 .menu-btn, .menu-close {
@@ -1405,8 +1405,8 @@ button, input {
     font-size: 13px;
   }
   .stage-narrow .scroll-invite-arrow {
-    width: 40px;
-    height: 48px;
+    width: 22px;
+    height: 52px;
   }
 }
 

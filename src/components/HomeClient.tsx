@@ -690,16 +690,16 @@ export function HomeClient() {
                 <span className="scroll-invite-label">{site.copy.hero.scrollInvite}</span>
                 <svg
                   className="scroll-invite-arrow"
-                  width="40"
-                  height="48"
-                  viewBox="0 0 40 48"
+                  width="24"
+                  height="56"
+                  viewBox="0 0 24 56"
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth="2.5"
+                  strokeWidth="1.5"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 >
-                  <path d="M20 4v38M7 29l13 14 13-14" />
+                  <path d="M12 3v49M6 45.5l6 6.5 6-6.5" />
                 </svg>
               </span>
             </div>
