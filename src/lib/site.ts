@@ -30,6 +30,7 @@ export type WorkItem = {
   name: string;
   role: string;
   desc: string;
+  href?: string;
 };
 
 export type CasePhone = {

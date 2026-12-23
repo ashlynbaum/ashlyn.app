@@ -68,12 +68,21 @@ export default function ResumePage() {
               {site.work.map((item) => {
                 const parts = splitRole(item.role);
                 const caseId = site.caseFor[item.name as keyof typeof site.caseFor];
+                const siteHref = "href" in item && typeof item.href === "string" ? item.href : undefined;
                 const bullets = roles[item.name];
                 return (
                   <li key={item.name} className="resume-item" style={{ "--c": item.c } as CSSProperties}>
                     <div className="resume-item-head">
                       <strong>
-                        {caseId ? <Link href={`/work/${caseId}/`}>{item.name}</Link> : item.name}
+                        {siteHref ? (
+                          <a href={siteHref} target="_blank" rel="noopener noreferrer">
+                            {item.name}
+                          </a>
+                        ) : caseId ? (
+                          <Link href={`/work/${caseId}/`}>{item.name}</Link>
+                        ) : (
+                          item.name
+                        )}
                       </strong>
                       <span className="resume-item-title">{parts.title}</span>
                       <span className="resume-item-years">{parts.years}</span>

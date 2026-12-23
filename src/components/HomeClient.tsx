@@ -851,6 +851,7 @@ export function HomeClient() {
             {site.work.map((item) => {
               const highlighted = !selected || selected.hi.includes(item.name);
               const caseId = site.caseFor[item.name as keyof typeof site.caseFor];
+              const siteHref = "href" in item && typeof item.href === "string" ? item.href : undefined;
               const parts = splitRole(item.role);
               const color = selected ? selected.color : item.c;
               const filtered = Boolean(selected && highlighted);
@@ -894,12 +895,26 @@ export function HomeClient() {
               } as CSSProperties;
               const rowClass = [
                 "work-row",
-                caseId ? "work-row-link" : "work-row-static",
+                caseId || siteHref ? "work-row-link" : "work-row-static",
                 filtered ? "is-on" : "",
                 selected && !highlighted ? "is-faded" : "",
               ]
                 .filter(Boolean)
                 .join(" ");
+              if (siteHref) {
+                return (
+                  <a
+                    key={item.name}
+                    className={rowClass}
+                    href={siteHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={rowStyle}
+                  >
+                    {body}
+                  </a>
+                );
+              }
               if (caseId) {
                 return (
                   <Link key={item.name} className={rowClass} href={`/work/${caseId}/`} style={rowStyle}>
