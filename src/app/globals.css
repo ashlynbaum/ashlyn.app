@@ -1373,9 +1373,15 @@ button, input {
   }
   .stage-narrow .skip {
     min-height: 0;
-    margin-top: calc(22px * var(--hero-h));
-    padding: 8px 12px;
+    /* Tablet camera crops the left keyboard into the center, so the desktop
+       skip offset lands on the keys. Drop the link onto the wood below. */
+    margin-top: 27vh;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(10, 10, 10, 0.72);
+    color: var(--text);
     font-size: 13px;
+    text-shadow: none;
   }
 }
 
