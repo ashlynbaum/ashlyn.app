@@ -25,10 +25,10 @@ export default function HandbookHomePage() {
             <strong>v1 · pre-AI</strong>
             <span>The current handbook. Eight chapters, from Welcome through Measure.</span>
           </Link>
-          <Link href="/handbook/v2/">
+          <div className="handbook-edition-soon">
             <strong>v2 · after AI · coming soon</strong>
             <span>Product Development Handbook II: how product teams work after AI, when every role starts to merge into one builder.</span>
-          </Link>
+          </div>
         </div>
       </article>
     </HandbookShell>

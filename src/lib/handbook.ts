@@ -1,5 +1,4 @@
 import v1 from "../../content/handbook-v1.json";
-import v2 from "../../content/handbook-v2.json";
 
 export type HandbookEdition = "v1" | "v2";
 
@@ -31,12 +30,11 @@ export type Handbook = {
 };
 
 export const handbookV1 = v1 as Handbook;
-export const handbookV2 = v2 as Handbook;
 
-export function handbookFor(edition: HandbookEdition) {
-  return edition === "v2" ? handbookV2 : handbookV1;
+export function handbookFor(_edition?: HandbookEdition) {
+  return handbookV1;
 }
 
-export function chapterIndex(edition: HandbookEdition, slug: string) {
-  return handbookFor(edition).chapters.findIndex((chapter) => chapter.slug === slug);
+export function chapterIndex(_edition: HandbookEdition, slug: string) {
+  return handbookV1.chapters.findIndex((chapter) => chapter.slug === slug);
 }

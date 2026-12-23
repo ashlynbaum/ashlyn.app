@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { HandbookIndex } from "@/components/HandbookArticle";
+import { handbookV2 } from "@/lib/handbook-v2";
 
 export const metadata: Metadata = {
   title: "Product Development Handbook v2 draft · after AI · ashlyn.app",
@@ -7,5 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function HandbookV2Page() {
-  return <HandbookIndex edition="v2" />;
+  return <HandbookIndex edition="v2" handbook={handbookV2} />;
 }

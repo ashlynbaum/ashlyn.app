@@ -1,8 +1,8 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import {
-  chapterIndex,
   handbookFor,
+  type Handbook,
   type HandbookBlock,
   type HandbookEdition,
   type RichPart,
@@ -127,9 +127,6 @@ export function HandbookShell({
           <Link href="/handbook/v1/" aria-current={edition === "v1" ? "page" : undefined}>
             v1 · pre-AI
           </Link>
-          <Link href="/handbook/v2/" aria-current={edition === "v2" ? "page" : undefined}>
-            v2 · after AI
-          </Link>
         </nav>
       </header>
       <main id="main-content">{children}</main>
@@ -157,8 +154,7 @@ export function EditionCallout({ edition }: { edition: HandbookEdition }) {
   );
 }
 
-export function HandbookIndex({ edition }: { edition: HandbookEdition }) {
-  const handbook = handbookFor(edition);
+export function HandbookIndex({ edition, handbook = handbookFor(edition) }: { edition: HandbookEdition; handbook?: Handbook }) {
   return (
     <HandbookShell edition={edition}>
       <article className="handbook-article">
@@ -192,9 +188,16 @@ export function HandbookIndex({ edition }: { edition: HandbookEdition }) {
   );
 }
 
-export function HandbookChapterPage({ edition, slug }: { edition: HandbookEdition; slug: string }) {
-  const handbook = handbookFor(edition);
-  const index = chapterIndex(edition, slug);
+export function HandbookChapterPage({
+  edition,
+  slug,
+  handbook = handbookFor(edition),
+}: {
+  edition: HandbookEdition;
+  slug: string;
+  handbook?: Handbook;
+}) {
+  const index = handbook.chapters.findIndex((chapter) => chapter.slug === slug);
   const chapter = handbook.chapters[index];
   const prev = handbook.chapters[index - 1];
   const next = handbook.chapters[index + 1];

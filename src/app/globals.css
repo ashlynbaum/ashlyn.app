@@ -2322,7 +2322,8 @@ button, input {
 .handbook-edition a { color: var(--lime); font-weight: 700; }
 .handbook-edition-draft { border-color: #3d7bff; }
 .handbook-editions { display: grid; gap: 14px; }
-.handbook-editions a { display: grid; gap: 6px; padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surf); }
+.handbook-editions a,
+.handbook-editions .handbook-edition-soon { display: grid; gap: 6px; padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surf); }
 .handbook-editions a:hover { border-color: var(--lime); }
 .handbook-editions span { color: var(--text2); }
 .handbook-toc { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
