@@ -895,7 +895,7 @@ export function HomeClient() {
                   <span className="work-mobile">
                     <span className="work-title">
                       {parts.title}
-                      {caseId ? <span style={{ color }}>{site.ui.caseStudyHint}</span> : null}
+                      {parts.years ? ` · ${parts.years}` : ""}
                     </span>
                     <span className="work-desc">{item.desc}</span>
                   </span>
