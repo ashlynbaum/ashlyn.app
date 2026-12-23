@@ -324,7 +324,7 @@ export function CaseArticle({ id, study }: { id: string; study: CaseStudy }) {
                 <FrenchVideoReel videos={study.videos} />
               </>
             ) : null}
-            <div className={study.videos?.length ? "result-grid result-grid-compact" : "result-grid"}>
+            <div className={study.videos?.length ? "result-grid result-grid-compact" : study.results.length === 3 ? "result-grid" : "result-grid result-grid-wide"}>
               {study.results.map((result) => (
                 <div key={result.n} className="result-card" style={{ borderTopColor: study.color }}>
                   <div className="big" style={{ color: study.color }}>
@@ -363,6 +363,14 @@ export function CaseArticle({ id, study }: { id: string; study: CaseStudy }) {
               </h2>
               <p className="case-lead">{study.diff}</p>
             </section>
+          ) : null}
+          {study.nextHref && study.nextLabel ? (
+            <p className="case-next">
+              <Link href={study.nextHref}>
+                {study.nextLabel}{" "}
+                <span aria-hidden="true">→</span>
+              </Link>
+            </p>
           ) : null}
         </article>
       </main>

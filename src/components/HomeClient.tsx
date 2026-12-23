@@ -383,6 +383,24 @@ export function HomeClient() {
   }, []);
 
   useLayoutEffect(() => {
+    const hash = window.location.hash.replace(/^#/, "");
+    if (hash) {
+      const section = document.getElementById(hash);
+      if (section) {
+        sessionStorage.removeItem("ashlyn-return-home");
+        sessionStorage.removeItem("ashlyn-left-home");
+        const apply = () => window.scrollTo(0, section.offsetTop);
+        apply();
+        const frame = requestAnimationFrame(apply);
+        const soon = window.setTimeout(apply, 80);
+        const done = window.setTimeout(apply, 320);
+        return () => {
+          cancelAnimationFrame(frame);
+          window.clearTimeout(soon);
+          window.clearTimeout(done);
+        };
+      }
+    }
     if (sessionStorage.getItem("ashlyn-left-home") !== "1" && sessionStorage.getItem("ashlyn-return-home") !== "1") return;
     sessionStorage.setItem("ashlyn-return-home", "1");
     const y = Number(sessionStorage.getItem("ashlyn-home-scroll") || "0");

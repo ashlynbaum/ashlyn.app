@@ -100,6 +100,8 @@ export type CaseStudy = {
   liveHref?: string;
   liveLabel?: string;
   artifacts: { slot: string; cap: string }[];
+  nextHref?: string;
+  nextLabel?: string;
   labOnly?: boolean;
   pipeTitle?: string;
   evalTitle?: string;

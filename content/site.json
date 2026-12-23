@@ -294,13 +294,13 @@
       "c": "#FF5C39",
       "name": "Freshpaint",
       "role": "Principal PM, AI · 2024-26",
-      "desc": "Built the AI marketing analysis and recommendations product: 1 in 6 customers (45 of 270) using it within two weeks."
+      "desc": "Built the AI marketing analysis and recommendations product: a live demo with real customers on stage presenting their data analysis, even as first-time users."
     },
     {
       "c": "#3D7BFF",
       "name": "OneSignal",
       "role": "Senior PM · 2022-24",
-      "desc": "Grew Email from emerging product to 4x revenue in six months, 6x in a year."
+      "desc": "Grew Email from emerging product to 6x revenue within a year, and improved trust and deliverability."
     },
     {
       "c": "#B07CFF",
@@ -559,6 +559,8 @@
         }
       ],
       "artifacts": [],
+      "nextHref": "/work/freshpaint/",
+      "nextLabel": "Next: From a feature request to a product strategy",
       "leadImg": "/assets/cases/valleyai-factory-50x.png",
       "leadAlt": "Before, a full team shipped one change; now three people and the code factory ship fifty in the same time",
       "leadN": "50x",
@@ -630,6 +632,10 @@
       ],
       "results": [
         {
+          "n": "Live",
+          "what": "demo with real customers on stage presenting their data analysis, even as first-time users."
+        },
+        {
           "n": "20",
           "what": "customers asked for early access before launch, each through their account manager."
         },
@@ -642,8 +648,9 @@
           "what": "of agency time one customer saved, building personas with Freshpaint AI."
         }
       ],
-      "diff": "I set the north star at one AI conversation per week per organization. Customers actually came to it on a fortnightly or monthly reporting cycle, so the goal was hard to hit and hard to measure. I’d keep the ambition, which kept us shipping, and pair it with a second goal that matches how customers really report.",
-      "artifacts": []
+      "artifacts": [],
+      "nextHref": "/work/onesignal/",
+      "nextLabel": "Next: Turning a new channel into a growth driver"
     },
     "onesignal": {
       "color": "#FF5C39",
@@ -691,16 +698,12 @@
       ],
       "results": [
         {
-          "n": "4x",
-          "what": "revenue in the first six months."
-        },
-        {
           "n": "6x",
           "what": "revenue within a year."
         },
         {
-          "n": "14B",
-          "what": "messages a day on the platform it grew inside."
+          "n": "Trust",
+          "what": "Improved trust and deliverability."
         }
       ],
       "artifacts": [
@@ -716,7 +719,9 @@
           "slot": "Revenue curve",
           "cap": "Six months, then a year."
         }
-      ]
+      ],
+      "nextHref": "/work/accreditron/",
+      "nextLabel": "Next: From first interview to acquisition"
     },
     "accreditron": {
       "color": "#3D7BFF",
@@ -810,7 +815,9 @@
       "leadMsg": "Acquired by Bamboo Creative.",
       "leadSub": "Accreditron took providers from answering the same audit questions again and again to answering once and sharing with control.",
       "leadImg": "/assets/cases/accreditron-audit-flow.png",
-      "leadAlt": "Accreditron supports the audit process: which steps happen in the app and which happen outside it"
+      "leadAlt": "Accreditron supports the audit process: which steps happen in the app and which happen outside it",
+      "nextHref": "/work/frenchvocab/",
+      "nextLabel": "Next: How the French vocab pipeline is made"
     },
     "nowthen": {
       "color": "#FF5C39",
@@ -974,7 +981,9 @@
       "artifacts": [],
       "liveHref": "https://nowthenapp.com",
       "liveLabel": "nowthenapp.com",
-      "labOnly": true
+      "labOnly": true,
+      "nextHref": "/#lab",
+      "nextLabel": "Back to the lab"
     },
     "frenchvocab": {
       "color": "#C6FF3D",
@@ -1151,7 +1160,9 @@
       "liveLabel": "@french.vocab",
       "kicker": "How it’s made",
       "visitHref": "https://www.tiktok.com/@french.vocab",
-      "visitLabel": "Watch @french.vocab on TikTok"
+      "visitLabel": "Watch @french.vocab on TikTok",
+      "nextHref": "/#contact",
+      "nextLabel": "Get in touch"
     }
   },
   "lab": [
@@ -1562,11 +1573,11 @@
       "id": "freshpaint",
       "where": "Freshpaint · AI products",
       "title": "From a feature request to a product strategy",
-      "n": "1 in 6",
+      "n": "Live",
       "color": "#C6FF3D",
       "visual": "/assets/cases/freshpaint-ai.jpg",
       "span": 6,
-      "msg": "45 of 270 customers using it within two weeks.",
+      "msg": "demo with real customers on stage presenting their data analysis, even as first-time users.",
       "sub": "A feature request became a CRO product for healthcare.",
       "style": "message"
     },
@@ -1574,13 +1585,13 @@
       "id": "onesignal",
       "where": "OneSignal · Email",
       "title": "Turning a new channel into a growth driver",
-      "n": "4x",
+      "n": "6x",
       "color": "#FF5C39",
       "visual": "/assets/work/onesignal.jpg",
       "span": 6,
       "style": "message",
-      "msg": "Email revenue in six months.",
-      "sub": "Then 6x within a year."
+      "msg": "revenue within a year.",
+      "sub": "Improved trust and deliverability."
     },
     {
       "id": "accreditron",
