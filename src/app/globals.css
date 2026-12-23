@@ -490,14 +490,20 @@ button, input {
   position: absolute;
   left: 0;
   right: 0;
-  top: 138px;
+  /* 1440×900 is the reference. Shorter windows scale the block with height. */
+  --hero-h: min(1, calc(100dvh / 900px));
+  --hero-w: min(1, calc(100vw / 1024px));
+  /* Below 900px tall, shrink type a little faster than the height ratio. */
+  --hero-fit: min(var(--hero-w), calc(var(--hero-h) * min(1, calc(0.7 + 0.3 * var(--hero-h)))));
+  --hero-lift: max(0px, calc((900px - 100dvh) * 0.34));
+  top: max(96px, calc(138px * var(--hero-h) - var(--hero-lift)));
   text-align: center;
   pointer-events: none;
   z-index: 3;
 }
 
 .eyebrow {
-  margin: 0 0 28px;
+  margin: 0 0 calc(28px * var(--hero-h, 1));
   font-family: var(--font-mono);
   font-size: 13px;
   letter-spacing: 0.04em;
@@ -506,9 +512,9 @@ button, input {
 
 .hero h1 {
   margin: 0 auto;
-  max-width: 1080px;
+  max-width: min(1080px, calc(100vw - 32px));
   font-weight: 800;
-  font-size: 96px;
+  font-size: calc(96px * var(--hero-fit, 1));
   line-height: 0.95;
   letter-spacing: -0.045em;
   text-wrap: balance;
@@ -520,7 +526,7 @@ button, input {
   display: inline-flex;
   align-items: center;
   gap: 14px;
-  margin-top: 34px;
+  margin-top: calc(34px * var(--hero-h, 1));
   padding: 8px 8px 8px 22px;
   border-radius: 40px;
   background: rgba(10, 10, 10, 0.72);
@@ -563,7 +569,7 @@ button, input {
 }
 
 .skip {
-  margin-top: 22px;
+  margin-top: calc(22px * var(--hero-h, 1));
   padding: 8px 12px;
   border: 0;
   background: transparent;
@@ -1327,6 +1333,52 @@ button, input {
   cursor: pointer;
 }
 .stage-narrow .progress { left: 20px; right: 20px; bottom: 28px; width: auto; font-size: 10px; }
+
+/* Keep the centered desktop hero through 768. Below that, stage-narrow stays left-aligned. */
+@media (min-width: 768px) {
+  .stage-narrow .hero {
+    top: max(96px, calc(138px * var(--hero-h) - var(--hero-lift)));
+    left: 0;
+    right: 0;
+    text-align: center;
+  }
+  .stage-narrow .eyebrow {
+    margin-bottom: calc(28px * var(--hero-h));
+    font-size: 13px;
+    letter-spacing: 0.04em;
+  }
+  .stage-narrow .hero h1 {
+    margin: 0 auto;
+    max-width: min(1080px, calc(100vw - 32px));
+    font-size: calc(96px * var(--hero-fit));
+  }
+  .stage-narrow .pill {
+    display: inline-flex;
+    gap: 14px;
+    margin-top: calc(34px * var(--hero-h));
+    padding: 8px 8px 8px 22px;
+    border-radius: 40px;
+    background: rgba(10, 10, 10, 0.72);
+  }
+  .stage-narrow .pill span:nth-child(2) {
+    flex: none;
+    font-size: inherit;
+    line-height: inherit;
+  }
+  .stage-narrow .pill-cta {
+    height: auto;
+    padding: 10px 18px;
+    font-size: 15px;
+    border-radius: 22px;
+  }
+  .stage-narrow .skip {
+    min-height: 0;
+    margin-top: calc(22px * var(--hero-h));
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+}
+
 @media (max-width: 767px) {
   .pip { right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); gap: 10px; padding: 6px 16px 6px 6px; border-radius: 40px; }
   .pip-face { width: 48px; height: 48px; }
