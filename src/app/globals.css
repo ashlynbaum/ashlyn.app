@@ -543,7 +543,7 @@ button, input {
   flex: none;
 }
 
-.pill-cta, .skip {
+.pill-cta {
   cursor: pointer;
 }
 
@@ -568,20 +568,20 @@ button, input {
   box-shadow: 0 10px 24px -8px rgba(198, 255, 61, 0.55);
 }
 
-.skip {
-  margin-top: calc(22px * var(--hero-h, 1));
+/* A plain invitation, not a control: it arrives once the headline has settled
+   and fades out with the rest of the hero as soon as the page starts to scroll. */
+.scroll-invite {
+  margin: calc(22px * var(--hero-h, 1)) 0 0;
   padding: 8px 12px;
-  border: 0;
-  background: transparent;
-  color: var(--text2);
+  color: var(--text);
   font-family: var(--font-mono);
   font-size: 13px;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
-  transition: color 0.18s ease;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95), 0 0 10px rgba(0, 0, 0, 0.9), 0 2px 18px rgba(0, 0, 0, 0.85);
+  animation: invite-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.2s both;
 }
-
-.skip:hover {
-  color: var(--text);
+@keyframes invite-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
 }
 
 .site-header {
@@ -1320,7 +1320,7 @@ button, input {
 }
 .stage-narrow .pill span:nth-child(2) { flex: 1; font-size: 13px; line-height: 1.35; }
 .stage-narrow .pill-cta { height: 44px; padding: 0 14px; font-size: 13px; border-radius: 12px; }
-.stage-narrow .skip { min-height: 44px; margin-top: 8px; padding: 8px 0; font-size: 11px; }
+.stage-narrow .scroll-invite { margin-top: 8px; padding: 8px 0; font-size: 11px; }
 .stage-narrow .site-header { padding: 12px 20px; }
 .stage-narrow .brand { font-size: 17px; min-height: 44px; }
 .menu-btn, .menu-close {
@@ -1372,17 +1372,12 @@ button, input {
     font-size: 15px;
     border-radius: 22px;
   }
-  .stage-narrow .skip {
-    min-height: 0;
+  .stage-narrow .scroll-invite {
     /* Tablet camera crops the left keyboard into the center, so the desktop
-       skip offset lands on the keys. Drop the link onto the wood below. */
+       offset lands on the keys. Drop the line onto the wood below. */
     margin-top: 27vh;
     padding: 8px 14px;
-    border-radius: 999px;
-    background: rgba(10, 10, 10, 0.72);
-    color: var(--text);
     font-size: 13px;
-    text-shadow: none;
   }
 }
 
@@ -2967,7 +2962,7 @@ button, input {
 
 @media (prefers-reduced-motion: reduce) {
   .key, .fcard, .lab-row, .case-row, .keycap, .pip, .skip-to-main { transition: none; }
-  .dcin, .dctab, .avbob { animation: none; }
+  .dcin, .dctab, .avbob, .scroll-invite { animation: none; }
   .fcard:hover, .key:hover, .lab-row-link:hover, .keycap:hover, .pip:hover { translate: none; transform: none; }
   .fade-swap { transition: none; }
   .call-tile canvas { transition: none; }

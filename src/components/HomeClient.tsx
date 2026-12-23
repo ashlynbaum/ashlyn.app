@@ -28,8 +28,6 @@ import { forParam, site, splitRole, type FitRoleId } from "@/lib/site";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const DESKTOP_SKIP = 2450;
-const MOBILE_SKIP = 1556;
 
 function subscribeSearch(onStoreChange: () => void) {
   window.addEventListener("popstate", onStoreChange);
@@ -683,16 +681,7 @@ export function HomeClient() {
                   {callout.cta}
                 </a>
               </div>
-              <div>
-                <button
-                  className="skip"
-                  type="button"
-                  style={{ pointerEvents: stageFlags.heroActive ? "auto" : "none" }}
-                  onClick={() => scrollTo(narrow ? MOBILE_SKIP : DESKTOP_SKIP)}
-                >
-                  {site.copy.hero.skipLink}
-                </button>
-              </div>
+              <p className="scroll-invite">{site.copy.hero.scrollInvite}</p>
             </div>
 
             <header className="site-header" inert={menuOpen}>
