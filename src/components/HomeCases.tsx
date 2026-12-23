@@ -71,7 +71,7 @@ function CaseTile({ item }: { item: HomeCase }) {
 
   return (
     <Link
-      className="home-case"
+      className={`home-case home-case-${item.id}`}
       href={`/work/${item.id}/`}
       ref={tileRef}
       style={{ gridColumn: `span ${item.span}`, ["--c" as string]: item.color } as CSSProperties}
@@ -84,9 +84,9 @@ function CaseTile({ item }: { item: HomeCase }) {
         <span className="home-case-copy">
           <span className="home-case-where">{item.where}</span>
           <span>
-            <strong className={item.n.length > 8 ? "home-case-n home-case-n-phrase" : "home-case-n"}>{item.n}</strong>
-            <span className="home-case-msg">{item.msg}</span>
-            <span className="home-case-sub">{item.sub}</span>
+            <strong className={item.n.length > 16 ? "home-case-n home-case-n-phrase" : "home-case-n"}>{item.n}</strong>
+            {"msg" in item && item.msg ? <span className="home-case-msg">{item.msg}</span> : null}
+            {"sub" in item && item.sub ? <span className="home-case-sub">{item.sub}</span> : null}
           </span>
         </span>
         <animated.span

@@ -1598,13 +1598,12 @@
       "id": "accreditron",
       "where": "Traject · Founder & CEO",
       "title": "From first interview to acquisition",
-      "n": "0→1 govtech, from problem to customer",
+      "n": "0-1 GovTech",
       "color": "#3D7BFF",
       "visual": "/assets/cases/accreditron-audit-flow.png",
       "span": 6,
       "style": "message",
-      "msg": "Acquired by Bamboo Creative.",
-      "sub": "Plus MBIE’s first agile contract and Immigration New Zealand’s first usability research.",
+      "msg": "from problem to customer",
       "visualStyle": "art"
     }
   ],
