@@ -885,6 +885,9 @@ button, input {
   color: inherit;
   transition: opacity .15s, background .15s;
 }
+.work-rows .work-row:first-child {
+  border-top: 0;
+}
 
 .work-row-link { cursor: pointer; }
 .work-row-static { cursor: default; }
