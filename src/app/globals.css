@@ -589,11 +589,13 @@ button, input {
 .scroll-invite-label {
   color: var(--text);
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 15px;
   letter-spacing: 0.14em;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95), 0 0 12px rgba(0, 0, 0, 0.9), 0 2px 18px rgba(0, 0, 0, 0.85);
 }
 .scroll-invite-arrow {
+  width: 58px;
+  height: 70px;
   color: var(--lime);
   filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.92)) drop-shadow(0 0 14px rgba(0, 0, 0, 0.8));
   animation: invite-drift 2.8s cubic-bezier(0.45, 0, 0.25, 1) 1.8s infinite;
@@ -675,7 +677,6 @@ button, input {
   pointer-events: none;
 }
 
-.progress-row { display: flex; margin-bottom: 8px; }
 .progress-track { height: 2px; background: var(--line); }
 .progress-fill { height: 2px; background: var(--lime); }
 

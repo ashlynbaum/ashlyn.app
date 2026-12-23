@@ -125,7 +125,6 @@ export function HomeClient() {
   const heroRef = useRef<HTMLDivElement>(null);
   const scrollInviteRef = useRef<HTMLDivElement>(null);
   const progressWrapRef = useRef<HTMLDivElement>(null);
-  const progressLabelRef = useRef<HTMLSpanElement>(null);
   const progressFillRef = useRef<HTMLDivElement>(null);
   const pipRef = useRef<HTMLAnchorElement>(null);
   const menuBtnRef = useRef<HTMLButtonElement>(null);
@@ -195,9 +194,6 @@ export function HomeClient() {
       }
       if (progressWrapRef.current) {
         progressWrapRef.current.style.opacity = String(1 - m.pipOpacity);
-      }
-      if (progressLabelRef.current && progressLabelRef.current.textContent !== m.stepLabel) {
-        progressLabelRef.current.textContent = m.stepLabel;
       }
       if (progressFillRef.current) {
         progressFillRef.current.style.width = `${(progress * 100).toFixed(1)}%`;
@@ -739,9 +735,6 @@ export function HomeClient() {
             </header>
 
             <div ref={progressWrapRef} className="progress" aria-hidden="true">
-              <div className="progress-row">
-                <span ref={progressLabelRef}>{site.ui.steps[0]}</span>
-              </div>
               <div className="progress-track">
                 <div ref={progressFillRef} className="progress-fill" style={{ width: "0%" }} />
               </div>
