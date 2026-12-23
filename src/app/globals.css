@@ -1857,12 +1857,12 @@ button, input {
 .screen-shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .screen-shots img { display: block; width: 100%; height: auto; filter: drop-shadow(0 14px 24px rgba(0,0,0,.4)); }
 .screen-shots figcaption { margin-top: 8px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
-.pipe-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; margin-top: 28px; }
-.pipe-card { border: 1px solid var(--line); border-radius: 14px; padding: 14px; min-height: 180px; }
+.pipe-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 28px; }
+.pipe-card { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--line); border-radius: 14px; padding: 14px; min-height: 180px; }
 .pipe-card .n { font-weight: 800; }
 .pipe-card strong { display: block; margin: 8px 0; }
 .pipe-card p { margin: 0; color: var(--text2); font-size: 14px; line-height: 1.4; }
-.pipe-check { display: inline-block; margin-top: 12px; padding: 4px 8px; border-radius: 999px; color: #0a0a0a; font-family: var(--font-mono); font-size: 11px; }
+.pipe-check { display: inline-block; align-self: flex-start; max-width: 100%; margin-top: auto; padding: 4px 8px; border-radius: 999px; color: #0a0a0a; font-family: var(--font-mono); font-size: 11px; line-height: 1.35; white-space: normal; overflow-wrap: anywhere; }
 .pipe-stack { margin-top: 18px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
 .eval-table { width: 100%; border-collapse: collapse; margin-top: 24px; }
 .eval-table th, .eval-table td { text-align: left; padding: 12px 10px; border-top: 1px solid var(--line); vertical-align: top; }

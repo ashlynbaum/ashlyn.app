@@ -502,7 +502,7 @@
           "stage": "Pull",
           "what": "The next issue is the one due soonest",
           "how": "The queue sorts purely by milestone due date",
-          "fail": ""
+          "fail": "The issue is skipped, and Build does not start. A person stays in the loop."
         },
         {
           "stage": "Follow-ups",
@@ -513,14 +513,14 @@
         {
           "stage": "Test",
           "what": "Nothing breaks what already works",
-          "how": "",
-          "fail": ""
+          "how": "Tests that cover the change run during Build. The full suite runs on the pull request before Merge.",
+          "fail": "The change stays unmerged. If the factory is blocked, a person decides."
         },
         {
           "stage": "Merge",
           "what": "Changes land cleanly, one at a time",
           "how": "A merge gate checks each run before it merges",
-          "fail": ""
+          "fail": "A failed check holds the pull request. It does not merge. A person stays in the loop."
         }
       ],
       "callsTitle": "Three things we changed",
@@ -544,7 +544,7 @@
       "results": [
         {
           "n": "50x",
-          "what": "faster shipping."
+          "what": "faster shipping. The factory ships code 24 hours a day without a person, unless it is blocked."
         },
         {
           "n": "1,500+",
@@ -1586,7 +1586,7 @@
     {
       "id": "accreditron",
       "where": "Traject · Founder & CEO",
-      "title": "From first interview to acquisition",
+      "title": "From problem to customer",
       "n": "0-1 GovTech",
       "color": "#3D7BFF",
       "visual": "/assets/cases/accreditron-audit-flow.png",
