@@ -1136,12 +1136,8 @@
       ],
       "results": [
         {
-          "n": "5",
-          "what": "words in each part. A queued set is two parts, about 35 seconds each."
-        },
-        {
-          "n": "24h",
-          "what": "minimum before a scheduled post. A failed check blocks it."
+          "n": "about 6¢",
+          "what": "estimated cost of the latest published video."
         }
       ],
       "artifacts": [],
