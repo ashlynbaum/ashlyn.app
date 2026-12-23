@@ -69,7 +69,7 @@ export function AboutStory() {
         <p className="about-now">
           <span className="about-now-dot" aria-hidden="true" />
           <span className="about-now-label">Now</span>
-          {site.about.now}
+          <span className="about-now-text">{site.about.now}</span>
         </p>
       </div>
     </div>

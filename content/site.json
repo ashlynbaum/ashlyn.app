@@ -67,8 +67,9 @@
       "status": "hidden until real quotes exist"
     },
     "contact": {
-      "heading": "Building something ambitious? Let’s talk.",
-      "status": "Currently running Valley AI, and always up for a conversation about the right product leadership role. Based in Austin, open to remote or Seattle.",
+      "heading": "Let’s build something together",
+      "status": "I’m drawn to ambitious teams, meaningful problems and people who care deeply about what they build.",
+      "statusFollow": "Whether you’re looking for a product leader or a hands-on partner to help bring something new to life, I’d love to hear from you.",
       "links": {
         "email": "mailto:hey@ashlyn.app",
         "linkedin": "https://www.linkedin.com/in/ashlynbaum",
@@ -1269,7 +1270,7 @@
   ],
   "heroCallouts": {
     "Now": {
-      "text": "Now: AI factories and go-to-market for product teams at Valley AI",
+      "text": "Now: helping product teams rethink how they build with AI",
       "cta": "See the work",
       "go": null
     },
@@ -1609,10 +1610,10 @@
     "caption": "Paris, proof I leave the laptop sometimes",
     "title": "Hi, I’m Ashlyn.",
     "paragraphs": [
-      "I’m a product leader, former founder and software engineer based in Austin, Texas. For over 13 years, I’ve worked at the intersection of strategy, design, engineering and delivery, bringing ideas to life and growing products into meaningful businesses.",
-      "I started my career in engineering before founding Traject, a product and research studio. We pioneered new approaches to digital product development for the New Zealand government and built Accreditron, which was later acquired by Bamboo Creative.",
-      "Since then, I’ve built and scaled products at OneSignal, Gig Wage and Freshpaint, including two YC-backed companies.",
-      "These days, I’m particularly interested in how AI is changing what we build, how we build it and how we organize teams around it.",
+      "I’m a product leader, former founder and software engineer based in Austin, Texas. For over 13 years, I’ve worked at the intersection of strategy, design, engineering and delivery, building products and teams across startups and established technology companies.",
+      "I started out as a software engineer before founding Traject, a product and research studio. We pioneered new approaches to digital product development for the New Zealand government and built Accreditron, which was later acquired by Bamboo Creative.",
+      "Since then, I’ve built and scaled products at OneSignal, Gig Wage and Freshpaint, growing new revenue streams, bringing products to market and leading teams through technological change.",
+      "Through Valley AI, I’ve been exploring how artificial intelligence can transform both the products we build and the way teams build them.",
       "I still build. For me, making things is as much a way of thinking as it is a way of working."
     ],
     "facts": [
@@ -1629,6 +1630,6 @@
         "label": "company acquired"
       }
     ],
-    "now": "Running Valley AI, a product and AI transformation practice in Austin, TX."
+    "now": "Building with AI in Austin, TX. Open to full-time product leadership roles and select fractional engagements."
   }
 }

@@ -928,6 +928,9 @@ export function HomeClient() {
           <p className="status">
             {site.copy.contact.status}
           </p>
+          <p className="status">
+            {site.copy.contact.statusFollow}
+          </p>
           <div className="contact-keys">
             <a
               className="keycap"

@@ -1146,6 +1146,7 @@ button, input {
 }
 
 .status { margin: 28px 0 0; font-size: 20px; color: var(--text2); max-width: 68ch; text-wrap: pretty; }
+.contact .status + .status { margin-top: 14px; }
 .contact-keys { display: flex; gap: 16px; margin-top: 48px; align-items: center; flex-wrap: wrap; }
 
 .keycap {
@@ -2334,9 +2335,10 @@ button, input {
 .about-fact:hover { transform: translateY(3px); box-shadow: 0 3px 0 #bdbdbd; }
 .about-fact strong { font-weight: 800; font-size: 40px; letter-spacing: -0.04em; line-height: 1; }
 .about-fact span { font-family: var(--font-mono); font-size: 11px; color: #404040; }
-.about-now { display: flex; align-items: center; gap: 10px; margin: 32px 0 0; padding-top: 20px; border-top: 1px solid var(--line); font-size: 16px; color: var(--text2); }
-.about-now-dot { width: 8px; height: 8px; border-radius: 50%; background: #c6ff3d; box-shadow: 0 0 10px #c6ff3d; flex: none; }
-.about-now-label { font-family: var(--font-mono); font-size: 11px; color: #c6ff3d; }
+.about-now { display: flex; align-items: flex-start; gap: 10px; margin: 32px 0 0; padding-top: 20px; border-top: 1px solid var(--line); font-size: 16px; color: var(--text2); }
+.about-now-dot { width: 8px; height: 8px; margin-top: 0.45em; border-radius: 50%; background: #c6ff3d; box-shadow: 0 0 10px #c6ff3d; flex: none; }
+.about-now-label { font-family: var(--font-mono); font-size: 11px; line-height: 1.45; color: #c6ff3d; flex: none; }
+.about-now-text { min-width: 0; line-height: 1.45; }
 
 @media (prefers-reduced-motion: reduce) {
   .result-card, .pipe-card, .case-hero, .case-phones .phone-frame { transition: none; }
