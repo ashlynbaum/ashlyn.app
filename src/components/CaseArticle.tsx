@@ -54,7 +54,7 @@ export function CaseArticle({ id, study }: { id: string; study: CaseStudy }) {
           <span className="back-desktop">{site.ui.backHome}</span>
           <span className="back-mobile">{site.ui.back}</span>
         </BackLink>
-        <nav className="case-tabs" aria-label="Case studies">
+        <nav className="case-tabs" aria-label={study.labOnly ? "Projects" : "Case studies"}>
           {caseTabs.map((tab) => (
             <Link
               key={tab.id}
@@ -70,7 +70,11 @@ export function CaseArticle({ id, study }: { id: string; study: CaseStudy }) {
       <main id="main-content">
         <article className="case-article">
           <p className="case-kicker" style={{ color: study.color }}>
-            {study.kicker ? `${study.kicker} · ${study.where}` : `${site.ui.caseKicker} ${study.where}`}
+            {study.kicker
+              ? `${study.kicker} · ${study.where}`
+              : study.labOnly
+                ? study.where
+                : `${site.ui.caseKicker} ${study.where}`}
           </p>
           <h1>{study.title}</h1>
           <p className="case-dek">{study.dek}</p>

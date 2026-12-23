@@ -2875,7 +2875,7 @@ button, input {
   .email-inline.desktop-only { margin-left: 16px; }
 }
 
-@media (max-width: 1200px) {
+@media (max-width: 1440px) {
   .work-row {
     display: block;
     min-height: 0;
@@ -2918,7 +2918,7 @@ button, input {
   }
 }
 
-@media (min-width: 768px) and (max-width: 1200px) {
+@media (min-width: 768px) and (max-width: 1440px) {
   .section { padding-left: 40px; padding-right: 40px; }
   .work-row { padding: 8px 0; }
   .work-name { font-size: 24px; }

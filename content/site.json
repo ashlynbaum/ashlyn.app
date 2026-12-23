@@ -469,14 +469,12 @@
         {
           "n": "03",
           "h": "Pull",
-          "p": "The factory takes the next issue, by due date.",
-          "check": "TODO: check"
+          "p": "The factory takes the next issue, by due date."
         },
         {
           "n": "04",
           "h": "Build",
-          "p": "Agents write the code and open a pull request.",
-          "check": "TODO: check"
+          "p": "Agents write the code and open a pull request."
         },
         {
           "n": "05",
@@ -497,7 +495,6 @@
           "check": "Human review"
         }
       ],
-      "pipeStack": "TODO: the tools and models the factory runs on (e.g. Claude, Cursor, Linear, GitHub Actions, Heroku)",
       "evalTitle": "Guardrails: how the factory stays honest",
       "evalLine": "Speed only counts if the work is right. These are the checks every change passes before it reaches a customer.",
       "evals": [
@@ -505,7 +502,7 @@
           "stage": "Pull",
           "what": "The next issue is the one due soonest",
           "how": "The queue sorts purely by milestone due date",
-          "fail": "TODO"
+          "fail": ""
         },
         {
           "stage": "Follow-ups",
@@ -516,14 +513,14 @@
         {
           "stage": "Test",
           "what": "Nothing breaks what already works",
-          "how": "TODO: the suite, and how it is split across workers",
-          "fail": "TODO"
+          "how": "",
+          "fail": ""
         },
         {
           "stage": "Merge",
           "what": "Changes land cleanly, one at a time",
           "how": "A merge gate checks each run before it merges",
-          "fail": "TODO"
+          "fail": ""
         }
       ],
       "callsTitle": "Three things we changed",
@@ -547,7 +544,7 @@
       "results": [
         {
           "n": "50x",
-          "what": "faster shipping. TODO: faster than what, measured how."
+          "what": "faster shipping."
         },
         {
           "n": "1,500+",
