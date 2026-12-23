@@ -5,10 +5,8 @@ import { site, type FitRoleId } from "@/lib/site";
 type Props = {
   role: FitRoleId | null;
   fading: boolean;
-  copied: boolean;
   compact?: boolean;
   onPick: (role: FitRoleId | null) => void;
-  onCopy: () => void;
   onViewRoles: () => void;
 };
 
@@ -97,7 +95,6 @@ export function FitSection({ role, fading, compact, onPick, onViewRoles }: Props
           ))}
         </div>
       </div>
-      <p className="fit-share">Share this view: {selected.url}</p>
     </div>
   );
 }

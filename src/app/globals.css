@@ -2161,7 +2161,6 @@ button, input {
 .fit-proof-n { font-weight: 800; font-size: 42px; letter-spacing: -0.04em; line-height: 1; color: var(--sel); white-space: nowrap; }
 .fit-proof-what { display: block; font-size: 15px; line-height: 1.4; color: var(--text2); }
 .fit-proof-where { display: block; margin-top: 4px; font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
-.fit-share { margin: 14px 0 0; font-family: var(--font-mono); font-size: 11px; color: #737373; }
 
 .home-cases { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 20px; row-gap: 32px; align-items: start; margin-top: 20px; }
 .home-case { display: block; color: #fafafa; text-decoration: none; min-width: 0; }

@@ -97,7 +97,6 @@ export function HomeClient() {
   const role = picked === undefined ? urlRole : picked;
   const fitRole = role ?? (site.fitQuestion.default as FitRoleId);
   const [fading, setFading] = useState(false);
-  const [copied, setCopied] = useState(false);
   const [emailCopied, setEmailCopied] = useState(false);
   const emailTimer = useRef<number | null>(null);
   const [menu, setMenu] = useState(false);
@@ -134,7 +133,6 @@ export function HomeClient() {
   const menuSheetRef = useRef<HTMLElement>(null);
   const menuCloseRef = useRef<HTMLButtonElement>(null);
   const fadeTimer = useRef<number | null>(null);
-  const copyTimer = useRef<number | null>(null);
 
   const kind = stageKind(view.w, view.h);
   const scrollSpan = spanFor(kind);
@@ -345,7 +343,6 @@ export function HomeClient() {
   useEffect(() => {
     return () => {
       if (fadeTimer.current) window.clearTimeout(fadeTimer.current);
-      if (copyTimer.current) window.clearTimeout(copyTimer.current);
     };
   }, []);
 
@@ -462,7 +459,6 @@ export function HomeClient() {
     if (chosen === fitRole && picked !== undefined) return;
     const apply = () => {
       setPicked(chosen);
-      setCopied(false);
       setFading(false);
       const url = new URL(window.location.href);
       const key = Object.entries(forParam).find(([param, id]) => id === chosen && param !== "health")?.[0];
@@ -506,40 +502,6 @@ export function HomeClient() {
     setEmailCopied(true);
     if (emailTimer.current) window.clearTimeout(emailTimer.current);
     emailTimer.current = window.setTimeout(() => setEmailCopied(false), 1800);
-  };
-
-  const copyLink = async () => {
-    const url = site.fitRoles[fitRole].url.startsWith("http")
-      ? site.fitRoles[fitRole].url
-      : `https://${site.fitRoles[fitRole].url}`;
-    let ok = false;
-    try {
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(url);
-        ok = true;
-      }
-    } catch {
-      ok = false;
-    }
-    if (!ok) {
-      try {
-        const area = document.createElement("textarea");
-        area.value = url;
-        area.setAttribute("readonly", "");
-        area.style.position = "fixed";
-        area.style.opacity = "0";
-        document.body.appendChild(area);
-        area.select();
-        ok = document.execCommand("copy");
-        document.body.removeChild(area);
-      } catch {
-        ok = false;
-      }
-    }
-    if (!ok) return;
-    setCopied(true);
-    if (copyTimer.current) window.clearTimeout(copyTimer.current);
-    copyTimer.current = window.setTimeout(() => setCopied(false), 1600);
   };
 
   // The booking bubble stays fixed once it appears. Hide it over the contact
@@ -685,9 +647,7 @@ export function HomeClient() {
                     compact={false}
                     role={fitRole}
                     fading={fading}
-                    copied={copied}
                     onPick={pickRole}
-                    onCopy={copyLink}
                     onViewRoles={viewRoles}
                   />
                 </div>
@@ -705,7 +665,7 @@ export function HomeClient() {
                   pointerEvents: stageFlags.screenActive ? "auto" : "none",
                 }}
               >
-                <FitSection compact={phone} role={fitRole} fading={fading} copied={copied} onPick={pickRole} onCopy={copyLink} onViewRoles={viewRoles} />
+                <FitSection compact={phone} role={fitRole} fading={fading} onPick={pickRole} onViewRoles={viewRoles} />
               </div>
             )}
 
