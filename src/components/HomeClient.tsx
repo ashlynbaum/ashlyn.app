@@ -761,9 +761,6 @@ export function HomeClient() {
                       </a>
                     );
                   })}
-                  <Link className="resume" href={site.ui.resumeHref}>
-                    {site.ui.resume}
-                  </Link>
                 </nav>
               )}
             </header>
@@ -803,9 +800,6 @@ export function HomeClient() {
                     </a>
                   );
                 })}
-                <Link className="menu-resume" href={site.ui.resumeHref} onClick={() => setMenu(false)}>
-                  {site.ui.resume}
-                </Link>
               </nav>
             )}
         </div>
