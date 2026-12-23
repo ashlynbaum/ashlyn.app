@@ -891,13 +891,15 @@ export function HomeClient() {
                     />
                     <span className="work-name">{item.name}</span>
                     <span className="work-title work-title-desktop">{parts.title}</span>
-                    <span className="work-years">
-                      {parts.years}
-                      {siteLabel ? <span className="work-site">{siteLabel}</span> : null}
-                    </span>
+                    <span className="work-years">{parts.years}</span>
                     <span className="work-desc work-desc-desktop">{item.desc}</span>
                     <span className="work-case" style={{ color, ["--case" as string]: color }}>
-                      {caseId ? (
+                      {siteLabel ? (
+                        <>
+                          <span className="case-sweep">{siteLabel}</span>
+                          <span className="case-arrow case-arrow-out" aria-hidden="true">↗</span>
+                        </>
+                      ) : caseId ? (
                         <>
                           <span className="case-sweep">{site.ui.caseStudy.replace(/\s*→\s*$/, "")}</span>
                           <span className="case-arrow" aria-hidden="true">→</span>
@@ -911,12 +913,6 @@ export function HomeClient() {
                     <span className="work-title">
                       {parts.title}
                       {parts.years ? ` · ${parts.years}` : ""}
-                      {siteLabel ? (
-                        <>
-                          {" · "}
-                          <span className="work-site">{siteLabel}</span>
-                        </>
-                      ) : null}
                     </span>
                     <span className="work-desc">{item.desc}</span>
                   </span>

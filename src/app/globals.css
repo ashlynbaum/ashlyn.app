@@ -875,7 +875,7 @@ button, input {
 
 .work-row {
   display: grid;
-  grid-template-columns: 20px minmax(330px, 3.6fr) 180px 108px minmax(0, 5fr) 110px;
+  grid-template-columns: 20px minmax(330px, 3.6fr) 180px 92px minmax(0, 5fr) 128px;
   gap: 22px;
   align-items: center;
   min-height: 76px;
@@ -931,19 +931,6 @@ button, input {
 }
 .work-title { color: var(--text2); }
 .work-years { color: var(--muted); font-variant-numeric: tabular-nums; }
-.work-years .work-site {
-  display: block;
-  margin-top: 3px;
-  color: var(--row, var(--text));
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  font-variant-numeric: normal;
-}
-.work-title .work-site {
-  color: var(--row, var(--text));
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
 .work-desc { font-size: 16px; line-height: 1.45; color: var(--text2); text-wrap: pretty; }
 .work-case {
   justify-self: end;
@@ -954,6 +941,9 @@ button, input {
 .work-row-link .work-case {
   opacity: 0;
   transition: opacity 0.15s ease;
+}
+.work-row-link .work-case:has(.case-arrow-out) {
+  opacity: 1;
 }
 .work-row-link:is(:hover, :focus-visible) .work-case {
   opacity: 1;
@@ -969,6 +959,8 @@ button, input {
 .work-row:hover .case-sweep { background-size: 100% 45%; }
 .work-row .case-arrow { transition: transform .3s; }
 .work-row:hover .case-arrow { transform: translateX(6px); }
+.work-row:hover .case-arrow-out,
+.work-row:focus-visible .case-arrow-out { transform: translate(3px, -3px); }
 .case-arrow {
   display: inline-block;
   margin-left: 0.35em;
@@ -981,6 +973,9 @@ button, input {
 .work-row-link:is(:hover, :focus-visible) .case-arrow,
 .case-row:is(:hover, :focus-visible) .case-arrow {
   transform: translateX(6px);
+}
+.work-row-link:is(:hover, :focus-visible) .case-arrow-out {
+  transform: translate(3px, -3px);
 }
 
 .about-grid {
