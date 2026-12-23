@@ -367,7 +367,8 @@ export function CaseArticle({ id, study }: { id: string; study: CaseStudy }) {
           {study.nextHref && study.nextLabel ? (
             <p className="case-next">
               <Link href={study.nextHref}>
-                {study.nextLabel}{" "}
+                {study.nextLabel}
+                {"\u00A0"}
                 <span aria-hidden="true">→</span>
               </Link>
             </p>
