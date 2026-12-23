@@ -568,7 +568,7 @@
       "color": "#C6FF3D",
       "where": "Freshpaint · AI Products",
       "title": "From a feature request to a product strategy",
-      "dek": "Customers asked for session replay. I shipped conversion rate optimization (CRO) built for healthcare, led by AI, and 45 of our 270 customers, about 1 in 6, were using it within two weeks of launch.",
+      "dek": "Customers asked for session replay. I shipped conversion rate optimization (CRO) built for healthcare, led by AI.",
       "meta": [
         {
           "k": "Role",
@@ -635,14 +635,6 @@
         {
           "n": "20",
           "what": "customers asked for early access before launch, each through their account manager."
-        },
-        {
-          "n": "1 in 6",
-          "what": "customers (45 of 270) using it within two weeks of launch."
-        },
-        {
-          "n": "500h",
-          "what": "of agency time one customer saved, building personas with Freshpaint AI."
         }
       ],
       "artifacts": [],
