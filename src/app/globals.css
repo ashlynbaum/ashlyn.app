@@ -1564,6 +1564,16 @@ button, input {
   font-family: var(--font-mono);
   font-size: 13px;
 }
+.case-kicker a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.case-kicker a:hover,
+.case-kicker a:focus-visible {
+  color: var(--lime);
+}
+.case-kicker-tail { white-space: nowrap; }
 .case-visit { margin: 18px 0 0; }
 .case-visit a {
   display: inline-flex;

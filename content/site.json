@@ -414,6 +414,8 @@
     "valleyai": {
       "color": "#2EE6C5",
       "where": "Valley AI · Navable",
+      "siteHref": "https://valleyai.pro",
+      "siteLabel": "valleyai.pro",
       "title": "A code factory that ships 50x faster",
       "dek": "Navable needed a whole new product, fast, in a domain where nobody on the team was an expert. With a small team, I helped build a code factory: people write the spec and judge the result, and agents do the building, testing and merging in between.",
       "meta": [
