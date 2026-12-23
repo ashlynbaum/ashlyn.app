@@ -294,7 +294,7 @@
       "c": "#FF5C39",
       "name": "Freshpaint",
       "role": "Principal PM, AI · 2024-26",
-      "desc": "Built the AI marketing analysis and recommendations product: a live demo with real customers on stage presenting their data analysis, even as first-time users."
+      "desc": "Built the AI marketing analysis and recommendations product: 1 in 6 customers (45 of 270) using it within two weeks."
     },
     {
       "c": "#3D7BFF",
@@ -1573,11 +1573,11 @@
       "id": "freshpaint",
       "where": "Freshpaint · AI products",
       "title": "From a feature request to a product strategy",
-      "n": "Live",
+      "n": "1 in 6",
       "color": "#C6FF3D",
       "visual": "/assets/cases/freshpaint-ai.jpg",
       "span": 6,
-      "msg": "demo with real customers on stage presenting their data analysis, even as first-time users.",
+      "msg": "45 of 270 customers using it within two weeks.",
       "sub": "A feature request became a CRO product for healthcare.",
       "style": "message"
     },
