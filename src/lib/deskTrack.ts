@@ -144,7 +144,14 @@ export function cameraLayout(
   const y = (height - VIDEO_H * scale) / 2;
 
   let pzEnd = 1.6;
-  if (kind === "desktop") pzEnd = width / (MONITOR_GLASS_W * scale);
+  const deskMargin = 12;
+  if (kind === "desktop") {
+    // Fit the settled monitor inside the viewport so the last proof stays on screen.
+    pzEnd = Math.min(
+      width / (MONITOR_GLASS_W * scale),
+      (height - deskMargin * 2) / (MONITOR_GLASS_H * scale),
+    );
+  }
   if (kind === "tablet") pzEnd = (1.1 * width) / (MONITOR_GLASS_W * scale);
   const pz = 1 + ez * (pzEnd - 1);
 
@@ -152,7 +159,16 @@ export function cameraLayout(
   let py = 0;
   if (kind === "desktop") {
     px = ez * (width / 2 - (x + MCX * scale));
-    py = ez * (height / 2 + 40 - (y + MCY * scale));
+    const settledHalf = (MONITOR_GLASS_H * scale * pzEnd) / 2;
+    const unshiftedCenter = y + MCY * scale;
+    const centered = height / 2 - unshiftedCenter;
+    // Keep the settled glass, including the Daily proof, inside the stage.
+    const minShift = deskMargin + settledHalf - unshiftedCenter;
+    const maxShift = height - deskMargin - settledHalf - unshiftedCenter;
+    const shift = minShift <= maxShift
+      ? clamp(centered + 40, minShift, maxShift)
+      : centered;
+    py = ez * shift;
   }
 
   return {

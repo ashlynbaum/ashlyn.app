@@ -46,8 +46,6 @@ export type CaseStudy = {
   color: string;
   where: string;
   kicker?: string;
-  siteHref?: string;
-  siteLabel?: string;
   visitHref?: string;
   visitLabel?: string;
   title: string;

@@ -39,37 +39,6 @@ function PhoneFrame({
   );
 }
 
-function CaseKicker({ study }: { study: CaseStudy }) {
-  const [company, ...rest] = study.where.split(" · ");
-  const prefix = study.kicker
-    ? `${study.kicker} · `
-    : study.labOnly
-      ? ""
-      : `${site.ui.caseKicker} `;
-  const tail = rest.length ? ` · ${rest.join(" · ")}` : "";
-
-  if (!study.siteHref) {
-    return (
-      <>
-        {prefix}
-        {study.where}
-      </>
-    );
-  }
-
-  return (
-    <>
-      {prefix}
-      {company}
-      {" · "}
-      <a href={study.siteHref} target="_blank" rel="noopener noreferrer">
-        {study.siteLabel ?? study.siteHref}
-      </a>
-      {tail ? <span className="case-kicker-tail">{tail}</span> : null}
-    </>
-  );
-}
-
 export function CaseArticle({ id, study }: { id: string; study: CaseStudy }) {
   const showDraft = site.showDraftSections;
   let section = 0;
@@ -101,7 +70,11 @@ export function CaseArticle({ id, study }: { id: string; study: CaseStudy }) {
       <main id="main-content">
         <article className="case-article">
           <p className="case-kicker" style={{ color: study.color }}>
-            <CaseKicker study={study} />
+            {study.kicker
+              ? `${study.kicker} · ${study.where}`
+              : study.labOnly
+                ? study.where
+                : `${site.ui.caseKicker} ${study.where}`}
           </p>
           <h1>{study.title}</h1>
           <p className="case-dek">{study.dek}</p>

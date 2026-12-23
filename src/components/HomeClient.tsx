@@ -133,10 +133,18 @@ export function HomeClient() {
   const fadeTimer = useRef<number | null>(null);
 
   const kind = stageKind(view.w, view.h);
-  const scrollSpan = spanFor(kind);
+  const baseSpan = spanFor(kind);
   const narrow = kind !== "desktop";
   const phone = kind === "phone";
   const sheet = kind !== "desktop";
+  const [sheetTravel, setSheetTravel] = useState(0);
+  const sheetTravelRef = useRef(0);
+  sheetTravelRef.current = sheet ? sheetTravel : 0;
+  const baseSpanRef = useRef(baseSpan);
+  baseSpanRef.current = baseSpan;
+  // Phone and tablet fit sheets are taller than the stage. Extra scroll reveals
+  // the Daily proof before the stage releases onto Career journey.
+  const scrollSpan = baseSpan + (sheet ? sheetTravel : 0);
 
   const applyMotion = useCallback(
     (progress: number) => {
@@ -263,14 +271,51 @@ export function HomeClient() {
     applyMotion(progressRef.current);
   }, [applyMotion, mobile, reduce, view]);
 
+  const measureSheet = useCallback(() => {
+    const el = fitScreenRef.current;
+    if (!el || stageKind(window.innerWidth, window.innerHeight) === "desktop") {
+      setSheetTravel((prev) => (prev === 0 ? prev : 0));
+      return;
+    }
+    const overflow = Math.max(0, Math.round(el.scrollHeight - el.clientHeight));
+    setSheetTravel((prev) => (prev === overflow ? prev : overflow));
+  }, []);
+
+  useLayoutEffect(() => {
+    measureSheet();
+  }, [measureSheet, fitRole, view, viewportReady, sheet]);
+
+  useEffect(() => {
+    const el = fitScreenRef.current;
+    if (!el) return;
+    const observer = new ResizeObserver(() => measureSheet());
+    observer.observe(el);
+    if (el.firstElementChild) observer.observe(el.firstElementChild);
+    return () => observer.disconnect();
+  }, [measureSheet, sheet]);
+
   useEffect(() => {
     applyMotion(progressRef.current);
     const trigger = ScrollTrigger.create({
       trigger: stageRef.current,
       start: "top top",
-      end: () => `+=${scrollSpan}`,
+      end: () => `+=${baseSpanRef.current + sheetTravelRef.current}`,
       scrub: true,
-      onUpdate: (self) => applyMotion(self.progress),
+      onUpdate: (self) => {
+        const base = baseSpanRef.current;
+        const travel = sheetTravelRef.current;
+        const total = base + travel;
+        const scrolled = self.progress * total;
+        const camera = base <= 0 ? 1 : Math.min(1, scrolled / base);
+        applyMotion(camera);
+        const sheetEl = fitScreenRef.current;
+        if (sheetEl && travel > 0) {
+          const t = scrolled <= base ? 0 : Math.min(1, (scrolled - base) / travel);
+          sheetEl.scrollTop = t * travel;
+        } else if (sheetEl && scrolled <= base) {
+          sheetEl.scrollTop = 0;
+        }
+      },
     });
     return () => trigger.kill();
   }, [scrollSpan, applyMotion]);

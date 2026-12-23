@@ -174,7 +174,8 @@ button, input {
   inset: 0;
   background: var(--bg);
   /* The screen sits a little right of centre in the final shot, so the left inset is smaller to match the nav. */
-  padding: 108px 72px 28px 72px;
+  /* Leave room under the last proof so the booking bubble does not cover it. */
+  padding: 108px 72px 108px 72px;
   display: flex;
   flex-direction: column;
 }
@@ -1420,19 +1421,20 @@ button, input {
   inset: 0;
   z-index: 5;
   background: var(--bg);
-  padding: 76px 20px 24px;
+  padding: 76px 20px 128px;
   overflow: auto;
   /* Chain to the page at the end of the sheet so the stage can scroll on to the work. */
   overscroll-behavior: auto;
 }
 .fit-screen-wide {
-  padding: 96px 48px 32px;
+  padding: 96px 48px 128px;
 }
 .fit-screen-wide .fit-inner {
   position: relative;
   inset: auto;
   width: 100%;
-  height: 100%;
+  height: auto;
+  min-height: 100%;
   padding: 0;
   background: transparent;
 }
@@ -1448,7 +1450,7 @@ button, input {
   .fit-screen-wide .fit-proof-n { font-size: 32px; }
 }
 @media (max-width: 820px) {
-  .fit-screen-wide { padding: 88px 28px 28px; }
+  .fit-screen-wide { padding: 88px 28px 128px; }
   .fit-screen-wide .fit-q-head { display: block; }
   .fit-screen-wide .fit-q-line { margin-top: 12px; max-width: none; }
   .fit-screen-wide .fit-answer { grid-template-columns: 1fr; }
@@ -1564,16 +1566,6 @@ button, input {
   font-family: var(--font-mono);
   font-size: 13px;
 }
-.case-kicker a {
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.case-kicker a:hover,
-.case-kicker a:focus-visible {
-  color: var(--lime);
-}
-.case-kicker-tail { white-space: nowrap; }
 .case-visit { margin: 18px 0 0; }
 .case-visit a {
   display: inline-flex;
@@ -2822,7 +2814,7 @@ button, input {
   .work-desc-desktop, .work-title-desktop, .case-col, .lab-desktop { display: none; }
   .lab-mobile, .case-mobile { display: block; }
   .about-grid { grid-template-columns: 1fr; gap: 28px; }
-  .fit-screen { padding: 76px 20px 24px; }
+  .fit-screen { padding: 76px 20px 128px; }
   .fit-compact.fit-question { display: flex; flex-direction: column; }
   .fit-compact .fit-q-head { display: block; }
   .fit-compact.fit-question h2 { font-size: 30px; }

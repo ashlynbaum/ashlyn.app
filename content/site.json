@@ -51,7 +51,7 @@
         "link": "Grab 20 minutes with me →"
       }
     },
-    "workHeading": "Where I’ve worked",
+    "workHeading": "Career journey",
     "about": {
       "label": "About",
       "lead": "I turn ambiguous problems into products that drive adoption, retention and revenue.",
@@ -93,7 +93,7 @@
       "hi": [
         "Freshpaint",
         "Valley AI",
-        "Software engineer"
+        "Software engineering"
       ],
       "url": "ashlyn.app/?for=ai",
       "caseId": "freshpaint",
@@ -210,7 +210,7 @@
         "Gig Wage",
         "Forsyth Barr",
         "Flux Federation",
-        "Accreditron"
+        "Traject / Accreditron"
       ],
       "url": "ashlyn.app/?for=regulated",
       "caseId": "freshpaint",
@@ -248,10 +248,10 @@
       "rolesAction": "View 0→1 roles",
       "line": "Founded Accreditron and took it from first interviews to acquisition; launched Forsyth Barr’s first consumer product.",
       "hi": [
-        "Accreditron",
+        "Traject / Accreditron",
         "Forsyth Barr",
         "Valley AI",
-        "Software engineer"
+        "Software engineering"
       ],
       "url": "ashlyn.app/?for=0to1",
       "caseId": "accreditron",
@@ -287,51 +287,51 @@
     {
       "c": "#C6FF3D",
       "name": "Valley AI",
-      "role": "Founder · 2026-now",
-      "desc": "Product and AI transformation; stood up an AI factory for Navable.",
+      "role": "Founder · 2026–present",
+      "desc": "Helping product teams adopt AI-native ways of working, from product strategy to engineering and delivery.",
       "href": "https://valleyai.pro"
     },
     {
       "c": "#FF5C39",
       "name": "Freshpaint",
-      "role": "Principal PM, AI · 2024-26",
-      "desc": "Built the AI marketing analysis and recommendations product: 1 in 6 customers (45 of 270) using it within two weeks."
+      "role": "Principal PM, AI · 2024–26",
+      "desc": "Led AI product strategy and development across two engineering teams. Shipped six AI products in eight weeks, with one reaching 17% customer adoption within two weeks."
     },
     {
       "c": "#3D7BFF",
       "name": "OneSignal",
-      "role": "Senior PM · 2022-24",
-      "desc": "Grew Email from emerging product to 6x revenue within a year, and improved trust and deliverability."
+      "role": "Senior PM, Channels · 2022–24",
+      "desc": "Led the email and SMS product portfolio, growing email revenue 6× in 12 months and expanding the platform’s messaging capabilities."
     },
     {
       "c": "#B07CFF",
       "name": "Gig Wage",
-      "role": "Senior PM · 2021-22",
-      "desc": "26x revenue through experimentation; a launch that doubled the user base."
+      "role": "Senior PM · 2021–22",
+      "desc": "Drove 26× revenue growth through product experimentation and launched a new product that doubled the B2B2C user base."
     },
     {
       "c": "#C6FF3D",
       "name": "Flux Federation",
-      "role": "Group PM · 2020-21",
-      "desc": "Led a four-team enterprise portfolio and the company’s most successful client project."
+      "role": "Group PM · 2020–21",
+      "desc": "Led a four-team enterprise product portfolio spanning communications and security, overseeing product strategy and complex client delivery."
     },
     {
       "c": "#FF5C39",
       "name": "Forsyth Barr",
-      "role": "Head of Product · 2019-20",
-      "desc": "Launched their first consumer product; grew the team from 2 to 15+ in nine months."
+      "role": "Head of Product · 2019–20",
+      "desc": "Led the launch of the company’s first consumer digital product and scaled the product development team from 2 to 15+ in nine months."
     },
     {
       "c": "#3D7BFF",
-      "name": "Accreditron",
-      "role": "Founding CEO · 2016-20",
-      "desc": "Founded and built to recurring revenue and a team of 15, then acquired."
+      "name": "Traject / Accreditron",
+      "role": "Founder & CEO · 2016–20",
+      "desc": "Founded a product and research studio, grew a team of 15 and built a recurring-revenue SaaS product acquired by Bamboo Creative."
     },
     {
       "c": "#FF5C39",
-      "name": "Software engineer",
-      "role": "Full-stack engineer · pre-2016",
-      "desc": "Three years writing production code, full stack, mostly JavaScript and Ruby on Rails. I was on a rapid prototyping team before founding Accreditron."
+      "name": "Software engineering",
+      "role": "Full-stack engineer · Pre-2016",
+      "desc": "Spent three years building production software and rapidly prototyping new products using JavaScript and Ruby on Rails."
     }
   ],
   "workPreviews": {
@@ -379,7 +379,7 @@
   "caseFor": {
     "Freshpaint": "freshpaint",
     "OneSignal": "onesignal",
-    "Accreditron": "accreditron"
+    "Traject / Accreditron": "accreditron"
   },
   "caseSummaries": [
     {
@@ -414,8 +414,6 @@
     "valleyai": {
       "color": "#2EE6C5",
       "where": "Valley AI · Navable",
-      "siteHref": "https://valleyai.pro",
-      "siteLabel": "valleyai.pro",
       "title": "A code factory that ships 50x faster",
       "dek": "Navable needed a whole new product, fast, in a domain where nobody on the team was an expert. With a small team, I helped build a code factory: people write the spec and judge the result, and agents do the building, testing and merging in between.",
       "meta": [
