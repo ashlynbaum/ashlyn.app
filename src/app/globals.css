@@ -516,15 +516,6 @@ button, input {
 
 .hero h1 span { color: var(--lime); }
 
-.hero-proof {
-  margin: 22px auto 0;
-  max-width: 46ch;
-  font-size: 22px;
-  line-height: 1.4;
-  color: var(--text2);
-  text-wrap: pretty;
-}
-
 .pill {
   display: inline-flex;
   align-items: center;
@@ -1312,7 +1303,6 @@ button, input {
 .stage-narrow .hero { top: 112px; left: 20px; right: 20px; text-align: left; }
 .stage-narrow .eyebrow { margin-bottom: 18px; font-size: 11px; letter-spacing: 0; }
 .stage-narrow .hero h1 { margin: 0; max-width: none; font-size: 50px; }
-.stage-narrow .hero-proof { margin: 14px 0 0; max-width: none; font-size: 14px; }
 .stage-narrow .pill {
   display: flex;
   gap: 10px;

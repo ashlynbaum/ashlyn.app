@@ -698,7 +698,6 @@ export function HomeClient() {
                 <span>{accent}</span>
                 {after}
               </h1>
-              {site.copy.hero.proofLine ? <p className="hero-proof">{site.copy.hero.proofLine}</p> : null}
               <div className="pill" style={{ pointerEvents: stageFlags.heroActive ? "auto" : "none" }}>
                 <span className="pill-dot" aria-hidden="true" />
                 <span>{callout.text}</span>
