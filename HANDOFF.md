@@ -302,7 +302,7 @@ Markup: `<div class="dr"><span class="pg pg1"></span><span class="pg pg2"></span
 
 - **One grid, four across:** all eight items are the same size, `span 3` of 12, two rows. Mobile: two columns, frames 220px; under 480px, one column. Order: Handbook, French vocab, Nowthen, When Can I Quit My Job, then Design Research, Minimum Viable Ceremonies, Aligned, COLAB.
 - **Captions, all the same:** mono kicker, name, one line, and the link.
-- **Handbook: one book only.** Gold kicker on the cover reads "NEW VERSION COMING SOON". The lab link stays on `/handbook/v1/`.
+- **Handbook: one book only, now cream** so it stands out on the black tile. Cover and spine `--c: #F1EADA; --c2: #D8CFB7`; title, rule, spine text and "ASHLYN BAUM · I" in navy #1E2B44; the kicker "NEW VERSION COMING SOON" in blue #2F6BEA. The wrapper is scaled to 0.8. The lab link stays on `/handbook/v1/`. The coming-soon banner image stays for the handbook site.
 - **Aligned:** CSS 3D book using `aligned-cover-flat.jpg`.
 - **Design Research** opens a modal reader. The PDF href stays for no-JS.
 - **French vocab** lab link: "See how it’s made →" to `/work/frenchvocab`. Page kicker "How it’s made", plus the TikTok visit pill. The French video reel stays on the case page.

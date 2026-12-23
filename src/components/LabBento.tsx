@@ -32,11 +32,11 @@ function HandbookVolume() {
   return (
     <span
       className="lab-volume lab-volume-v1"
-      style={{ "--w": "170px", "--h": "236px", "--d": "22px", "--c": "#1E2B44", "--c2": "#16203A" } as CSSProperties}
+      style={{ "--w": "170px", "--h": "236px", "--d": "22px", "--c": "#F1EADA", "--c2": "#D8CFB7" } as CSSProperties}
     >
       <span className="lab-volume-back" />
       <span className="lab-volume-spine">
-        <span>Product Development Handbook · I</span>
+        <span>Product Development Handbook</span>
       </span>
       <span className="lab-volume-pages" />
       <span className="lab-volume-top" />
