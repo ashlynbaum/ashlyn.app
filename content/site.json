@@ -1107,7 +1107,9 @@
           "fail": "A failed check means nothing is scheduled."
         }
       ],
-      "videosLine": "Four recent lessons. Each one is about 35 seconds, with five words, and each was checked before it was scheduled.",
+      "videosLine": "Four recent lessons · about 35 seconds and five words each",
+      "videosHref": "https://www.tiktok.com/@french.vocab",
+      "videosLabel": "Watch every lesson on TikTok, @french.vocab",
       "videos": [
         {
           "src": "/assets/cases/french-vocab/kitchen-4-p1.mp4",
@@ -1136,8 +1138,16 @@
       ],
       "results": [
         {
-          "n": "about 6¢",
-          "what": "estimated cost of the latest published video."
+          "n": "Daily",
+          "what": "a new lesson posted, with nobody touching it."
+        },
+        {
+          "n": "~6¢",
+          "what": "to make each video."
+        },
+        {
+          "n": "100%",
+          "what": "of videos checked before they’re scheduled."
         }
       ],
       "artifacts": [],

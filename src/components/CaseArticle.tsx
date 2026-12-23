@@ -322,13 +322,7 @@ export function CaseArticle({ id, study }: { id: string; study: CaseStudy }) {
             <h2>
               {nextSection()} {site.ui.resultSection}
             </h2>
-            {study.videos?.length ? (
-              <>
-                {study.videosLine ? <p className="screens-line">{study.videosLine}</p> : null}
-                <FrenchVideoReel videos={study.videos} />
-              </>
-            ) : null}
-            <div className={study.videos?.length ? "result-grid result-grid-compact" : study.results.length === 3 ? "result-grid" : "result-grid result-grid-wide"}>
+            <div className={study.results.length === 3 ? "result-grid" : "result-grid result-grid-wide"}>
               {study.results.map((result) => (
                 <div key={result.n} className="result-card" style={{ borderTopColor: study.color }}>
                   <div className="big" style={{ color: study.color }}>
@@ -338,6 +332,19 @@ export function CaseArticle({ id, study }: { id: string; study: CaseStudy }) {
                 </div>
               ))}
             </div>
+            {study.videos?.length ? (
+              <>
+                {study.videosLine ? <p className="screens-line video-line">{study.videosLine}</p> : null}
+                <FrenchVideoReel videos={study.videos} />
+                {study.videosHref ? (
+                  <p className="video-cta">
+                    <a className="pill-cta" href={study.videosHref} target="_blank" rel="noopener noreferrer">
+                      {study.videosLabel ?? study.videosHref}
+                    </a>
+                  </p>
+                ) : null}
+              </>
+            ) : null}
           </section>
           {showDraft && (
             <>

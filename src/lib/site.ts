@@ -95,6 +95,8 @@ export type CaseStudy = {
   calls?: { k: string; h: string; p: string }[];
   results: { n: string; what: string }[];
   videosLine?: string;
+  videosHref?: string;
+  videosLabel?: string;
   videos?: { src: string; poster: string; title: string; words: string }[];
   diff?: string;
   liveHref?: string;
