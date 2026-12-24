@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Martian_Mono, Newsreader, Schibsted_Grotesk } from "next/font/google";
 import { HomeReturn } from "@/components/HomeReturn";
-import { site } from "@/lib/site";
+import { homeShare } from "@/lib/share";
 import "./globals.css";
 
 const schibsted = Schibsted_Grotesk({
@@ -32,22 +32,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ashlyn.app"),
-  title: site.ui.metaTitle,
-  description: site.ui.metaDescription,
-  openGraph: {
-    title: site.ui.metaTitle,
-    description: site.ui.metaDescription,
-    url: "https://ashlyn.app",
-    siteName: site.ui.metaTitle,
-    type: "website",
-    images: [{ url: "/assets/desk-front.jpg", width: 3840, height: 2160, alt: site.ui.deskFrontAlt }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: site.ui.metaTitle,
-    description: site.ui.metaDescription,
-    images: ["/assets/desk-front.jpg"],
-  },
+  ...homeShare,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
