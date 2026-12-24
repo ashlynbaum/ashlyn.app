@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Desk — Case studies, v2</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&amp;family=Martian+Mono:wght@300;400&amp;display=swap" rel="stylesheet">
+<style>
+.it { display: block; color: #FAFAFA; text-decoration: none; }
+.fr { position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 20px; transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+.fr > * { will-change: transform; }
+.it:hover .fr { transform: translateY(-4px); }
+.kd { font-family: 'Martian Mono', monospace; font-size: 11px; color: var(--c); }
+.nm { margin: 0; font-weight: 800; font-size: 28px; letter-spacing: -.03em; line-height: 1.1; }
+.csl { position: relative; white-space: nowrap; font-family: 'Martian Mono', monospace; font-size: 12px; color: #A3A3A3; transition: color .25s; }
+.csw { background: linear-gradient(color-mix(in srgb, var(--c) 32%, transparent), color-mix(in srgb, var(--c) 32%, transparent)) no-repeat 0 100% / 0% 45%; transition: background-size .3s; }
+.it:hover .csw { background-size: 100% 45%; }
+.it:hover .csl { color: #FAFAFA; }
+.arr { display: inline-block; transition: transform .25s; color: var(--c); }
+.it:hover .arr { transform: translateX(6px); }
+@media (prefers-reduced-motion: reduce) { .fr, .arr, .csw { transition: none; } .it:hover .fr, .it:hover .arr { transform: none; } }
+</style>
+</helmet>
+<div style="width: 1440px; background: #0A0A0A; color: #FAFAFA; font-family: 'Schibsted Grotesk', sans-serif; padding: 96px 120px 112px; box-sizing: border-box">
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 32px">
+<h2 style="margin: 0; font-weight: 800; font-size: 56px; letter-spacing: -.04em; line-height: 1">Case studies</h2>
+<span style="font-family: 'Martian Mono', monospace; font-size: 13px; color: #A3A3A3">Four projects, start to finish</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 40px; align-items: start">
+<a class="it" href="#" style="--c: #2EE6C5; grid-column: span 6">
+<div class="fr" style="height: 300px; background: #2EE6C5; align-items: stretch; justify-content: flex-start">
+<div style="position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 26px 28px; box-sizing: border-box; max-width: 54%">
+<span style="font-family: 'Martian Mono', monospace; font-size: 11px; color: #0A0A0A; opacity: .7">Valley AI · Navable</span>
+<div><span style="display: block; font-weight: 800; font-size: 104px; letter-spacing: -.06em; line-height: .85; color: #0A0A0A">50x</span>
+<span style="display: block; margin-top: 14px; font-weight: 800; font-size: 21px; letter-spacing: -.02em; line-height: 1.12; color: #0A0A0A">Faster shipping, with a team of three.</span>
+<span style="display: block; margin-top: 8px; font-size: 14px; line-height: 1.45; color: #0A0A0A; opacity: .75">A code factory for a whole new product.</span></div>
+</div>
+<img class="ob" src="/_blob/f4becf72dd57bd3ed3e0ac28519c02b9" alt="Before, a full team shipped one change; now three people and the code factory ship fifty in the same time" style="position: absolute; right: 18px; bottom: 30px; width: 42%; border-radius: 12px; box-shadow: 0 16px 30px rgba(0,0,0,.3); transform: rotate(2deg)">
+</div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding-top: 16px">
+<p class="nm" style="font-size: 22px">A code factory that ships 50x faster</p>
+<span class="csl"><span class="csw">Read the case study</span> <span class="arr">→</span></span>
+</div>
+</a>
+<a class="it" href="#" style="--c: #C6FF3D; grid-column: span 6">
+<div class="fr" style="height: 300px; background: #C6FF3D; align-items: stretch; justify-content: flex-start">
+<div style="position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 26px 28px; box-sizing: border-box; max-width: 58%">
+<span style="font-family: 'Martian Mono', monospace; font-size: 11px; color: #0A0A0A; opacity: .7">Freshpaint · AI products</span>
+<div><span style="display: block; font-weight: 800; font-size: 104px; letter-spacing: -.06em; line-height: .85; color: #0A0A0A">1 in 6</span>
+<span style="display: block; margin-top: 14px; font-weight: 800; font-size: 21px; letter-spacing: -.02em; line-height: 1.12; color: #0A0A0A">45 of 270 customers using it within two weeks.</span>
+<span style="display: block; margin-top: 8px; font-size: 14px; line-height: 1.45; color: #0A0A0A; opacity: .75">A feature request became a CRO product for healthcare.</span></div>
+</div>
+<div class="ob" style="position: absolute; right: 22px; bottom: 30px; width: 42%; border-radius: 9px; background: #F5F5F5; overflow: hidden; box-shadow: 0 16px 30px rgba(0,0,0,.28); transform: rotate(3deg)"><div style="display: flex; gap: 4px; padding: 6px 9px; background: #E5E5E5"><span style="width: 6px; height: 6px; border-radius: 50%; background: #BDBDBD"></span><span style="width: 6px; height: 6px; border-radius: 50%; background: #BDBDBD"></span><span style="width: 6px; height: 6px; border-radius: 50%; background: #BDBDBD"></span></div><img src="/_blob/710f465d17e39b88f5d8abae941eca09" alt="Freshpaint AI answering a traffic question with a chart" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 0; background: #FFFFFF"></div>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding-top: 16px">
+<p class="nm" style="font-size: 22px">From a feature request to a product strategy</p>
+<span class="csl"><span class="csw">Read the case study</span> <span class="arr">→</span></span>
+</div>
+</a>
+<a class="it" href="#" style="--c: #FF5C39; grid-column: span 6">
+<div class="fr" style="height: 300px; background: #FF5C39; align-items: stretch; justify-content: flex-start">
+<div style="position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 26px 28px; box-sizing: border-box; max-width: 58%">
+<span style="font-family: 'Martian Mono', monospace; font-size: 11px; color: #0A0A0A; opacity: .7">OneSignal · Email</span>
+<div><span style="display: block; font-weight: 800; font-size: 104px; letter-spacing: -.06em; line-height: .85; color: #0A0A0A">4x</span>
+<span style="display: block; margin-top: 14px; font-weight: 800; font-size: 21px; letter-spacing: -.02em; line-height: 1.12; color: #0A0A0A">Email revenue in six months.</span>
+<span style="display: block; margin-top: 8px; font-size: 14px; line-height: 1.45; color: #0A0A0A; opacity: .75">Then 6x within a year.</span></div>
+</div>
+<img class="ob" src="/_blob/da85c5dea7ed4397bcb10a1bbbfd13f9" alt="OneSignal Auto Warm Up: months of manual work become a single click" style="position: absolute; right: 20px; bottom: 26px; width: 42%; border-radius: 12px; box-shadow: 0 16px 30px rgba(0,0,0,.25); transform: rotate(-3deg)">
+</div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding-top: 16px">
+<p class="nm" style="font-size: 22px">Turning a new channel into a growth driver</p>
+<span class="csl"><span class="csw">Read the case study</span> <span class="arr">→</span></span>
+</div>
+</a>
+<a class="it" href="#" style="--c: #3D7BFF; grid-column: span 6">
+<div class="fr" style="height: 300px; background: #3D7BFF; align-items: stretch; justify-content: flex-start">
+<div style="position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 26px 28px; box-sizing: border-box; max-width: 54%">
+<span style="font-family: 'Martian Mono', monospace; font-size: 11px; color: #0A0A0A; opacity: .7">Traject · Founder & CEO</span>
+<div><span style="display: block; font-weight: 800; font-size: 104px; letter-spacing: -.06em; line-height: .85; color: #0A0A0A">Exit</span>
+<span style="display: block; margin-top: 14px; font-weight: 800; font-size: 21px; letter-spacing: -.02em; line-height: 1.12; color: #0A0A0A">Acquired by Bamboo Creative.</span>
+<span style="display: block; margin-top: 8px; font-size: 14px; line-height: 1.45; color: #0A0A0A; opacity: .75">Plus MBIE’s first agile contract and Immigration New Zealand’s first usability research.</span></div>
+</div>
+
+<img class="ob" src="/_blob/c576804380d5c823b40fde74b09c6824" alt="Accreditron supports the audit process: which steps happen in the app and which happen outside it" style="position: absolute; right: 18px; bottom: 22px; width: 44%; border-radius: 12px; box-shadow: 0 16px 30px rgba(0,0,0,.25); transform: rotate(3deg)">
+</div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding-top: 16px">
+<p class="nm" style="font-size: 22px">From first interview to acquisition</p>
+<span class="csl"><span class="csw">Read the case study</span> <span class="arr">→</span></span>
+</div>
+</a>
+</div>
+</div>
+</x-dc>
+
+</body>
+</html>

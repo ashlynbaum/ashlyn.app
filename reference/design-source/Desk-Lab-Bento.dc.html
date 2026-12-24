@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Desk — Lab, Studio-style grid</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&amp;family=Martian+Mono:wght@300;400&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;display=swap" rel="stylesheet">
+<style>
+.it { display: block; color: #FAFAFA; text-decoration: none; }
+.fr { position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 18px; transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+.fr > * { will-change: transform; }
+.dr { position: relative; width: 44%; margin-right: 22%; }
+.dr .cv { position: relative; z-index: 2; display: block; width: 100%; border-radius: 4px; box-shadow: 0 10px 22px rgba(0,0,0,.35); transform: rotate(-4deg); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+.dr .pg { position: absolute; z-index: 1; inset: 3% 4%; border-radius: 3px; display: block; width: 92%; height: auto; object-fit: cover; background: #FAFAF7; box-shadow: 0 6px 14px rgba(0,0,0,.28); transform: rotate(-4deg); transition: transform .55s cubic-bezier(.2,.8,.2,1); }
+.dr .dl { position: absolute; z-index: 3; right: -40%; bottom: -8%; padding: 6px 10px; border-radius: 999px; background: #C6FF3D; color: #0A0A0A; font-family: 'Martian Mono', monospace; font-size: 11px; white-space: nowrap; opacity: 0; transform: translateY(8px); transition: opacity .3s, transform .35s cubic-bezier(.2,.8,.2,1); }
+.it:hover .dr .cv, .it:focus-visible .dr .cv { transform: translate(-18%, -6px) rotate(-9deg); }
+.it:hover .dr .pg1, .it:focus-visible .dr .pg1 { transform: translate(78%, -3%) rotate(8deg); transition-delay: .04s; }
+.it:hover .dr .pg2, .it:focus-visible .dr .pg2 { transform: translate(34%, 4%) rotate(2deg); }
+.it:hover .dr .dl, .it:focus-visible .dr .dl { opacity: 1; transform: translateY(0); animation: bob 1.4s .4s ease-in-out infinite; }
+@keyframes bob { 50% { translate: 0 3px; } }
+.mv { position: relative; width: 190px; height: 196px; }
+.mv img { position: absolute; width: 118px; border-radius: 6px; box-shadow: 0 10px 24px rgba(0,0,0,.25); transition: transform .55s cubic-bezier(.2,.8,.2,1); }
+.mv .c1 { left: 0; top: 22px; transform: rotate(-12deg); }
+.mv .c2 { left: 34px; top: 8px; transform: rotate(-2deg); transition-delay: .03s; }
+.mv .c3 { left: 70px; top: 0; transform: rotate(8deg); transition-delay: .06s; }
+.it:hover .mv .c1, .it:focus-visible .mv .c1 { transform: translate(-24px, 10px) rotate(-22deg); }
+.it:hover .mv .c2, .it:focus-visible .mv .c2 { transform: translate(-4px, -10px) rotate(-5deg); }
+.it:hover .mv .c3, .it:focus-visible .mv .c3 { transform: translate(16px, -14px) rotate(14deg) scale(1.04); }
+@media (prefers-reduced-motion: reduce) { .dr .cv, .dr .pg, .dr .dl, .mv img { transition: none; animation: none; } .it:hover .dr .cv, .it:hover .dr .pg1, .it:hover .dr .pg2, .it:hover .mv .c1, .it:hover .mv .c2, .it:hover .mv .c3 { transform: none; } .it:hover .dr .dl { opacity: 1; transform: none; } }
+.book { position: relative; width: var(--w); height: var(--h); transform-style: preserve-3d; }
+.bk { position: absolute; }
+.bk-front { inset: 0; border-radius: 2px 5px 5px 2px; background: var(--c); transform: translateZ(calc(var(--d) / 2)); overflow: hidden; box-shadow: inset 6px 0 8px -4px rgba(0,0,0,.35), inset -1px 0 0 rgba(255,255,255,.12); }
+.bk-front::before { content: ""; position: absolute; left: 9px; top: 0; bottom: 0; width: 1px; background: rgba(0,0,0,.22); box-shadow: 1px 0 0 rgba(255,255,255,.08); }
+.bk-front::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,0) 38%, rgba(0,0,0,.10) 100%), repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 3px); }
+.bk-spine span { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(90deg); white-space: nowrap; font-family: 'Newsreader', Georgia, serif; font-size: 10px; letter-spacing: .02em; }
+.bk-back { inset: 0; border-radius: 2px 5px 5px 2px; background: var(--c2); transform: translateZ(calc(var(--d) / -2)); box-shadow: 14px 22px 34px rgba(0,0,0,.42), 2px 4px 8px rgba(0,0,0,.3); }
+.bk-spine { left: calc(var(--d) / -2); top: 0; width: var(--d); height: 100%; background: var(--c2); transform: rotateY(-90deg); border-radius: 3px; }
+.bk-pages { left: calc(var(--w) - var(--d) / 2 - 3px); top: 4px; width: calc(var(--d) - 2px); height: calc(100% - 8px); transform: rotateY(90deg); background: repeating-linear-gradient(90deg, #FAFAF7 0 2px, #DADAD4 2px 3px); }
+.bk-top { left: 3px; top: calc(var(--d) / -2 + 4px); width: calc(var(--w) - 8px); height: calc(var(--d) - 2px); transform: rotateX(90deg); background: repeating-linear-gradient(0deg, #FAFAF7 0 2px, #DADAD4 2px 3px); }
+.it:hover .fr { transform: translateY(-4px); }
+.it:hover .go { color: var(--c); }
+.it:hover .arr { transform: translateX(5px); }
+.arr { display: inline-block; transition: transform .25s; }
+.cap { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding-top: 16px; }
+.nm { margin: 0; font-weight: 700; font-size: 24px; letter-spacing: -.025em; line-height: 1.1; }
+.ln { margin: 6px 0 0; font-size: 15px; line-height: 1.5; color: #D4D4D4; }
+.kd { font-family: 'Martian Mono', monospace; font-size: 11px; color: var(--c); }
+.go { font-family: 'Martian Mono', monospace; font-size: 12px; color: #A3A3A3; transition: color .25s; white-space: nowrap; }
+.mono { font-family: 'Martian Mono', monospace; }
+.ph { border: 1px dashed rgba(10,10,10,.45); display: flex; align-items: center; justify-content: center; text-align: center; font-family: 'Martian Mono', monospace; font-size: 11px; padding: 12px; box-sizing: border-box; }
+@media (prefers-reduced-motion: reduce) { .fr, .arr { transition: none; } .it:hover .fr, .it:hover .arr { transform: none; } }
+
+.fr { border-color: #262626; transition: transform .3s cubic-bezier(.2,.8,.2,1), border-color .3s, box-shadow .3s; }
+.fr::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(58% 58% at 50% 52%, color-mix(in srgb, var(--c) 26%, transparent), transparent 72%); opacity: .85; transition: opacity .3s; }
+.fr > * { position: relative; z-index: 1; }
+.fr::after { content: attr(data-go); position: absolute; z-index: 2; top: 12px; right: 12px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.08); box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); color: #D4D4D4; font-family: 'Martian Mono', monospace; font-size: 13px; transition: background .25s, color .25s, transform .25s, box-shadow .25s; }
+.it:hover .fr, .it:focus-visible .fr { border-color: var(--c) !important; box-shadow: 0 0 0 1px var(--c), 0 14px 34px color-mix(in srgb, var(--c) 18%, transparent); }
+.it:hover .fr::before, .it:focus-visible .fr::before { opacity: 1.0; }
+.it:hover .fr::after, .it:focus-visible .fr::after { background: var(--c); color: #0A0A0A; box-shadow: none; transform: translate(2px, -2px); }
+.it:hover .nm, .it:focus-visible .nm { text-decoration: underline; text-decoration-color: var(--c); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.it:focus-visible { outline: none; }
+@media (prefers-reduced-motion: reduce) { .it:hover .fr::after { transform: none; } }
+
+.pv { position: absolute; inset: 0; z-index: 50; display: flex; align-items: flex-start; justify-content: center; padding-top: 64px; background: rgba(5,5,5,.82); backdrop-filter: blur(6px); }
+.pv-panel { width: 760px; background: #141414; border: 1px solid #262626; border-radius: 22px; padding: 22px 24px 20px; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+.pv-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid #262626; }
+.pv-dl { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; background: #2EE6C5; color: #0A0A0A; text-decoration: none; font-family: 'Martian Mono', monospace; font-size: 12px; }
+.pv-dl:hover .arr { transform: translateY(2px); }
+.pv-x { width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(255,255,255,.08); color: #FAFAFA; font-size: 20px; cursor: pointer; }
+.pv-x:hover { background: rgba(255,255,255,.16); }
+.pv-stage { display: flex; align-items: center; justify-content: center; gap: 20px; padding: 20px 0 16px; }
+.pv-page { display: block; height: 700px; width: auto; border-radius: 6px; box-shadow: 0 12px 32px rgba(0,0,0,.5); background: #FAFAF7; }
+.pv-nav { width: 44px; height: 44px; border-radius: 50%; border: 1px solid #333; background: #1C1C1C; color: #FAFAFA; font-size: 18px; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.pv-nav:hover:not(:disabled) { background: #2EE6C5; color: #0A0A0A; border-color: #2EE6C5; }
+.pv-nav:disabled { opacity: .3; cursor: default; }
+.pv-thumbs { display: flex; justify-content: center; gap: 8px; }
+.pv-th { padding: 0; border: 0; background: none; cursor: pointer; border-radius: 4px; opacity: .5; outline: 2px solid transparent; outline-offset: 2px; transition: opacity .2s, outline-color .2s; }
+.pv-th img { display: block; height: 62px; border-radius: 3px; }
+.pv-th:hover { opacity: .85; }
+.pv-th[aria-current="true"] { opacity: 1; outline-color: #2EE6C5; }
+</style>
+</helmet>
+
+<div style="width: 1440px; background: #0A0A0A; color: #FAFAFA; font-family: 'Schibsted Grotesk', sans-serif; padding: 96px 120px 112px; box-sizing: border-box; position: relative">
+
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 32px">
+<h2 style="margin: 0; font-weight: 800; font-size: 56px; letter-spacing: -.04em; line-height: 1">The lab</h2>
+<span class="mono" style="font-size: 13px; color: #A3A3A3">Side projects, mostly for fun</span>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 56px; align-items: start">
+
+<a class="it" href="https://product-handbook.ashlyn.app/" target="_blank" rel="noopener" style="--c: #3D7BFF; grid-column: span 3">
+<div class="fr" data-go="↗" style="height: 300px; background: #141414; border: 1px solid #262626">
+<div class="ob" style="display: flex; gap: 48px; perspective: 1400px; transform: scale(.72); flex: none">
+<div class="book" style="--w: 170px; --h: 236px; --d: 22px; --c: #1E2B44; --c2: #16203A; transform: translateY(6px) rotateY(20deg)">
+<div class="bk bk-back"></div><div class="bk bk-spine"><span style="color: #C9B98A">Product Development Handbook · I</span></div><div class="bk bk-pages"></div><div class="bk bk-top"></div>
+<div class="bk bk-front">
+<div style="position: absolute; left: 20px; right: 16px; top: 18px; height: 1px; background: #C9B98A"></div>
+<span style="position: absolute; left: 20px; top: 26px; font-family: 'Martian Mono', monospace; font-size: 7px; letter-spacing: .14em; color: #C9B98A">NEW VERSION COMING SOON</span>
+<span style="position: absolute; left: 20px; right: 14px; bottom: 44px; font-family: 'Newsreader', Georgia, serif; font-weight: 400; font-size: 22px; line-height: 1.02; letter-spacing: -.01em; color: #EDE6D3">Product<br>Development<br>Handbook</span>
+<span style="position: absolute; left: 20px; right: 16px; bottom: 18px; display: flex; justify-content: space-between; font-family: 'Martian Mono', monospace; font-size: 7px; letter-spacing: .14em; color: #C9B98A"><span>ASHLYN BAUM</span><span>I</span></span>
+</div>
+</div>
+
+</div>
+</div>
+<div style="padding-top: 16px"><span class="kd">Writing</span><p class="nm" style="margin-top: 6px; font-size: 20px">Product Development Handbook</p><p class="ln" style="font-size: 14px">How product teams work, from discovery to delivery. A new version, on how the roles merge with AI, is coming soon.</p><span class="go" style="display: inline-block; margin-top: 8px">Read v1 <span class="arr">→</span></span></div>
+</a>
+
+<a class="it" href="/work/frenchvocab" style="--c: #C6FF3D; grid-column: span 3">
+<div class="fr" data-go="→" style="height: 300px; background: #141414; border: 1px solid #262626">
+<img class="ob" src="/_blob/8ed27f94b996482676d80c970d34a7ba" alt="A French vocab video on TikTok: a macaron with the caption un macaron, a macaron" style="position: relative; display: block; width: 112px; height: auto; filter: drop-shadow(0 14px 24px rgba(0,0,0,.4)); transform: rotate(3deg)">
+</div>
+<div style="padding-top: 16px"><span class="kd">AI pipeline</span><p class="nm" style="margin-top: 6px; font-size: 20px">French vocab, daily</p><p class="ln" style="font-size: 14px">Writes, renders and posts a French vocab video to TikTok every day, on its own.</p><span class="go" style="display: inline-block; margin-top: 8px">See how it’s made <span class="arr">→</span></span></div>
+</a>
+
+<a class="it" href="https://nowthenapp.com" style="--c: #B07CFF; grid-column: span 3">
+<div class="fr" data-go="↗" style="height: 300px; background: #141414; border: 1px solid #262626; gap: 6px">
+<img class="ob" src="/_blob/ab6ee0c47ee41928e98261870a79cea9" alt="Nowthen claim screen" style="display: block; width: 74px; height: auto; filter: drop-shadow(0 14px 24px rgba(0,0,0,.4)); transform: translateY(6px) rotate(-5deg)">
+<img class="ob" src="/_blob/8e994b2e48ee789d62be649ae0d75b49" alt="Nowthen Today screen" style="display: block; width: 82px; height: auto; filter: drop-shadow(0 14px 24px rgba(0,0,0,.4)); transform: translateY(0px) rotate(0deg)">
+<img class="ob" src="/_blob/2b956694eeff02e561355b5124ffcf1e" alt="Nowthen mosaic screen" style="display: block; width: 74px; height: auto; filter: drop-shadow(0 14px 24px rgba(0,0,0,.4)); transform: translateY(6px) rotate(5deg)">
+</div>
+<div style="padding-top: 16px"><span class="kd">App</span><p class="nm" style="margin-top: 6px; font-size: 20px">Nowthen</p><p class="ln" style="font-size: 14px">A health habit tracker for routines, protocols and wellbeing data.</p><span class="go" style="display: inline-block; margin-top: 8px">nowthenapp.com <span class="arr">↗</span></span></div>
+</a>
+
+<a class="it" href="https://whencaniquitmyjob.com" style="--c: #FF5C39; grid-column: span 3">
+<div class="fr" data-go="↗" style="height: 300px; background: #141414; border: 1px solid #262626">
+<div class="ob" style="width: 88%; border-radius: 10px; background: #F5F5F5; color: #0A0A0A; box-shadow: 0 6px 0 #BDBDBD; overflow: hidden; transform: rotate(-2deg)">
+<div style="display: flex; gap: 6px; padding: 10px 14px; background: #E5E5E5"><span style="width: 9px; height: 9px; border-radius: 50%; background: #BDBDBD"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #BDBDBD"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #BDBDBD"></span><span class="mono" style="font-size: 10px; color: #737373; margin-left: 8px">whencaniquitmyjob.com</span></div>
+<img src="/_blob/6e03706eb3072c94f450898d92355865" alt="When Can I Quit My Job: comparing the Cruise scenario, with years to coast, years to quit and retirement net worth" style="display: block; width: 100%">
+</div>
+</div>
+<div style="padding-top: 16px"><span class="kd">Calculator</span><p class="nm" style="margin-top: 6px; font-size: 20px">When Can I Quit My Job</p><p class="ln" style="font-size: 14px">A financial-independence calculator that makes retirement maths approachable.</p><span class="go" style="display: inline-block; margin-top: 8px">whencaniquitmyjob.com <span class="arr">↗</span></span></div>
+</a>
+
+<a class="it" href="/_blob/12fa12c45ff4270d6ec6861629340f9a" onClick="{{ openPdf }}" style="--c: #2EE6C5; grid-column: span 3">
+<div class="fr" data-go="↗" style="height: 300px; background: #141414; border: 1px solid #262626">
+<div class="dr"><img class="pg pg1" src="/_blob/4dd0f7ff536f791609253228a006aa20" alt=""><img class="pg pg2" src="/_blob/ab96d8ae070fdd41c709fe7a9dcd01ac" alt=""><img class="cv" src="/_blob/9640678b378b964754921adcd9f0096f" alt="Cover of Traject’s Design Research guide"><span class="dl">PDF · 8 pages ↓</span></div>
+</div>
+<div style="padding-top: 16px"><span class="kd">Resource</span><p class="nm" style="margin-top: 6px; font-size: 20px">Design Research, a six-minute guide</p><p class="ln" style="font-size: 14px">Traject’s conference guide to interviews, workshops and usability testing, from my time as CEO.</p><span class="go" style="display: inline-block; margin-top: 8px">Read the guide <span class="arr">→</span></span></div>
+</a>
+
+<a class="it" href="https://minimal.cards" style="--c: #B07CFF; grid-column: span 3">
+<div class="fr" data-go="↗" style="height: 300px; background: #141414; border: 1px solid #262626">
+<div class="mv">
+<img class="c1" src="/_blob/1c1e627d48817793b8746ea560689d8f" alt="">
+<img class="c2" src="/_blob/f2b0c94b2cddddf6746f643266c56a2a" alt="">
+<img class="c3" src="/_blob/c6b71f07e62674fb4fdb7749b252b706" alt="Minimum Viable Ceremonies cards: Retrospective, Hackathon and The Void">
+</div>
+</div>
+<div style="padding-top: 16px"><span class="kd">App</span><p class="nm" style="margin-top: 6px; font-size: 20px">Minimum Viable Ceremonies</p><p class="ln" style="font-size: 14px">An app for designing better team rituals, built around a deck of ceremony cards.</p><span class="go" style="display: inline-block; margin-top: 8px">minimal.cards <span class="arr">↗</span></span></div>
+</a>
+
+<a class="it" href="https://www.alignedthebook.com/" style="--c: #FF5C39; grid-column: span 3">
+<div class="fr" data-go="↗" style="height: 300px; background: #141414; border: 1px solid #262626">
+<div class="ob" style="display: flex; perspective: 1400px; transform: scale(.78); flex: none">
+<div class="book" role="img" aria-label="Cover of Aligned: Stakeholder Management for Product Leaders" style="--w: 170px; --h: 223px; --d: 18px; --c: #1B5374; --c2: #0E3A55; transform: translateY(6px) rotateY(20deg)">
+<div class="bk bk-back"></div><div class="bk bk-spine"><span style="color: #FFFFFF; font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700">Aligned</span></div><div class="bk bk-pages"></div><div class="bk bk-top"></div>
+<div class="bk bk-front" style="background: #1B5374 url('/_blob/3bed801c2972e521c91ae9f7653d82e3') center / cover no-repeat"></div>
+</div>
+</div>
+</div>
+<div style="padding-top: 16px"><span class="kd">Editing</span><p class="nm" style="margin-top: 6px; font-size: 20px">Aligned</p><p class="ln" style="font-size: 14px">Reviewed and edited “Aligned: Stakeholder Management for Product Leaders”; named in the thanks.</p><span class="go" style="display: inline-block; margin-top: 8px">alignedthebook.com <span class="arr">↗</span></span></div>
+</a>
+
+<a class="it" href="https://colabcohorts.com" style="--c: #3D7BFF; grid-column: span 3">
+<div class="fr" data-go="↗" style="height: 300px; background: #141414; border: 1px solid #262626; flex-direction: column; gap: 8px">
+<span class="ob" style="display: block; font-weight: 800; font-size: 88px; letter-spacing: -.05em; line-height: .9; color: #3D7BFF">100+</span>
+<span class="mono" style="font-size: 12px; color: #D4D4D4">PMs mentored · 9+ NPS</span>
+</div>
+<div style="padding-top: 16px"><span class="kd">Mentoring</span><p class="nm" style="margin-top: 6px; font-size: 20px">COLAB Cohorts</p><p class="ln" style="font-size: 14px">Mentored 100+ product managers through cohort-based training, with a 9+ NPS.</p><span class="go" style="display: inline-block; margin-top: 8px">colabcohorts.com <span class="arr">↗</span></span></div>
+</a>
+
+</div>
+
+<p class="mono" style="margin: 40px 0 0; font-size: 12px; color: #A3A3A3">On hover the frame lifts and the phone, book or card inside tilts in 3D towards your cursor, on a spring, the way the sticker does on the current ashlyn.app. The link takes the project’s colour.</p>
+
+<sc-if value="{{ pdf }}" hint-placeholder-val="{{ false }}">
+<div class="pv" role="dialog" aria-modal="true" aria-label="Design Research, a six-minute guide" onClick="{{ closePdf }}">
+<div class="pv-panel" onClick="{{ stop }}">
+<div class="pv-top">
+<div><span class="kd" style="--c: #2EE6C5">Traject · Resource</span><p class="nm" style="margin-top: 4px; font-size: 20px">Design Research, a six-minute guide</p></div>
+<div style="display: flex; align-items: center; gap: 12px">
+<span class="mono" style="font-size: 12px; color: #A3A3A3">{{ pgLabel }}</span>
+<a class="pv-dl" href="/_blob/12fa12c45ff4270d6ec6861629340f9a" download="traject-design-research-guide.pdf">Download PDF <span class="arr">↓</span></a>
+<button class="pv-x" type="button" aria-label="Close" onClick="{{ closePdf }}">×</button>
+</div>
+</div>
+<div class="pv-stage">
+<button class="pv-nav" type="button" aria-label="Previous page" onClick="{{ prev }}" disabled="{{ atStart }}">←</button>
+<img class="pv-page" src="{{ pgSrc }}" alt="{{ pgAlt }}">
+<button class="pv-nav" type="button" aria-label="Next page" onClick="{{ next }}" disabled="{{ atEnd }}">→</button>
+</div>
+<div class="pv-thumbs">
+<sc-for list="{{ thumbs }}" as="th" hint-placeholder-count="8">
+<button class="pv-th" type="button" aria-label="{{ th.label }}" aria-current="{{ th.cur }}" onClick="{{ th.go }}"><img src="{{ th.src }}" alt=""></button>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2000}}'>
+class Component extends DCLogic {
+renderVals() {
+  const P = ['/_blob/c834ad91f4b8b7b04c9d27211a4a0cd8','/_blob/1e8fc46bf8d49d2013a067cb1b311f4f','/_blob/d71a1f79c955f87253829e5370cf6a10','/_blob/def3f1334aea6d3ae5b3507e238effbf','/_blob/e9f5e9045aa1c6f8d31e4356c0fdd443','/_blob/795dcbf3c9d1247af79c5de2334186b6','/_blob/575a0e84def61bee28ca41f547665243','/_blob/b8ed5e59d18e7782f5f565f8b4099747'];
+  const pg = this.state.pg || 0;
+  const alts = ['Cover', 'Understand your user', 'Interviews', 'Workshops', 'Usability trials', 'Usability trials, continued', 'Data into insight', 'Back cover'];
+  return {
+    pdf: !!this.state.pdf,
+    openPdf: (e) => { if (e) e.preventDefault(); this.setState({ pdf: true, pg: 0 }); },
+    closePdf: () => this.setState({ pdf: false }),
+    stop: (e) => { if (e) e.stopPropagation(); },
+    prev: () => this.setState({ pg: Math.max(0, pg - 1) }),
+    next: () => this.setState({ pg: Math.min(P.length - 1, pg + 1) }),
+    atStart: pg === 0, atEnd: pg === P.length - 1,
+    pgSrc: P[pg], pgAlt: 'Page ' + (pg + 1) + ': ' + alts[pg], pgLabel: (pg + 1) + ' / ' + P.length,
+    thumbs: P.map((src, i) => ({ src: src, label: 'Page ' + (i + 1) + ': ' + alts[i], cur: i === pg ? 'true' : 'false', go: () => this.setState({ pg: i }) }))
+  };
+}
+state = { pdf: false, pg: 0 };
+componentDidMount() {
+  this.onKey = (e) => { if (!this.state.pdf) return; if (e.key === 'Escape') this.setState({ pdf: false }); if (e.key === 'ArrowRight') this.setState({ pg: Math.min(7, (this.state.pg || 0) + 1) }); if (e.key === 'ArrowLeft') this.setState({ pg: Math.max(0, (this.state.pg || 0) - 1) }); };
+  window.addEventListener('keydown', this.onKey);
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (window.matchMedia && !window.matchMedia('(hover: hover)').matches) return;
+  const items = [];
+  document.querySelectorAll('.it').forEach((it) => {
+    const els = Array.from(it.querySelectorAll('.fr > *')).map((el) => ({ el: el, base: el.style.transform || '' }));
+    const st = { it: it, els: els, tx: 0, ty: 0, ts: 1, x: 0, y: 0, s: 1, vx: 0, vy: 0, vs: 0 };
+    it.addEventListener('pointermove', (e) => { const r = it.getBoundingClientRect(); const px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5; st.tx = -py * 18; st.ty = px * 22; st.ts = 1.06; });
+    it.addEventListener('pointerleave', () => { st.tx = 0; st.ty = 0; st.ts = 1; });
+    items.push(st);
+  });
+  const k = 0.09, d = 0.78;
+  const tick = () => {
+    items.forEach((st) => {
+      st.vx = (st.vx + (st.tx - st.x) * k) * d; st.x += st.vx;
+      st.vy = (st.vy + (st.ty - st.y) * k) * d; st.y += st.vy;
+      st.vs = (st.vs + (st.ts - st.s) * k) * d; st.s += st.vs;
+      const t = 'perspective(800px) rotateX(' + st.x.toFixed(2) + 'deg) rotateY(' + st.y.toFixed(2) + 'deg) scale(' + st.s.toFixed(3) + ') ';
+      st.els.forEach((o) => { o.el.style.transform = t + o.base; });
+    });
+    this.raf = requestAnimationFrame(tick);
+  };
+  this.raf = requestAnimationFrame(tick);
+}
+componentWillUnmount() { if (this.raf) cancelAnimationFrame(this.raf); if (this.onKey) window.removeEventListener('keydown', this.onKey); }
+}
+</script>
+</body>
+</html>

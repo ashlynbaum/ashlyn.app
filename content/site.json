@@ -1,0 +1,1635 @@
+{
+  "copy": {
+    "nav": [
+      "Work",
+      "Lab",
+      "About",
+      "Contact",
+      "Résumé"
+    ],
+    "hero": {
+      "eyebrow": "Product leader, founder, engineer",
+      "headline": {
+        "original": "I build products people love, and the teams that ship them.",
+        "specific": "I ship AI products people actually use.",
+        "accentWord": {
+          "original": "love",
+          "specific": "actually use"
+        }
+      },
+      "scrollInvite": "scroll"
+    },
+    "fitIntro": {
+      "heading": "Where I fit best",
+      "lede": "I work as a hands-on IC or as a people manager, whichever the team needs. I do my best work in small startups, side by side with engineering.",
+      "points": [
+        {
+          "kicker": "IC or manager",
+          "title": "I flex to the role",
+          "text": "Hands-on Principal PM, or Group PM leading a team of PMs."
+        },
+        {
+          "kicker": "Small startups",
+          "title": "I fill the gaps",
+          "text": "Two YC-backed companies and a founder seat. I pick up whatever moves the product forward."
+        },
+        {
+          "kicker": "With engineering",
+          "title": "I build alongside",
+          "text": "A former engineer, I prototype with AI tools and ship with the team, not just hand over specs."
+        }
+      ],
+      "cardsLabel": "What are you hiring for?",
+      "cardCta": "See the proof →",
+      "overviewCaption": "I’m Ashlyn Baum, a product leader with 13+ years across startups and established technology companies, including two YC-backed teams."
+    },
+    "laptopCall": {
+      "nameTag": "Ashlyn Baum · Valley AI, Austin",
+      "cta": "Book a call",
+      "pip": {
+        "title": "Rather just talk?",
+        "link": "Grab 20 minutes with me →"
+      }
+    },
+    "workHeading": "Career journey",
+    "about": {
+      "label": "About",
+      "lead": "I turn ambiguous problems into products that drive adoption, retention and revenue.",
+      "body": [
+        "13+ years across startups and established technology companies: healthtech, lifecycle messaging, fintech, energy, investing and GovTech. I’ve led multi-team portfolios, built product organizations, and founded and sold a company.",
+        "I still build. Most evenings that means shipping something small with AI tools, just to see if it works."
+      ]
+    },
+    "casesHeading": "Case studies",
+    "labHeading": "The lab",
+    "testimonials": {
+      "heading": "What people say",
+      "status": "hidden until real quotes exist"
+    },
+    "contact": {
+      "heading": "Let’s build something together",
+      "status": "I’m drawn to ambitious teams, meaningful problems and people who care deeply about what they build.",
+      "statusFollow": "Whether you’re looking for a product leader or a hands-on partner to help bring something new to life, I’d love to hear from you.",
+      "links": {
+        "email": "mailto:hey@ashlyn.app",
+        "linkedin": "https://www.linkedin.com/in/ashlynbaum",
+        "github": "https://github.com/ashlynbaum"
+      },
+      "footer": "© 2026 Ashlyn Baum · Austin, TX",
+      "emailCopy": {
+        "hover": "Click to copy",
+        "done": "Copied to clipboard ✓",
+        "live": "Email address copied to clipboard"
+      }
+    },
+    "shareLinks": "?for=ai | growth | martech | regulated | 0to1 (health → regulated) preselects a fit role"
+  },
+  "fitRoles": {
+    "agents": {
+      "color": "#C6FF3D",
+      "label": "AI & agents",
+      "rolesAction": "View AI roles",
+      "line": "Built Freshpaint’s AI marketing analysis and recommendations product, with agents that act on its advice: 40% adoption in one quarter.",
+      "hi": [
+        "Freshpaint",
+        "Valley AI",
+        "Software engineering"
+      ],
+      "url": "ashlyn.app/?for=ai",
+      "caseId": "freshpaint",
+      "proof": [
+        "40%"
+      ],
+      "caption": "I’m Ashlyn. I take AI from demo to daily habit: 40% adoption in one quarter at Freshpaint.",
+      "kicker": "If you’re putting AI in front of customers",
+      "head": "I take AI from demo to daily habit.",
+      "need": "You need AI that customers rely on every day, not another demo.",
+      "case": "From dashboards to recommendations",
+      "pts": [
+        {
+          "n": "1 in 6",
+          "what": "of Freshpaint customers adopted the AI analysis and recommendations product within two weeks, with agents that act on what it finds.",
+          "where": "Freshpaint"
+        },
+        {
+          "n": "2",
+          "what": "AI factories launched, at Freshpaint and at Navable, so teams can ship AI work again and again.",
+          "where": "Freshpaint · Navable"
+        },
+        {
+          "n": "Daily",
+          "what": "I build with AI tools myself: my French vocab pipeline checks each lesson and schedules it to TikTok.",
+          "where": "The lab"
+        }
+      ]
+    },
+    "growth": {
+      "color": "#FF5C39",
+      "label": "Growth",
+      "rolesAction": "View Growth roles",
+      "line": "Grew OneSignal Email 4x in six months and 6x in a year; drove 26x revenue at Gig Wage through experimentation.",
+      "hi": [
+        "OneSignal",
+        "Gig Wage",
+        "Freshpaint"
+      ],
+      "url": "ashlyn.app/?for=growth",
+      "caseId": "onesignal",
+      "proof": [
+        "6x",
+        "26x"
+      ],
+      "caption": "I’m Ashlyn. I turn new channels into revenue: 6x at OneSignal, 26x at Gig Wage.",
+      "kicker": "If growth is the goal",
+      "head": "I treat growth as product work, and it shows up in revenue.",
+      "need": "You need the product itself to drive growth, not just the marketing.",
+      "case": "Turning a new channel into a growth driver",
+      "pts": [
+        {
+          "n": "6x",
+          "what": "Email revenue in a year at OneSignal.",
+          "where": "OneSignal"
+        },
+        {
+          "n": "26x",
+          "what": "revenue through experimentation, plus a launch that doubled the user base.",
+          "where": "Gig Wage"
+        },
+        {
+          "n": "14B",
+          "what": "messages a day on the platform where I shipped onboarding and deliverability.",
+          "where": "OneSignal"
+        }
+      ]
+    },
+    "martech": {
+      "color": "#2EE6C5",
+      "label": "Martech",
+      "rolesAction": "View Martech roles",
+      "line": "Built the tools marketers run on: OneSignal Email grew 6x in a year; Freshpaint’s AI recommendations product reached 40% adoption in a quarter.",
+      "hi": [
+        "OneSignal",
+        "Freshpaint"
+      ],
+      "url": "ashlyn.app/?for=martech",
+      "caseId": "onesignal",
+      "proof": [
+        "6x",
+        "40%"
+      ],
+      "caption": "I’m Ashlyn. I build products marketers depend on, from messaging to data and attribution.",
+      "kicker": "If your customers are marketers",
+      "head": "I build the messaging, data and attribution tools marketers come to depend on.",
+      "need": "Your customers are marketers, and they expect tools that just work.",
+      "case": "Turning a new channel into a growth driver",
+      "pts": [
+        {
+          "n": "14B",
+          "what": "messages a day on the OneSignal platform, where I shipped Email onboarding and deliverability.",
+          "where": "OneSignal"
+        },
+        {
+          "n": "6x",
+          "what": "Email revenue within a year.",
+          "where": "OneSignal"
+        },
+        {
+          "n": "1 in 6",
+          "what": "of customers adopted AI analysis and recommendations on Freshpaint’s marketing data platform within two weeks.",
+          "where": "Freshpaint"
+        }
+      ]
+    },
+    "regulated": {
+      "color": "#B07CFF",
+      "label": "Regulated",
+      "rolesAction": "View regulated roles",
+      "line": "Healthcare, fintech and energy: shipping fast where compliance is strict.",
+      "hi": [
+        "Freshpaint",
+        "Gig Wage",
+        "Forsyth Barr",
+        "Flux Federation",
+        "Traject / Accreditron"
+      ],
+      "url": "ashlyn.app/?for=regulated",
+      "caseId": "freshpaint",
+      "proof": [
+        "40%",
+        "26x",
+        "2→15"
+      ],
+      "caption": "I’m Ashlyn. I ship fast where trust and compliance matter, across healthcare, fintech and energy.",
+      "kicker": "If you work under strict rules",
+      "head": "I move fast where trust and compliance matter.",
+      "need": "You need to move fast without breaking trust or compliance.",
+      "case": "From dashboards to recommendations",
+      "pts": [
+        {
+          "n": "HIPAA",
+          "what": "AI for healthcare marketers at Freshpaint, with 1 in 6 customers adopting within two weeks.",
+          "where": "Freshpaint · healthcare"
+        },
+        {
+          "n": "26x",
+          "what": "revenue in payroll fintech at Gig Wage, and Forsyth Barr’s first consumer investing app.",
+          "where": "Gig Wage, Forsyth Barr · fintech"
+        },
+        {
+          "n": "Energy",
+          "what": "Owned the consumer experience for energy retailers on Flux, including Powershop’s buy-in-packs model.",
+          "where": "Flux Federation · energy"
+        }
+      ]
+    },
+    "zero": {
+      "color": "#3D7BFF",
+      "label": "0→1",
+      "rolesAction": "View 0→1 roles",
+      "line": "Founded Accreditron and took it from first interviews to acquisition; launched Forsyth Barr’s first consumer product.",
+      "hi": [
+        "Traject / Accreditron",
+        "Forsyth Barr",
+        "Valley AI",
+        "Software engineering"
+      ],
+      "url": "ashlyn.app/?for=0to1",
+      "caseId": "accreditron",
+      "proof": [
+        "Exit",
+        "2→15"
+      ],
+      "caption": "I’m Ashlyn. I founded a company and sold it, and I still build new products from zero.",
+      "kicker": "If you’re starting something new",
+      "head": "I’ve been the founder, so I know what a first version has to prove.",
+      "need": "You need a blank page turned into a first version that proves something.",
+      "case": "From first interview to acquisition",
+      "pts": [
+        {
+          "n": "Exit",
+          "what": "Founded Accreditron, grew it to 15 people and recurring revenue, then sold it.",
+          "where": "Accreditron"
+        },
+        {
+          "n": "2→15",
+          "what": "Launched Forsyth Barr’s first consumer product and built the team in nine months.",
+          "where": "Forsyth Barr"
+        },
+        {
+          "n": "2",
+          "what": "side products live today, built and shipped myself: Nowthen and When Can I Quit My Job.",
+          "where": "The lab"
+        }
+      ]
+    }
+  },
+  "work": [
+    {
+      "c": "#C6FF3D",
+      "name": "Valley AI",
+      "role": "Founder · 2026-now",
+      "desc": "Helping product teams adopt AI-native ways of working, from product strategy to engineering and delivery.",
+      "href": "https://valleyai.pro",
+      "siteLabel": "valleyai.pro"
+    },
+    {
+      "c": "#FF5C39",
+      "name": "Freshpaint",
+      "role": "Principal PM, AI · 2024–26",
+      "desc": "Led AI product strategy and development across two engineering teams. Shipped six AI products in eight weeks, with one reaching 17% customer adoption within two weeks."
+    },
+    {
+      "c": "#3D7BFF",
+      "name": "OneSignal",
+      "role": "Senior PM, Channels · 2022–24",
+      "desc": "Led the email and SMS product portfolio, growing email revenue 6× in 12 months and expanding the platform’s messaging capabilities."
+    },
+    {
+      "c": "#B07CFF",
+      "name": "Gig Wage",
+      "role": "Senior PM · 2021–22",
+      "desc": "Drove 26× revenue growth through product experimentation and launched a new product that doubled the B2B2C user base."
+    },
+    {
+      "c": "#C6FF3D",
+      "name": "Flux Federation",
+      "role": "Group PM · 2020–21",
+      "desc": "Led a four-team enterprise product portfolio spanning communications and security, overseeing product strategy and complex client delivery."
+    },
+    {
+      "c": "#FF5C39",
+      "name": "Forsyth Barr",
+      "role": "Head of Product · 2019–20",
+      "desc": "Led the launch of the company’s first consumer digital product and scaled the product development team from 2 to 15+ in nine months."
+    },
+    {
+      "c": "#3D7BFF",
+      "name": "Traject / Accreditron",
+      "role": "Founder & CEO · 2016–20",
+      "desc": "Founded a product and research studio, grew a team of 15 and built a recurring-revenue SaaS product acquired by Bamboo Creative."
+    },
+    {
+      "c": "#FF5C39",
+      "name": "Software engineering",
+      "role": "Full-stack engineer · Pre-2016",
+      "desc": "Spent three years building production software and rapidly prototyping new products using JavaScript and Ruby on Rails."
+    }
+  ],
+  "workPreviews": {
+    "Valley AI": {
+      "k": "valley",
+      "title": "An AI factory for Navable",
+      "image": "/assets/work/valley-ai.jpg"
+    },
+    "Freshpaint": {
+      "k": "fresh",
+      "title": "From dashboards to recommendations",
+      "image": "/assets/work/freshpaint.jpg"
+    },
+    "OneSignal": {
+      "k": "one",
+      "title": "Turning a new channel into a growth driver",
+      "image": "/assets/work/onesignal.jpg"
+    },
+    "Gig Wage": {
+      "k": "gig",
+      "title": "26x through experimentation",
+      "image": null
+    },
+    "Flux Federation": {
+      "k": "flux",
+      "title": "Powershop: energy bought in packs",
+      "image": "/assets/work/flux.jpg"
+    },
+    "Forsyth Barr": {
+      "k": "fb",
+      "title": "A first consumer product",
+      "image": "/assets/work/forsyth-barr.jpg"
+    },
+    "Accreditron": {
+      "k": "acc",
+      "title": "From first interview to acquisition",
+      "image": null
+    },
+    "Software engineer": {
+      "k": "eng",
+      "title": "Three years shipping production code",
+      "image": "/assets/work/github.jpg"
+    }
+  },
+  "caseFor": {
+    "Freshpaint": "freshpaint",
+    "OneSignal": "onesignal",
+    "Traject / Accreditron": "accreditron"
+  },
+  "caseSummaries": [
+    {
+      "id": "freshpaint",
+      "where": "Freshpaint · AI Products",
+      "title": "From dashboards to recommendations",
+      "color": "#C6FF3D",
+      "context": "Hundreds of hours with healthcare marketers surfaced the same privacy, measurement and performance problems.",
+      "did": "Led an AI product that analyzes marketing data, recommends what to do next, and runs agents to act on it.",
+      "result": "40% customer adoption in one quarter, and millions in retained accounts."
+    },
+    {
+      "id": "onesignal",
+      "where": "OneSignal · Email",
+      "title": "Turning a new channel into a growth driver",
+      "color": "#FF5C39",
+      "context": "Email was an emerging product on a platform sending 14B messages a day, mostly push.",
+      "did": "Set priorities across four engineering teams and launched onboarding, deliverability and platform capabilities.",
+      "result": "4x revenue in six months, 6x within a year."
+    },
+    {
+      "id": "accreditron",
+      "where": "Accreditron · Founder",
+      "title": "From first interview to acquisition",
+      "color": "#3D7BFF",
+      "context": "GovTech and social-sector organizations with complex, many-stakeholder needs.",
+      "did": "Ran hundreds of customer interviews, built a team of up to 15, and won government, enterprise and nonprofit contracts.",
+      "result": "Recurring revenue, then an acquisition."
+    }
+  ],
+  "caseStudies": {
+    "valleyai": {
+      "color": "#2EE6C5",
+      "where": "Valley AI · Navable",
+      "title": "A code factory that ships 50x faster",
+      "dek": "Navable needed a whole new product, fast, in a domain where nobody on the team was an expert. With a small team, I helped build a code factory: people write the spec and judge the result, and agents do the building, testing and merging in between.",
+      "meta": [
+        {
+          "k": "Role",
+          "v": "Founder, Valley AI: product, process and UX"
+        },
+        {
+          "k": "When",
+          "v": "2026, ongoing"
+        },
+        {
+          "k": "Team",
+          "v": "A domain lead, an engineer and me, plus the factory"
+        },
+        {
+          "k": "Client",
+          "v": "Navable, building a new product from scratch"
+        }
+      ],
+      "problem": "A whole new product, a hard domain, and a team of three. Hiring a big engineering team wasn’t an option, and neither was waiting a year to find out if the product worked.",
+      "did": [
+        {
+          "n": "01",
+          "h": "Put people where judgement matters",
+          "p": "The team writes the functional spec, calculations and acceptance criteria, and fills the backlog by milestone. People validate the result end to end and refine the UX."
+        },
+        {
+          "n": "02",
+          "h": "Let agents do the middle",
+          "p": "The factory pulls the next issue, opens a pull request, runs the tests, merges, and files follow-up work, around the clock."
+        },
+        {
+          "n": "03",
+          "h": "Tune the factory like a product",
+          "p": "We measure where it stalls (queue order, follow-up noise, test time) and fix the factory itself, the same way we’d fix a product."
+        }
+      ],
+      "pipeTitle": "The factory, stage by stage",
+      "pipeLine": "Every issue goes through the same loop. People own the two ends; the factory owns the middle, with a check at every hand-off.",
+      "pipe": [
+        {
+          "n": "01",
+          "h": "Spec",
+          "p": "People write the spec, data model and acceptance criteria.",
+          "check": "Human"
+        },
+        {
+          "n": "02",
+          "h": "Backlog",
+          "p": "Issues grouped into milestones with due dates.",
+          "check": "Human"
+        },
+        {
+          "n": "03",
+          "h": "Pull",
+          "p": "The factory takes the next issue, by due date."
+        },
+        {
+          "n": "04",
+          "h": "Build",
+          "p": "Agents write the code and open a pull request."
+        },
+        {
+          "n": "05",
+          "h": "Test",
+          "p": "The full suite runs before anything ships.",
+          "check": "Test suite"
+        },
+        {
+          "n": "06",
+          "h": "Merge",
+          "p": "A merge gate lands work in order.",
+          "check": "Merge gate"
+        },
+        {
+          "n": "07",
+          "h": "Ship",
+          "p": "Staging updates continuously; production ships in batches.",
+          "check": "Human review"
+        }
+      ],
+      "evalTitle": "Guardrails: how the factory stays honest",
+      "evalLine": "Speed only counts if the work is right. These are the checks every change passes before it reaches a customer.",
+      "evals": [
+        {
+          "stage": "Pull",
+          "what": "The next issue is the one due soonest",
+          "how": "The queue sorts purely by milestone due date",
+          "fail": "The issue is skipped, and Build does not start. A person stays in the loop."
+        },
+        {
+          "stage": "Follow-ups",
+          "what": "New tickets serve the acceptance criteria",
+          "how": "Follow-ups that don’t are held, not built",
+          "fail": "Held for a person to review"
+        },
+        {
+          "stage": "Test",
+          "what": "Nothing breaks what already works",
+          "how": "Tests that cover the change run during Build. The full suite runs on the pull request before Merge.",
+          "fail": "The change stays unmerged. If the factory is blocked, a person decides."
+        },
+        {
+          "stage": "Merge",
+          "what": "Changes land cleanly, one at a time",
+          "how": "A merge gate checks each run before it merges",
+          "fail": "A failed check holds the pull request. It does not merge. A person stays in the loop."
+        }
+      ],
+      "callsTitle": "Three things we changed",
+      "calls": [
+        {
+          "k": "Queue",
+          "h": "Sort by due date, not by theme",
+          "p": "The factory was spreading work across every milestone. Now people decide what matters when they fill the backlog, and the queue simply works in due-date order."
+        },
+        {
+          "k": "Noise",
+          "h": "Fewer, bigger pull requests",
+          "p": "The factory filed follow-up tickets so eagerly that many were duplicates. Now a follow-up only counts if it serves the acceptance criteria."
+        },
+        {
+          "k": "Speed",
+          "h": "Don’t block building on the slowest test",
+          "p": "Lighter checks on every change, the full suite on the way to production, and a test suite rebalanced as the codebase grows."
+        }
+      ],
+      "results": [
+        {
+          "n": "50x",
+          "what": "faster shipping. The factory ships code 24 hours a day without a person, unless it is blocked."
+        },
+        {
+          "n": "1,500+",
+          "what": "issues planned across the product’s milestones."
+        },
+        {
+          "n": "3",
+          "what": "people, with the factory doing the building in between."
+        }
+      ],
+      "artifacts": [],
+      "nextHref": "/work/freshpaint/",
+      "nextLabel": "Next: From a feature request to a product strategy",
+      "leadImg": "/assets/cases/valleyai-factory-50x.png",
+      "leadAlt": "Before, a full team shipped one change; now three people and the code factory ship fifty in the same time",
+      "leadN": "50x",
+      "leadMsg": "Faster shipping, with a team of three.",
+      "leadSub": "Work that used to need a full product team. Three of us write the specs and judge the results; agents build, test and merge."
+    },
+    "freshpaint": {
+      "color": "#C6FF3D",
+      "where": "Freshpaint · AI Products",
+      "title": "From a feature request to a product strategy",
+      "dek": "Customers asked for session replay. I shipped conversion rate optimization (CRO) built for healthcare, led by AI.",
+      "meta": [
+        {
+          "k": "Role",
+          "v": "Principal PM: strategy, packaging, roadmap and launch"
+        },
+        {
+          "k": "Launched",
+          "v": "June 2026, at House Call Boston"
+        },
+        {
+          "k": "Team",
+          "v": "2 squads: 7 engineers, 1 designer"
+        },
+        {
+          "k": "Customers",
+          "v": "Healthcare marketing teams, under HIPAA"
+        }
+      ],
+      "heroSlot": "Freshpaint AI recommendations: hero screenshot",
+      "heroImg": "/assets/cases/freshpaint-ai.jpg",
+      "heroAlt": "Freshpaint AI answering which ad platforms send the most landing-page traffic, then showing conversion metrics and a booking funnel, with a suggestion to launch a survey on the weakest path",
+      "heroFit": "contain",
+      "heroBg": "#F4F5F7",
+      "problem": "Ten-plus customers asked for session replay, and some left for a competitor selling it. Research showed the real gap: healthcare marketers could see the ad click and the booking, but nothing in between, because standard CRO tools get switched off on the HIPAA-sensitive pages that matter most.",
+      "did": [
+        {
+          "n": "01",
+          "h": "Reframed the request",
+          "p": "Turned “give us replay” into CRO built for healthcare, aimed at the numbers marketers are measured on: conversion rate, return on ad spend and acquisition cost. Replay became one of six components."
+        },
+        {
+          "n": "02",
+          "h": "Made AI the lead",
+          "p": "An AI layer over web analytics, funnels and surveys that answers “what should I fix?” in plain language, because a lean marketing team doesn’t want five more dashboards."
+        },
+        {
+          "n": "03",
+          "h": "Built it alongside the team",
+          "p": "Ran 5–10 customer calls a week with engineers and our designer listening in. Prototyped ideas myself, and built and shipped personas, shared context and custom reports."
+        }
+      ],
+      "calls": [
+        {
+          "k": "Packaging",
+          "h": "CRO in every tier, not a new add-on",
+          "p": "Freshpaint had always priced features one by one. Putting core CRO in every tier removed buying friction; heatmaps and replay gave customers a reason to move up."
+        },
+        {
+          "k": "Breadth vs. depth",
+          "h": "The full suite first, depth later",
+          "p": "Four components shipped on the launch date. The two hardest builds, heatmaps and replay, followed by week 8 instead of holding the date."
+        },
+        {
+          "k": "AI pricing",
+          "h": "Included, with a high cap",
+          "p": "AI wasn’t metered. It came with the platform, with a daily cap set high on purpose: worst-case cost was bounded, and no customer ever hit it."
+        }
+      ],
+      "results": [
+        {
+          "n": "On stage",
+          "what": "a live demo for 40–60 strategic customers, with 3 customers on stage testing it live for the first time."
+        },
+        {
+          "n": "20",
+          "what": "customers asked for early access before launch, each through their account manager."
+        }
+      ],
+      "artifacts": [],
+      "nextHref": "/work/onesignal/",
+      "nextLabel": "Next: Turning a new channel into a growth driver"
+    },
+    "onesignal": {
+      "color": "#FF5C39",
+      "where": "OneSignal · Email",
+      "title": "Turning a new channel into a growth driver",
+      "dek": "Growing Email from an emerging product to a real revenue line on a platform built for push.",
+      "meta": [
+        {
+          "k": "Role",
+          "v": "Senior PM"
+        },
+        {
+          "k": "When",
+          "v": "2022-24"
+        },
+        {
+          "k": "Industry",
+          "v": "Lifecycle messaging"
+        },
+        {
+          "k": "Scope",
+          "v": "Four engineering teams"
+        }
+      ],
+      "heroSlot": "OneSignal Email: product screenshot",
+      "heroImg": "/assets/work/onesignal.jpg",
+      "heroAlt": "OneSignal Email composer, with subject, preheader, and drag-and-drop content blocks",
+      "problem": "Email was an emerging product on a platform sending 14B messages a day, mostly push. It needed to earn its place.",
+      "did": [
+        {
+          "n": "01",
+          "h": "Set priorities across four teams",
+          "p": "Turned a broad channel into a focused roadmap the teams could ship against."
+        },
+        {
+          "n": "02",
+          "h": "Fixed the first mile",
+          "p": "Launched onboarding so new customers could start sending email quickly."
+        },
+        {
+          "n": "03",
+          "h": "Earned trust in the inbox",
+          "p": "Shipped deliverability and platform capabilities that made email dependable at scale."
+        }
+      ],
+      "results": [
+        {
+          "n": "6x",
+          "what": "revenue within a year."
+        },
+        {
+          "n": "Trust",
+          "what": "Improved trust and deliverability."
+        }
+      ],
+      "artifacts": [
+        {
+          "slot": "Email onboarding flow",
+          "cap": "The first-run experience."
+        },
+        {
+          "slot": "Deliverability dashboard",
+          "cap": "What customers watched."
+        },
+        {
+          "slot": "Revenue curve",
+          "cap": "Six months, then a year."
+        }
+      ],
+      "nextHref": "/work/accreditron/",
+      "nextLabel": "Next: From first interview to acquisition"
+    },
+    "accreditron": {
+      "color": "#3D7BFF",
+      "where": "Traject · Founder & CEO",
+      "title": "From first interview to acquisition",
+      "dek": "As CEO of Traject, a product and research studio for government and the social sector, I built Accreditron, an auditing platform for health and social-sector providers, and took it through to its acquisition by Bamboo Creative.",
+      "meta": [
+        {
+          "k": "Role",
+          "v": "Founder and CEO, Traject"
+        },
+        {
+          "k": "When",
+          "v": "2016–20"
+        },
+        {
+          "k": "Industry",
+          "v": "Government, health and social sector"
+        },
+        {
+          "k": "Outcome",
+          "v": "Acquired by Bamboo Creative"
+        }
+      ],
+      "heroSlot": "Accreditron",
+      "heroImg": "/assets/cases/accreditron-request.jpg",
+      "heroAlt": "Accreditron information request: a provider working through sections such as staffing, finances and governance, with completed sections ticked",
+      "heroFit": "cover",
+      "heroBg": "#FFFFFF",
+      "img2": "/assets/cases/accreditron-profile.jpg",
+      "img2Alt": "Accreditron organisation profile showing published reports, who published them and who can see them",
+      "img2Cap": "Organisation profiles: one shared source of truth for reports, with fine-grained access.",
+      "problem": "Health and social-sector providers answer the same questions again and again across audits, accreditations and tenders: 50–80% of what they supply has already been asked for by someone else. A single audit can cost over $10k.",
+      "did": [
+        {
+          "n": "01",
+          "h": "Answer once, reuse everywhere",
+          "p": "Built information requests that remember a provider’s answers, so a repeated question only needs a quick check that it’s still up to date."
+        },
+        {
+          "n": "02",
+          "h": "Shared reports, with control",
+          "p": "Reports live on each organisation’s profile, visible to one organisation, a few, or a whole group, so nobody has to email for the latest copy."
+        },
+        {
+          "n": "03",
+          "h": "Research-led from day one",
+          "p": "Ran interviews, workshops and usability tests with organisations from very small to very large, then shared those methods in a guide Traject handed out at conferences."
+        }
+      ],
+      "results": [
+        {
+          "n": "Pilots",
+          "what": "auditing mental health and addiction providers, starting with pre-audit information collection."
+        },
+        {
+          "n": "15",
+          "what": "people on the team at its largest."
+        },
+        {
+          "n": "Exit",
+          "what": "acquired by Bamboo Creative."
+        }
+      ],
+      "artifacts": [],
+      "download": {
+        "href": "/assets/traject-design-research-guide.pdf",
+        "file": "Traject-Design-Research-Guide.pdf",
+        "cover": "/assets/cases/traject-guide-cover.jpg",
+        "title": "Design Research: a six-minute guide",
+        "meta": "Traject · Free download · PDF · 8 pages",
+        "line": "Traject’s guide to interviews, workshops and usability testing, handed out at conferences while I was CEO: the same methods we used to build Accreditron.",
+        "button": "Download the guide ↓"
+      },
+      "governmentWork": {
+        "title": "Traject’s government work",
+        "items": [
+          {
+            "k": "MBIE",
+            "h": "The first agile contract",
+            "p": "Traject held the first agile contract with New Zealand’s Ministry of Business, Innovation and Employment."
+          },
+          {
+            "k": "Immigration New Zealand",
+            "h": "The first round of usability research",
+            "p": "Traject ran Immigration New Zealand’s first round of usability research."
+          }
+        ]
+      },
+      "leadN": "Exit",
+      "leadMsg": "Acquired by Bamboo Creative.",
+      "leadSub": "Accreditron took providers from answering the same audit questions again and again to answering once and sharing with control.",
+      "leadImg": "/assets/cases/accreditron-audit-flow.png",
+      "leadAlt": "Accreditron supports the audit process: which steps happen in the app and which happen outside it",
+      "nextHref": "/work/frenchvocab/",
+      "nextLabel": "Next: How the French vocab pipeline is made"
+    },
+    "nowthen": {
+      "color": "#FF5C39",
+      "where": "Nowthen · Founder",
+      "title": "Your plan, minus the PDF",
+      "dek": "Functional health practitioners hand patients a protocol as a PDF, and then hope. Nowthen turns it into a short list for each day, makes progress something you can see, and lets the patient decide exactly what the practitioner sees.",
+      "meta": [
+        {
+          "k": "Role",
+          "v": "Founder: research, design and build"
+        },
+        {
+          "k": "Stage",
+          "v": "MVP prototype"
+        },
+        {
+          "k": "For",
+          "v": "Patients of functional health practices, and their practitioners"
+        },
+        {
+          "k": "Platform",
+          "v": "iPhone app, with a practitioner web app"
+        }
+      ],
+      "heroPhones": [
+        {
+          "img": "/assets/phones/phone-nowthen-claim.webp",
+          "alt": "Claim screen: your plan, minus the PDF",
+          "rot": "-5deg",
+          "y": "24px",
+          "isl": "none"
+        },
+        {
+          "img": "/assets/phones/phone-nowthen-today.webp",
+          "alt": "Today screen: 5 down, 5 to go",
+          "rot": "0deg",
+          "y": "0px",
+          "isl": "none"
+        },
+        {
+          "img": "/assets/phones/phone-nowthen-mosaic.webp",
+          "alt": "Mosaic screen: 5 tiles down, 37 to lay",
+          "rot": "5deg",
+          "y": "24px",
+          "isl": "none"
+        }
+      ],
+      "problem": "A practitioner’s protocol arrives as a PDF: ten supplements, diet rules and habits, each at a different time of day. Patients lose track by the end of week one, and the practitioner can’t see what’s working until the next visit.",
+      "did": [
+        {
+          "n": "01",
+          "h": "Turned a PDF into a day",
+          "p": "Every step hangs off a moment of the patient’s day, like breakfast or bedtime, with one gentle nudge per moment and never a pile."
+        },
+        {
+          "n": "02",
+          "h": "Made progress something you can see",
+          "p": "Each kind of step fills a shape. A full day lays a tile, and the tiles build a mosaic across the whole protocol."
+        },
+        {
+          "n": "03",
+          "h": "Put the patient in charge of sharing",
+          "p": "For each protocol, the patient picks what the practitioner sees: check-offs, notes, heart-rate variability, contact details. They can change it or stop any time."
+        }
+      ],
+      "screensLine": "From the first link a patient taps, through a normal day, to the end of a six-week protocol.",
+      "screens": [
+        {
+          "k": "Getting started",
+          "h": "From a link to a plan in four steps",
+          "p": "The practitioner shares a link. The patient claims the plan, chooses what to share, sets roughly when their day happens, and turns on reminders.",
+          "shots": [
+            {
+              "img": "/assets/phones/phone-nowthen-claim.webp",
+              "alt": "Claim screen",
+              "cap": "Claim: the plan, before any account."
+            },
+            {
+              "img": "/assets/phones/phone-nowthen-consent.webp",
+              "alt": "Consent screen",
+              "cap": "Consent: four choices, per protocol."
+            },
+            {
+              "img": "/assets/phones/phone-nowthen-setday.webp",
+              "alt": "Set your day screen",
+              "cap": "Your day: steps hang off moments."
+            }
+          ]
+        },
+        {
+          "k": "Every day",
+          "h": "One short list, and what to do when it goes wrong",
+          "p": "Today shows what’s next. Each step explains itself in the practitioner’s words, and changes arrive as offers, never surprises.",
+          "shots": [
+            {
+              "img": "/assets/phones/phone-nowthen-today.webp",
+              "alt": "Today screen",
+              "cap": "Today: what’s next, and today’s tile."
+            },
+            {
+              "img": "/assets/phones/phone-nowthen-item.webp",
+              "alt": "Step detail screen",
+              "cap": "A step: the why, the history, a private note."
+            },
+            {
+              "img": "/assets/phones/phone-nowthen-change.webp",
+              "alt": "Suggested change screen",
+              "cap": "A change: the plan runs until you answer."
+            }
+          ]
+        },
+        {
+          "k": "Over time",
+          "h": "A mosaic you keep",
+          "p": "Every day lays a tile, even an imperfect one. At the end, the protocol becomes a mosaic, with the numbers that matter beside it.",
+          "shots": [
+            {
+              "img": "/assets/phones/phone-nowthen-mosaic.webp",
+              "alt": "Mosaic screen",
+              "cap": "The mosaic, filling in week by week."
+            },
+            {
+              "img": "/assets/phones/phone-nowthen-complete.webp",
+              "alt": "Protocol complete screen",
+              "cap": "Done: forty-two tiles, one mosaic."
+            }
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "k": "Motivation",
+          "h": "Tiles, not streak shame",
+          "p": "A missed day still lays a plain tile, and pausing never counts against you. Six weeks is long; the design assumes life will happen."
+        },
+        {
+          "k": "Trust",
+          "h": "Changes are offers",
+          "p": "When a practitioner edits a plan, the current one keeps running until the patient says yes. Days already done never change."
+        },
+        {
+          "k": "Privacy",
+          "h": "Nothing sensitive in transit",
+          "p": "Texts and emails never name a protocol or a health detail, and links work once, for two weeks, for one person."
+        }
+      ],
+      "results": [
+        {
+          "n": "MVP",
+          "what": "prototype covering the patient app and the practitioner sign-in."
+        },
+        {
+          "n": "4",
+          "what": "steps from a practitioner’s link to a running plan."
+        },
+        {
+          "n": "0",
+          "what": "health details in any text or email Nowthen sends."
+        }
+      ],
+      "artifacts": [],
+      "liveHref": "https://nowthenapp.com",
+      "liveLabel": "nowthenapp.com",
+      "labOnly": true,
+      "nextHref": "/#lab",
+      "nextLabel": "Back to the lab"
+    },
+    "frenchvocab": {
+      "color": "#C6FF3D",
+      "where": "French vocab · Side project",
+      "title": "A video producing pipeline that self publishes",
+      "dek": "A daily job takes the next queued set and makes one five-word part, about 35 seconds, with un or une and a cat mascot. It checks the script, the voice, the pictures, the audio, and the video, then schedules Buffer at least 24 hours ahead. A failed check blocks the post.",
+      "meta": [
+        {
+          "k": "Role",
+          "v": "Solo builder"
+        },
+        {
+          "k": "Built with",
+          "v": "Edge and Phonon voices; fal FLUX and Gemini pictures; Buffer"
+        },
+        {
+          "k": "Runs on",
+          "v": "GitHub Actions, on a schedule"
+        },
+        {
+          "k": "Posts to",
+          "v": "@french.vocab on TikTok"
+        }
+      ],
+      "heroPhones": [
+        {
+          "img": "/assets/phones/phone-french-vocab.webp",
+          "alt": "A French vocab video: un macaron, a macaron",
+          "rot": "0deg",
+          "y": "0px",
+          "bg": "#FDEEDB",
+          "isl": "none"
+        }
+      ],
+      "problem": "A lesson has to be right: the word, un or une, a picture that matches, and pronunciation a learner can trust. The hard part is catching a bad script, voice, picture, or cut before the video is scheduled.",
+      "did": [
+        {
+          "n": "01",
+          "h": "Built the daily job",
+          "p": "It takes the next queued set and builds the missing half: five words. The words, articles, hooks, and captions are already in the queue."
+        },
+        {
+          "n": "02",
+          "h": "Check the lesson before it is scheduled",
+          "p": "The script, the voice, the pictures, the audio, and the video are each checked. A failed check blocks the post."
+        },
+        {
+          "n": "03",
+          "h": "Leave a review window",
+          "p": "A passing video is scheduled in Buffer at least 24 hours ahead and labelled as AI-generated, so the post can still be changed or deleted."
+        }
+      ],
+      "pipeLine": "The daily job builds one five-word part, about 35 seconds. Checks cover the script, the voice, the pictures, the audio, and the finished video.",
+      "pipe": [
+        {
+          "n": "01",
+          "h": "Queue",
+          "p": "Take the next queued set and build the missing five-word half."
+        },
+        {
+          "n": "02",
+          "h": "Script",
+          "p": "Check the spelling, the gender, and un or une before any voice or picture.",
+          "check": "Lexique"
+        },
+        {
+          "n": "03",
+          "h": "Voice",
+          "p": "Speak the intro and each word, slowly and again faster.",
+          "check": "Pronunciation"
+        },
+        {
+          "n": "04",
+          "h": "Pictures",
+          "p": "Use a stored picture or make one, then check that it matches the word and cuts out cleanly.",
+          "check": "Picture check"
+        },
+        {
+          "n": "05",
+          "h": "Video",
+          "p": "Render the lesson with the cat mascot."
+        },
+        {
+          "n": "06",
+          "h": "Audio and video",
+          "p": "Check the mixed audio and the finished video, including the on-screen labels.",
+          "check": "Audio and video"
+        },
+        {
+          "n": "07",
+          "h": "Schedule",
+          "p": "Upload the video and schedule Buffer at least 24 hours ahead, labelled as AI-generated."
+        }
+      ],
+      "pipeStack": "GitHub Actions · Lexique · Edge and Phonon voices · faster-whisper · stored pictures, fal FLUX, and Gemini · Buffer",
+      "evalLine": "Each check has a pass or a fail. A failed check blocks the post.",
+      "evals": [
+        {
+          "stage": "Script",
+          "what": "Spelling, gender, article, and the teaser word.",
+          "how": "Checked against Lexique before voice or pictures.",
+          "fail": "The build stops. Nothing is uploaded."
+        },
+        {
+          "stage": "Voice",
+          "what": "The intro and both reads of each word.",
+          "how": "A local Whisper transcript is compared with the script.",
+          "fail": "The failed clips are spoken again. A remaining miss blocks the video."
+        },
+        {
+          "stage": "Pictures",
+          "what": "The picture matches the word and cuts out cleanly.",
+          "how": "A vision check on the picture and the cutout.",
+          "fail": "Another picture is tried. A remaining miss blocks the video. No substitute picture is used."
+        },
+        {
+          "stage": "Audio",
+          "what": "Loudness, silence, and a voice in each word slot.",
+          "how": "The mixed audio is measured.",
+          "fail": "The upload is blocked."
+        },
+        {
+          "stage": "Video",
+          "what": "Length, size, and the on-screen labels.",
+          "how": "The finished file is checked, including the labels.",
+          "fail": "The upload is blocked."
+        },
+        {
+          "stage": "Schedule",
+          "what": "A passing video, at least 24 hours ahead.",
+          "how": "Buffer is given the next noon slot that is at least a day away.",
+          "fail": "A failed check means nothing is scheduled."
+        }
+      ],
+      "videosLine": "Four recent lessons · about 35 seconds and five words each",
+      "videosHref": "https://www.tiktok.com/@french.vocab",
+      "videosLabel": "Watch every lesson on TikTok, @french.vocab",
+      "videos": [
+        {
+          "src": "/assets/cases/french-vocab/kitchen-4-p1.mp4",
+          "poster": "/assets/cases/french-vocab/kitchen-4-p1.jpg",
+          "title": "Kitchen vocab 4, part 1",
+          "words": "nappe, carafe, saladier, rouleau, planche"
+        },
+        {
+          "src": "/assets/cases/french-vocab/kitchen-4-p2.mp4",
+          "poster": "/assets/cases/french-vocab/kitchen-4-p2.jpg",
+          "title": "Kitchen vocab 4, part 2",
+          "words": "tire-bouchon, lave-vaisselle, cocotte, gobelet, entonnoir"
+        },
+        {
+          "src": "/assets/cases/french-vocab/fruit-3-p1.mp4",
+          "poster": "/assets/cases/french-vocab/fruit-3-p1.jpg",
+          "title": "Fruit and vegetables 3, part 1",
+          "words": "abricot, prune, framboise, mangue, haricot"
+        },
+        {
+          "src": "/assets/cases/french-vocab/fruit-3-p2.mp4",
+          "poster": "/assets/cases/french-vocab/fruit-3-p2.jpg",
+          "title": "Fruit and vegetables 3, part 2",
+          "words": "maïs, radis, citrouille, ail, patate"
+        }
+      ],
+      "results": [
+        {
+          "n": "Daily",
+          "what": "a new lesson posted, with nobody touching it."
+        },
+        {
+          "n": "~6¢",
+          "what": "to make each video."
+        },
+        {
+          "n": "100%",
+          "what": "of videos checked before they’re scheduled."
+        }
+      ],
+      "artifacts": [],
+      "liveHref": "https://www.tiktok.com/@french.vocab",
+      "liveLabel": "@french.vocab",
+      "kicker": "How it’s made",
+      "visitHref": "https://www.tiktok.com/@french.vocab",
+      "visitLabel": "Watch @french.vocab on TikTok",
+      "nextHref": "/#contact",
+      "nextLabel": "Get in touch"
+    }
+  },
+  "lab": [
+    {
+      "kind": "App",
+      "name": "Nowthen",
+      "line": "A health habit tracker for routines, protocols and wellbeing data.",
+      "link": "nowthenapp.com",
+      "href": "https://nowthenapp.com",
+      "color": "#B07CFF",
+      "image": "/assets/phones/phone-nowthen-today.webp",
+      "images": [
+        "/assets/phones/phone-nowthen-claim.webp",
+        "/assets/phones/phone-nowthen-today.webp",
+        "/assets/phones/phone-nowthen-mosaic.webp"
+      ]
+    },
+    {
+      "kind": "Calculator",
+      "name": "When Can I Quit My Job",
+      "line": "A financial-independence calculator that makes retirement math approachable.",
+      "link": "whencaniquitmyjob.com",
+      "href": "https://whencaniquitmyjob.com",
+      "color": "#FF5C39",
+      "image": "/assets/lab/whencaniquit-results.jpg"
+    },
+    {
+      "kind": "AI pipeline",
+      "name": "French vocab, daily",
+      "line": "Writes, renders and posts a French vocab video to TikTok every day, on its own.",
+      "link": "See how it’s made →",
+      "href": "/work/frenchvocab/",
+      "color": "#C6FF3D",
+      "caseId": "frenchvocab",
+      "image": "/assets/phones/phone-french-vocab.webp"
+    },
+    {
+      "kind": "App",
+      "name": "Minimum Viable Ceremonies",
+      "line": "An app for designing better team rituals, built around a deck of ceremony cards.",
+      "link": "minimal.cards",
+      "href": "https://minimal.cards",
+      "color": "#B07CFF",
+      "images": [
+        "/assets/lab/mvc-void.png",
+        "/assets/lab/mvc-hackathon.png",
+        "/assets/lab/mvc-retro.png"
+      ]
+    },
+    {
+      "kind": "Resource",
+      "name": "Design Research, a six-minute guide",
+      "line": "Traject’s conference guide to interviews, workshops and usability testing, from my time as CEO.",
+      "link": "Read the guide →",
+      "href": "/assets/traject-design-research-guide.pdf",
+      "color": "#2EE6C5",
+      "image": "/assets/cases/traject-guide-cover.jpg",
+      "viewer": "pdf-modal"
+    },
+    {
+      "kind": "Writing",
+      "name": "Product Development Handbook",
+      "line": "How product teams work, from discovery to delivery. A new version, on how the roles merge with AI, is coming soon.",
+      "link": "Read v1",
+      "href": "/handbook/v1/",
+      "color": "#3D7BFF",
+      "edition": "v1 (pre-AI)"
+    },
+    {
+      "kind": "Mentoring",
+      "name": "COLAB Cohorts",
+      "line": "Mentored 100+ product managers through cohort-based training, with a 9+ NPS.",
+      "link": "colabcohorts.com",
+      "href": "https://colabcohorts.com",
+      "color": "#3D7BFF"
+    },
+    {
+      "kind": "Editing",
+      "name": "Aligned",
+      "line": "Reviewed and edited “Aligned: Stakeholder Management for Product Leaders”; named in the thanks.",
+      "link": "Book",
+      "href": "https://www.alignedthebook.com/",
+      "color": "#FF5C39",
+      "image": "/assets/lab/aligned-cover-flat.jpg",
+      "visual": "book"
+    }
+  ],
+  "aboutKeys": [
+    {
+      "label": "Strategy",
+      "line": "Find the problem worth solving and the bet worth making.",
+      "glow": "#C6FF3D80"
+    },
+    {
+      "label": "Commercial",
+      "line": "Tie every roadmap to how the business wins.",
+      "glow": "#FF5C3980"
+    },
+    {
+      "label": "Design",
+      "line": "Care about the details people feel.",
+      "glow": "#B07CFF80"
+    },
+    {
+      "label": "Build",
+      "line": "Prototype and ship with AI tools, not just write the spec.",
+      "glow": "#3D7BFF80"
+    }
+  ],
+  "heroCallouts": {
+    "Now": {
+      "text": "Now: helping product teams rethink how they build with AI",
+      "cta": "See the work",
+      "go": null
+    },
+    "Proof": {
+      "text": "40% of customers adopted my AI product in its first quarter",
+      "cta": "How"
+    },
+    "Case": {
+      "text": "New case study: From dashboards to recommendations",
+      "cta": "Read it"
+    },
+    "Lab": {
+      "text": "Today’s French lesson is five words, checked and scheduled by a pipeline I built",
+      "cta": "See the lab",
+      "go": null
+    }
+  },
+  "palettes": {
+    "Signal": {
+      "bg": "#0A0A0A",
+      "surf": "#141414",
+      "surf2": "#222222",
+      "line": "#262626",
+      "line2": "#404040",
+      "muted": "#A3A3A3",
+      "text2": "#D4D4D4",
+      "text": "#FAFAFA",
+      "term": "#0E0E0E",
+      "chip": "#2E2E2E",
+      "key": "#F5F5F5",
+      "keyshadow": "#BDBDBD",
+      "termtext": "#EDEDED",
+      "keytext": "#0A0A0A",
+      "a1": "#C6FF3D",
+      "a2": "#FF5C39",
+      "a3": "#3D7BFF",
+      "a4": "#B07CFF"
+    },
+    "Terminal": {
+      "bg": "#0A0A0A",
+      "surf": "#141414",
+      "surf2": "#222222",
+      "line": "#262626",
+      "line2": "#404040",
+      "muted": "#A3A3A3",
+      "text2": "#D4D4D4",
+      "text": "#FAFAFA",
+      "term": "#0E0E0E",
+      "chip": "#2E2E2E",
+      "key": "#F5F5F5",
+      "keyshadow": "#BDBDBD",
+      "termtext": "#EDEDED",
+      "keytext": "#0A0A0A",
+      "a1": "#39FF88",
+      "a2": "#FFB000",
+      "a3": "#00E5FF",
+      "a4": "#FF3DCB"
+    },
+    "Riso": {
+      "bg": "#0A0A0A",
+      "surf": "#141414",
+      "surf2": "#222222",
+      "line": "#262626",
+      "line2": "#404040",
+      "muted": "#A3A3A3",
+      "text2": "#D4D4D4",
+      "text": "#FAFAFA",
+      "term": "#0E0E0E",
+      "chip": "#2E2E2E",
+      "key": "#F5F5F5",
+      "keyshadow": "#BDBDBD",
+      "termtext": "#EDEDED",
+      "keytext": "#0A0A0A",
+      "a1": "#FF48B0",
+      "a2": "#FFE800",
+      "a3": "#00B3B3",
+      "a4": "#3D8BFF"
+    },
+    "Hi-vis": {
+      "bg": "#0A0A0A",
+      "surf": "#141414",
+      "surf2": "#222222",
+      "line": "#262626",
+      "line2": "#404040",
+      "muted": "#A3A3A3",
+      "text2": "#D4D4D4",
+      "text": "#FAFAFA",
+      "term": "#0E0E0E",
+      "chip": "#2E2E2E",
+      "key": "#F5F5F5",
+      "keyshadow": "#BDBDBD",
+      "termtext": "#EDEDED",
+      "keytext": "#0A0A0A",
+      "a1": "#FF6A00",
+      "a2": "#E4FF1A",
+      "a3": "#2B5BFF",
+      "a4": "#FAFAFA"
+    }
+  },
+  "chosenPalette": "Signal",
+  "extraAccent": {
+    "mint": "#2EE6C5"
+  },
+  "resume": {
+    "title": "Product leader for AI, growth and 0→1",
+    "location": "Austin, TX. Open to remote or Seattle.",
+    "summary": "Product leader with 13+ years across YC-backed startups, established technology companies and a company I founded and sold. I take AI from demo to daily habit, turn new channels into revenue, and stay hands-on enough to prototype the first version myself.",
+    "highlights": [
+      {
+        "n": "40%",
+        "what": "of customers adopted the AI product in its first quarter",
+        "where": "Freshpaint",
+        "c": "#C6FF3D"
+      },
+      {
+        "n": "6",
+        "what": "full AI products shipped in eight weeks",
+        "where": "Freshpaint",
+        "c": "#2EE6C5"
+      },
+      {
+        "n": "6x",
+        "what": "Email revenue in a year, 4x in the first six months",
+        "where": "OneSignal",
+        "c": "#FF5C39"
+      },
+      {
+        "n": "26x",
+        "what": "revenue growth through product experimentation",
+        "where": "Gig Wage",
+        "c": "#B07CFF"
+      }
+    ],
+    "roles": {
+      "Valley AI": [
+        "Set up AI-native development (“code factories”) and go-to-market plans for startups.",
+        "Stood up an AI factory for Navable so the team can ship AI features again and again."
+      ],
+      "Freshpaint": [
+        "Spotted churn to competitors and pitched an AI product suite to the CEO and CTO; led it from idea to launch.",
+        "Rebuilt how the team ships around AI tooling, launching 6 full products in 8 weeks.",
+        "Built an AI marketing analysis and recommendations product, with agents that act on its advice: 40% customer adoption in one quarter.",
+        "Ran a 20-customer early access program; early users saved ~500 hours of manual persona analysis.",
+        "Kept it HIPAA-compliant for healthcare marketers, bringing legal in on data and pixel compliance early."
+      ],
+      "OneSignal": [
+        "Owned the Email and SMS channels on a messaging platform used by ~25% of mobile apps worldwide.",
+        "Grew Email revenue 4x in six months and 6x in a year, leading ~20 engineers across four teams.",
+        "Shipped onboarding and deliverability at scale: DNS setup, abuse controls and rotating IP pools for billions of messages a day.",
+        "Drove a restructure from a siloed platform team to end-to-end channel teams, then managed them."
+      ],
+      "Gig Wage": [
+        "Grew revenue 26x by running the product as a series of experiments.",
+        "Led a launch that doubled the user base, working as both IC and people manager."
+      ],
+      "Flux Federation": [
+        "Led a four-team enterprise portfolio for energy retailers.",
+        "Owned the consumer experience for Powershop’s buy-in-packs model, the company’s most successful client project."
+      ],
+      "Forsyth Barr": [
+        "Launched the firm’s first consumer investing product.",
+        "Built the product team from 2 to 15+ in nine months."
+      ],
+      "Accreditron": [
+        "Founded the company and ran hundreds of customer interviews before and while building.",
+        "Took it from idea to recurring-revenue SaaS contracts with government, enterprise and nonprofit customers.",
+        "Grew the team to 15, then sold the company."
+      ],
+      "Software engineer": [
+        "Three years writing production code, full stack, mostly JavaScript."
+      ]
+    },
+    "skills": [
+      {
+        "k": "AI products",
+        "v": "LLM analysis, recommendations and agents, prompt iteration with early-access customers, AI-native development process"
+      },
+      {
+        "k": "Growth",
+        "v": "Experimentation, channel launches, onboarding and activation, conversion"
+      },
+      {
+        "k": "Domains",
+        "v": "Martech and lifecycle messaging, healthcare (HIPAA), fintech, energy, GovTech"
+      },
+      {
+        "k": "Building",
+        "v": "Full-stack JavaScript; prototypes and internal tools built with AI agents"
+      }
+    ],
+    "labels": {
+      "highlights": "Highlights",
+      "summary": "Summary",
+      "experience": "Experience",
+      "skills": "Skills",
+      "projects": "Projects & community"
+    }
+  },
+  "showDraftSections": false,
+  "ui": {
+    "brand": "Ashlyn Baum",
+    "skipToMain": "Skip to main content",
+    "resume": "Résumé",
+    "resumeHref": "/resume/",
+    "menu": "Menu",
+    "closeMenu": "Close",
+    "openMenu": "Open menu",
+    "scrollHint": "scroll ↓",
+    "steps": [
+      "The keyboard",
+      "On a call",
+      "The work"
+    ],
+    "overview": "Overview",
+    "copyLink": "Copy link",
+    "copied": "Copied ✓",
+    "showAll": "Show all",
+    "highlightedFor": "Highlighted for",
+    "goDeeper": "Go deeper:",
+    "caseStudy": "Case study →",
+    "caseStudyHint": "  · case study →",
+    "readCase": "Read the case study →",
+    "casesLabel": "Four projects, start to finish",
+    "labLabel": "Side projects, mostly for fun",
+    "context": "Context",
+    "did": "What I did",
+    "result": "Result",
+    "backHome": "← Back to ashlyn.app",
+    "back": "← Back",
+    "laptopChrome": "ashlyn.app / intro call",
+    "laptopTimer": "00:42",
+    "you": "You",
+    "bookCall": "Book 20 min",
+    "bookCallHref": "https://calendar.app.google/DH2QwGQzj7zSkGLw6",
+    "emailLabel": "Email ↵",
+    "linkedinLabel": "LinkedIn ↗",
+    "githubLabel": "GitHub ↗",
+    "emailShort": "Email",
+    "linkedinShort": "LinkedIn",
+    "githubShort": "GitHub",
+    "emailDisplay": "hey@ashlyn.app",
+    "pipMobile": "Book 20 min",
+    "problem": "The problem",
+    "whatIDid": "What I did",
+    "choseNot": "What I chose not to do",
+    "resultSection": "Result",
+    "artifacts": "Artifacts",
+    "differently": "What I’d do differently",
+    "choseNotPlaceholder": "Your words: the option you said no to, and why. Hiring managers read this section for judgment, so one honest tradeoff beats three wins.",
+    "differentlyPlaceholder": "Your words: one thing you’d change with hindsight. Two or three sentences is plenty.",
+    "caseKicker": "Case study:",
+    "deskTopAlt": "Ashlyn’s split keyboard on a wooden desk, seen from above",
+    "deskTopAltMobile": "Ashlyn’s split keyboard glowing blue on a wooden desk, seen from above",
+    "deskFrontAlt": "Ashlyn’s desk: monitor, laptop on a stand and split keyboard, against a violet wall",
+    "avatarAlt": "Ashlyn’s 3D avatar: long brown hair, round tortoiseshell glasses, smiling",
+    "avatarCanvas": "Ashlyn’s 3D avatar, lit by your cursor",
+    "quotesKicker": "From people I’ve worked with",
+    "metaTitle": "Ashlyn Baum",
+    "metaDescription": "Product leader, founder, and engineer. I build products people love, and the teams that ship them.",
+    "calls": "Three calls I made",
+    "screensTitle": "The product, screen by screen",
+    "pipelineTitle": "The pipeline",
+    "evalsTitle": "Evals",
+    "evalStage": "Stage",
+    "evalWhat": "What’s checked",
+    "evalHow": "How it’s tested",
+    "evalFail": "On a fail"
+  },
+  "fitQuestion": {
+    "title": "What are you hiring for?",
+    "line": "Hands-on IC or people manager, whichever the team needs. At my best in small startups, side by side with engineering.",
+    "order": [
+      "agents",
+      "growth",
+      "martech",
+      "regulated",
+      "zero"
+    ],
+    "default": "agents"
+  },
+  "homeCases": [
+    {
+      "id": "valleyai",
+      "where": "Valley AI · Navable",
+      "title": "A code factory that ships 50x faster",
+      "n": "50x",
+      "color": "#2EE6C5",
+      "visual": "/assets/cases/valleyai-factory-50x.png",
+      "span": 6,
+      "msg": "Faster shipping, with a team of three.",
+      "sub": "A code factory for a whole new product.",
+      "style": "message",
+      "visualStyle": "art"
+    },
+    {
+      "id": "freshpaint",
+      "where": "Freshpaint · AI products",
+      "title": "From a feature request to a product strategy",
+      "n": "1 in 6",
+      "color": "#C6FF3D",
+      "visual": "/assets/cases/freshpaint-ai.jpg",
+      "span": 6,
+      "msg": "customers adopting within two weeks.",
+      "sub": "A feature request became a CRO product for healthcare.",
+      "style": "message"
+    },
+    {
+      "id": "onesignal",
+      "where": "OneSignal · Email",
+      "title": "Turning a new channel into a growth driver",
+      "n": "6x",
+      "color": "#FF5C39",
+      "visual": "/assets/cases/onesignal-warmup-click.jpg",
+      "span": 6,
+      "style": "message",
+      "msg": "revenue within a year.",
+      "sub": "Improved trust and deliverability.",
+      "visualStyle": "art"
+    },
+    {
+      "id": "accreditron",
+      "where": "Traject · Founder & CEO",
+      "title": "From problem to customer",
+      "n": "0-1 GovTech",
+      "color": "#3D7BFF",
+      "visual": "/assets/cases/accreditron-audit-flow.png",
+      "span": 6,
+      "style": "message",
+      "msg": "from problem to customer",
+      "sub": "Plus MBIE’s first agile contract and Immigration New Zealand’s first usability research.",
+      "visualStyle": "art"
+    }
+  ],
+  "about": {
+    "photo": "/assets/about/ashlyn-paris.jpg",
+    "photoAlt": "Ashlyn smiling in front of the Eiffel Tower",
+    "caption": "Paris, proof I leave the laptop sometimes",
+    "title": "Hi, I’m Ashlyn.",
+    "paragraphs": [
+      "I’m a product leader, former founder and software engineer based in Austin, Texas. I’ve spent 13+ years figuring out what’s worth building, how to build it well and how to bring teams along for the ride.",
+      "I’ve built businesses from scratch, scaled products and led teams through different stages of growth. I’m happiest working across strategy, design and engineering, turning ambitious ideas into things people actually use.",
+      "Right now, I’m fascinated by how AI is changing not just what we build, but how we build it.",
+      "I still build. Give me an interesting problem and I’ll probably have a prototype by tomorrow."
+    ],
+    "facts": [
+      {
+        "n": "13+",
+        "label": "years in product"
+      },
+      {
+        "n": "2",
+        "label": "YC-backed teams"
+      },
+      {
+        "n": "1",
+        "label": "company acquired"
+      }
+    ],
+    "now": "Building with AI in Austin, TX. Open to full-time product leadership roles and select fractional engagements."
+  }
+}

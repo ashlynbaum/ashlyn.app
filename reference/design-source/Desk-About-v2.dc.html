@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Desk — About, v2</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&amp;family=Martian+Mono:wght@300;400&amp;display=swap" rel="stylesheet">
+<style>
+.it { display: block; color: #FAFAFA; text-decoration: none; }
+.fr { position: relative; display: flex; align-items: center; justify-content: center; }
+.fr > * { will-change: transform; }
+.fact { display: flex; flex-direction: column; justify-content: space-between; height: 118px; padding: 16px 18px; box-sizing: border-box; border-radius: 14px; background: #F5F5F5; color: #0A0A0A; box-shadow: 0 6px 0 #BDBDBD; transition: transform .12s, box-shadow .12s; }
+.fact:hover { transform: translateY(3px); box-shadow: 0 3px 0 #BDBDBD; }
+.bod p { margin: 0 0 18px; font-size: 19px; line-height: 1.6; color: #D4D4D4; }
+.bod p:last-child { margin-bottom: 0; }
+@media (prefers-reduced-motion: reduce) { .fact { transition: none; } .fact:hover { transform: none; } }
+</style>
+</helmet>
+<div style="width: 1440px; background: #0A0A0A; color: #FAFAFA; font-family: 'Schibsted Grotesk', sans-serif; padding: 96px 120px 112px; box-sizing: border-box">
+<div style="display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 72px; align-items: start">
+<figure class="it" style="margin: 0; position: sticky; top: 24px">
+<div class="fr">
+<img class="ob" src="/_blob/37664e69e6d4f8adfc93c4505696ac29" alt="Ashlyn smiling in front of the Eiffel Tower" style="display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 22px; transform: rotate(-2deg)">
+</div>
+<figcaption style="margin-top: 18px; font-family: 'Martian Mono', monospace; font-size: 11px; color: #A3A3A3">Paris, looking up</figcaption>
+</figure>
+<div>
+<p style="margin: 0 0 16px; font-family: 'Martian Mono', monospace; font-size: 12px; color: #A3A3A3">About</p>
+<h2 style="margin: 0 0 28px; font-weight: 800; font-size: 64px; letter-spacing: -.045em; line-height: .98">Hi, I’m Ashlyn.</h2>
+<div class="bod">
+<p>I’m a product leader in Austin, and I’ve spent 13+ years building products at startups and established tech companies, including two YC-backed teams.</p>
+<p>I started out as a software engineer, then founded Traject, a product and research studio. We held MBIE’s first agile contract, ran Immigration New Zealand’s first round of usability research, and built Accreditron, which Bamboo Creative acquired.</p>
+<p>Since then I’ve built products at OneSignal, Gig Wage and Freshpaint, and launched AI factories at Freshpaint and Navable. Now I run Valley AI, helping product teams ship AI, not just pilot it.</p>
+<p style="color: #FAFAFA">I still build. Most evenings that means shipping something small with AI tools, just to see if it works.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 40px">
+<div class="fact"><span style="font-weight: 800; font-size: 40px; letter-spacing: -.04em; line-height: 1">13+</span><span style="font-family: 'Martian Mono', monospace; font-size: 11px; color: #404040">years in product</span></div>
+<div class="fact"><span style="font-weight: 800; font-size: 40px; letter-spacing: -.04em; line-height: 1">2</span><span style="font-family: 'Martian Mono', monospace; font-size: 11px; color: #404040">YC-backed teams</span></div>
+<div class="fact"><span style="font-weight: 800; font-size: 40px; letter-spacing: -.04em; line-height: 1">1</span><span style="font-family: 'Martian Mono', monospace; font-size: 11px; color: #404040">company sold</span></div>
+<div class="fact"><span style="font-weight: 800; font-size: 40px; letter-spacing: -.04em; line-height: 1">2</span><span style="font-family: 'Martian Mono', monospace; font-size: 11px; color: #404040">AI factories launched</span></div>
+</div>
+<p style="display: flex; align-items: center; gap: 10px; margin: 32px 0 0; padding-top: 20px; border-top: 1px solid #262626; font-size: 16px; color: #D4D4D4"><span style="width: 8px; height: 8px; border-radius: 50%; background: #C6FF3D; box-shadow: 0 0 10px #C6FF3D"></span><span style="font-family: 'Martian Mono', monospace; font-size: 11px; color: #C6FF3D">Now</span> Running Valley AI, a product and AI transformation practice in Austin, TX.</p>
+</div>
+</div>
+</div>
+</x-dc>
+
+</body>
+</html>

@@ -1,44 +1,34 @@
-# handbooks
+# ashlyn.app: handoff for Cursor
 
-This is the repo for [ashlyn.app](ashlyn.app) - a collection of handbooks for all things product.
+This folder holds everything from the Claude design prototype ("The Desk" direction, Signal palette) that you need to build the real site.
 
-This repo displays handbooks that are scraped in from a public notion page, because notion does not have an available API at the moment. Public APIs are on notions roadmap, and when they are released hopefully i'll be able to update this repo.
+```
+ashlyn-app/
+  README.md            ← you are here
+  HANDOFF.md           ← the build spec: layout, scroll maths, interactions, open to-dos
+  content/site.json    ← every word on the site, as data (roles, work, cases, lab, copy, palette)
+  public/assets/       ← scroll video (tilt.webm / tilt.mp4), 4K end still, poster, 3D avatar (.glb), avatar fallback and face, work screenshots
+  reference/
+    screens/           ← screenshots of the prototype to match
+    design-source/     ← the prototype's source files (exact styles and logic, for reference only)
+    avatar3d.js        ← the working three.js avatar code from the prototype
+```
 
-Content is sourced and made accessible to GraphQL through `gatsby-config.js` and the notion config table.
+## Start in Cursor
 
-#### notion config
-The notion config table, is a table of all tables in notion that become accessible by graphQL.
-[ashlyn.app notion config table](https://www.notion.so/ashlynbaum/2eb7999026f1465ea58832e1620dcdb6?v=a4e2bccfea4a4087b3fcd18f35c18d91)
+1. Create the project:
+   ```bash
+   npx create-next-app@latest ashlyn-app --ts --tailwind --app --eslint
+   cd ashlyn-app
+   npm i gsap three
+   ```
+2. Copy `public/assets`, `content`, `reference`, `README.md` and `HANDOFF.md` into the new project.
+3. Open it in Cursor and paste this into Agent mode:
 
-#### Adding a new handbook
-To add a new content. Add a new table to the config table in notion then update the gatsby-node to create new pages from the new table.
+> Read HANDOFF.md, content/site.json and the images in reference/screens. Build the ashlyn.app homepage in this Next.js app to match them: a sticky full-screen stage that scrubs public/assets/tilt video with scroll (keyboard → desk), swaps to the 4K still at the end and digitally pushes into the monitor, with the live "Where I fit best" section inside the monitor and the 3D avatar call on the laptop. After the camera move come Where I've worked, About, case studies, The lab and Contact. Build it as typed components driven by content/site.json, never hard-coded copy. Use GSAP ScrollTrigger for the scroll stage and three.js for the avatar (port reference/avatar3d.js). Honour prefers-reduced-motion as HANDOFF.md describes. Build desktop first, then the mobile layout. Treat reference/design-source as the source of truth for exact sizes, colors and timings, but don't copy its template syntax.
 
-Adding more than one handbook is currently a Todo
+4. Work section by section: stage → fit section → work list → case pages → lab and contact → mobile. Check each one against `reference/screens` before moving on.
 
-## Crucial Commands
+## Why Next.js
 
-
-### `gatsby develop`
-
-Run in the project locally.
-
-### `gatsby build`
-
-Run a production build into `./public`. The result is ready to be put on any static hosting you prefer.
-
-### `firebase deploy`
-
-Run a production build into `./public` and publish the site to Firebase pages. During the init of firebase, use the public folder, remove firebase functions.
-
-
-
-### notion integration
-
-The integration for notion uses gatsby-source-notion-database plugin
-
-`npm install gatsby-source-notion-database`
-
-Accessing images or files stored within notion tables from gatsby-source-notion-database will need to have the security headers added into the request to successfully access the files.
-
-### animations
-Animations and parallax are made use [react-spring](https://www.react-spring.io/). 
+It gives you static export for speed, a real route for each case study (`/work/freshpaint`) that search engines and LinkedIn previews can read, and one-click deploys on Vercel. Vite + React works too if you'd rather keep it lighter; nothing in the spec depends on Next.

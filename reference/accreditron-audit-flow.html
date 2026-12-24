@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:'Schibsted';src:url(node_modules/@fontsource/schibsted-grotesk/files/schibsted-grotesk-latin-800-normal.woff2) format('woff2');font-weight:800}
+@font-face{font-family:'Martian Mono';src:url(node_modules/@fontsource/martian-mono/files/martian-mono-latin-400-normal.woff2) format('woff2')}
+html,body{margin:0}
+.card{width:640px;height:440px;background:#EEF4FD;border-radius:20px;position:relative;font-family:'Schibsted',sans-serif;overflow:hidden}
+.t{position:absolute;left:32px;top:26px;font-family:'Martian Mono',monospace;font-size:12px;color:#1B3A6B;letter-spacing:.02em}
+.t::after{content:"";display:block;width:220px;height:1px;background:#B9CDEB;margin-top:10px}
+.chip{position:absolute;padding:9px 10px;border-radius:5px;font-weight:800;font-size:12px;letter-spacing:.06em;line-height:1.15;text-align:center;text-transform:uppercase}
+.in{background:#1F6FEB;color:#FFFFFF}
+.out{background:#C9DCF7;color:#1B3A6B}
+.lg{position:absolute;left:32px;bottom:22px;display:flex;gap:22px;font-family:'Martian Mono',monospace;font-size:11px;color:#1B3A6B}
+.lg span{display:inline-flex;align-items:center;gap:8px}
+.sw{width:14px;height:14px;border-radius:2px;display:inline-block}
+</style></head><body>
+<div class="card">
+<div class="t">Accreditron supports audit processes</div>
+<svg width="640" height="440" style="position:absolute;inset:0"><path d="M202 100 C 320.0 100, 320.0 132, 438 132 M438 132 C 320.0 132, 320.0 178, 202 178 M202 178 C 320.0 178, 320.0 214, 438 214 M438 214 C 320.0 214, 320.0 258, 202 258 M202 258 C 320.0 258, 320.0 300, 438 300 M438 300 C 320.0 300, 320.0 346, 202 346 " fill="none" stroke="#9FC0EE" stroke-width="3" stroke-dasharray="0.5 7" stroke-linecap="round"/><circle cx="320.0" cy="116.0" r="5.5" fill="#1F6FEB"/><circle cx="320.0" cy="155.0" r="5.5" fill="#1F6FEB"/><circle cx="320.0" cy="196.0" r="5.5" fill="#9FC0EE"/><circle cx="320.0" cy="236.0" r="5.5" fill="#9FC0EE"/><circle cx="320.0" cy="279.0" r="5.5" fill="#1F6FEB"/><circle cx="320.0" cy="323.0" r="5.5" fill="#9FC0EE"/></svg>
+<div class="chip out" style="left:32px;top:81px;width:170px;box-sizing:border-box">Notification<br>&amp; planning</div>
+<div class="chip in" style="left:438px;top:113px;width:170px;box-sizing:border-box">View &amp;<br>review data</div>
+<div class="chip in" style="left:32px;top:159px;width:170px;box-sizing:border-box">Request for<br>pre-audit info</div>
+<div class="chip out" style="left:438px;top:195px;width:170px;box-sizing:border-box">Site visit</div>
+<div class="chip out" style="left:32px;top:239px;width:170px;box-sizing:border-box">Draft report<br>&amp; feedback</div>
+<div class="chip in" style="left:438px;top:281px;width:170px;box-sizing:border-box">Publish<br>final report</div>
+<div class="chip out" style="left:32px;top:327px;width:170px;box-sizing:border-box">Corrective<br>actions</div>
+<div class="lg"><span><i class="sw" style="background:#1F6FEB"></i>In Accreditron</span><span><i class="sw" style="background:#C9DCF7"></i>Outside the app</span></div>
+</div>
+</body></html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Desk — Where I fit best, v2</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&amp;family=Martian+Mono:wght@300;400&amp;display=swap" rel="stylesheet">
+<style>
+.fk { position: relative; display: flex; flex-direction: column; justify-content: space-between; height: 112px; padding: 16px 18px; box-sizing: border-box; border: 0; border-radius: 14px; text-align: left; font: inherit; cursor: pointer; transition: transform .12s, box-shadow .12s, background .2s; }
+.fk:hover { transform: translateY(3px); }
+.fk:active { transform: translateY(6px); }
+.fk:focus-visible { outline: 2px solid #FAFAFA; outline-offset: 3px; }
+.ans > * { animation: rise .45s cubic-bezier(.2,.8,.2,1) both; }
+.ans > *:nth-child(2) { animation-delay: .05s; } .ans > *:nth-child(3) { animation-delay: .1s; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.cl:hover .ca { transform: translateX(5px); }
+.ca { display: inline-block; transition: transform .25s; }
+@media (prefers-reduced-motion: reduce) { .fk, .ca { transition: none; } .ans > * { animation: none; } }
+</style>
+</helmet>
+<div style="width: 1440px; height: 804px; background: #0A0A0A; color: #FAFAFA; font-family: 'Schibsted Grotesk', sans-serif; padding: 56px 72px; box-sizing: border-box; display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 40px">
+<div>
+<p style="margin: 0 0 12px; font-family: 'Martian Mono', monospace; font-size: 12px; color: #A3A3A3">Where I fit best</p>
+<h2 style="margin: 0; font-weight: 800; font-size: 56px; letter-spacing: -.04em; line-height: 1">What are you hiring for?</h2>
+</div>
+<p style="margin: 0; max-width: 430px; font-size: 15px; line-height: 1.5; color: #D4D4D4">Hands-on IC or people manager, whichever the team needs. At my best in small startups, side by side with engineering.</p>
+</div>
+<div role="radiogroup" aria-label="What are you hiring for?" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-top: 32px">
+<sc-for list="{{ keys }}" as="k" hint-placeholder-count="5">
+<button class="fk" role="radio" aria-checked="{{ k.on }}" onClick="{{ k.pick }}" style="background: {{ k.bg }}; color: {{ k.fg }}; box-shadow: {{ k.sh }}">
+<span style="width: 10px; height: 10px; border-radius: 50%; background: {{ k.dot }}"></span>
+<span style="font-weight: 800; font-size: 21px; letter-spacing: -.02em; line-height: 1.05">{{ k.label }}</span>
+</button>
+</sc-for>
+</div>
+<div class="ans" data-k="{{ sel }}" style="flex: 1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; margin-top: 36px; padding-top: 28px; border-top: 1px solid #262626">
+<div style="display: flex; flex-direction: column; justify-content: space-between">
+<div>
+<p style="margin: 0 0 12px; font-family: 'Martian Mono', monospace; font-size: 12px; color: {{ a.color }}">{{ a.kicker }}</p>
+<p style="margin: 0; font-weight: 800; font-size: 38px; letter-spacing: -.035em; line-height: 1.05">{{ a.head }}</p>
+</div>
+<a class="cl" href="#" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 18px; border-radius: 14px; background: #141414; border: 1px solid #262626; color: #FAFAFA; text-decoration: none">
+<span><span style="display: block; font-family: 'Martian Mono', monospace; font-size: 11px; color: #A3A3A3; margin-bottom: 4px">Case study</span><span style="font-weight: 700; font-size: 17px">{{ a.case }}</span></span>
+<span class="ca" style="font-size: 22px; color: {{ a.color }}">→</span>
+</a>
+</div>
+<div style="display: grid; grid-template-rows: repeat(3, minmax(0, 1fr))">
+<sc-for list="{{ a.pts }}" as="pt" hint-placeholder-count="3">
+<div style="display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 24px; align-items: center; border-bottom: 1px solid #262626">
+<span style="font-weight: 800; font-size: 48px; letter-spacing: -.04em; line-height: 1; color: {{ a.color }}">{{ pt.n }}</span>
+<span><span style="display: block; font-size: 16px; line-height: 1.45; color: #D4D4D4">{{ pt.what }}</span><span style="display: block; margin-top: 4px; font-family: 'Martian Mono', monospace; font-size: 11px; color: #A3A3A3">{{ pt.where }}</span></span>
+</div>
+</sc-for>
+</div>
+</div>
+<p style="margin: 18px 0 0; font-family: 'Martian Mono', monospace; font-size: 11px; color: #737373">Share this view: {{ a.url }}</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":804}}'>
+class Component extends DCLogic {
+renderVals() {
+const C = { terra: '#C6FF3D', ochre: '#FF5C39', sage: '#3D7BFF', rose: '#B07CFF', mint: '#2EE6C5' };
+const R = {
+agents: { color: C.terra, label: 'AI & agents', line: 'Made AI chat the primary interface at Freshpaint, with agents that act on insights: 40% adoption in one quarter.', hi: ['Freshpaint', 'Valley AI', 'Software engineer'], url: 'ashlyn.app/?for=ai', caseId: 'freshpaint', proof: ['40%'],
+ caption: 'I’m Ashlyn. I take AI from demo to daily habit: 40% adoption in one quarter at Freshpaint.',
+ kicker: 'If you’re putting AI in front of customers', head: 'I take AI from demo to daily habit.', need: 'You need AI that customers rely on every day, not another demo.', case: 'From a feature request to a product strategy',
+ pts: [ { n: '40%', what: 'of Freshpaint customers adopted AI chat in one quarter, with agents that act on what it finds.', where: 'Freshpaint' }, { n: '2', what: 'AI factories launched, at Freshpaint and at Navable, so teams can ship AI work again and again.', where: 'Freshpaint · Navable' }, { n: 'Daily', what: 'I build with AI tools myself: my French vocab pipeline writes, renders and posts on its own.', where: 'The lab' } ] },
+growth: { color: C.ochre, label: 'Growth', line: 'Grew OneSignal Email 4x in six months and 6x in a year; drove 26x revenue at Gig Wage through experimentation.', hi: ['OneSignal', 'Gig Wage', 'Freshpaint'], url: 'ashlyn.app/?for=growth', caseId: 'onesignal', proof: ['6x', '26x'],
+ caption: 'I’m Ashlyn. I turn new channels into revenue: 6x at OneSignal, 26x at Gig Wage.',
+ kicker: 'If growth is the goal', head: 'I treat growth as product work, and it shows up in revenue.', need: 'You need the product itself to drive growth, not just the marketing.', case: 'Turning a new channel into a growth driver',
+ pts: [ { n: '6x', what: 'Email revenue in a year at OneSignal, 4x in the first six months.', where: 'OneSignal' }, { n: '26x', what: 'revenue through experimentation, plus a launch that doubled the user base.', where: 'Gig Wage' }, { n: '12B', what: 'messages a day on the platform where I shipped onboarding and deliverability.', where: 'OneSignal' } ] },
+martech: { color: C.mint, label: 'Martech & lifecycle', line: 'Built the tools marketers run on: OneSignal Email grew 6x in a year; Freshpaint’s AI chat reached 40% adoption in a quarter.', hi: ['OneSignal', 'Freshpaint'], url: 'ashlyn.app/?for=martech', caseId: 'onesignal', proof: ['6x', '40%'],
+ caption: 'I’m Ashlyn. I build products marketers depend on, from messaging to data and attribution.',
+ kicker: 'If your customers are marketers', head: 'I build the messaging, data and attribution tools marketers come to depend on.', need: 'Your customers are marketers, and they expect tools that just work.', case: 'Turning a new channel into a growth driver',
+ pts: [ { n: '12B', what: 'messages a day on the OneSignal platform, where I shipped Email onboarding and deliverability.', where: 'OneSignal' }, { n: '6x', what: 'Email revenue within a year, 4x in the first six months.', where: 'OneSignal' }, { n: '40%', what: 'of customers adopted AI chat on Freshpaint’s marketing data platform in one quarter.', where: 'Freshpaint' } ] },
+regulated: { color: C.rose, label: 'Regulated', line: 'Healthcare, fintech and energy: shipping fast where compliance is strict.', hi: ['Freshpaint', 'Gig Wage', 'Forsyth Barr', 'Flux Federation', 'Traject'], url: 'ashlyn.app/?for=regulated', caseId: 'freshpaint', proof: ['40%', '26x', '2→15'],
+ caption: 'I’m Ashlyn. I ship fast where trust and compliance matter, across healthcare, fintech and energy.',
+ kicker: 'If you work under strict rules', head: 'I move fast where trust and compliance matter.', need: 'You need to move fast without breaking trust or compliance.', case: 'From a feature request to a product strategy',
+ pts: [ { n: 'HIPAA', what: 'AI for healthcare marketers at Freshpaint, with 40% adoption in one quarter.', where: 'Freshpaint · healthcare' }, { n: '26x', what: 'revenue in payroll fintech at Gig Wage, and Forsyth Barr’s first consumer investing app.', where: 'Gig Wage · Forsyth Barr · fintech' }, { n: 'Energy', what: 'Owned the consumer experience for energy retailers on Flux, including Powershop’s buy-in-packs model.', where: 'Flux Federation · energy' } ] },
+zero: { color: C.sage, label: '0→1', line: 'Founded Traject and took Accreditron from first interviews to acquisition; launched Forsyth Barr’s first consumer product.', hi: ['Traject', 'Forsyth Barr', 'Valley AI', 'Software engineer'], url: 'ashlyn.app/?for=0to1', caseId: 'accreditron', proof: ['Exit', '2→15'],
+ caption: 'I’m Ashlyn. I founded a company and sold it, and I still build new products from zero.',
+ kicker: 'If you’re starting something new', head: 'I’ve been the founder, so I know what a first version has to prove.', need: 'You need a blank page turned into a first version that proves something.', case: 'From first interview to acquisition',
+ pts: [ { n: 'Exit', what: 'Founded Traject, grew it to 15 people, and sold its product, Accreditron, to Bamboo Creative.', where: 'Traject' }, { n: '2→15', what: 'Launched Forsyth Barr’s first consumer product and built the team in nine months.', where: 'Forsyth Barr' }, { n: '2', what: 'side products live today, built and shipped myself: Nowthen and When Can I Quit My Job.', where: 'The lab' } ] }
+};
+const sel = (this.state && this.state.sel) || 'agents';
+const order = ['agents', 'growth', 'martech', 'regulated', 'zero'];
+const keys = order.map((id) => { const on = id === sel, r = R[id]; return { label: r.label, on: on ? 'true' : 'false', pick: () => this.setState({ sel: id }), bg: on ? r.color : '#F5F5F5', fg: '#0A0A0A', dot: on ? '#0A0A0A' : r.color, sh: on ? '0 2px 0 rgba(0,0,0,.35), 0 0 28px ' + r.color + '55' : '0 6px 0 #BDBDBD' }; });
+return { keys: keys, sel: sel, a: R[sel] };
+}
+}
+</script>
+</body>
+</html>
