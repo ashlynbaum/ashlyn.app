@@ -1,0 +1,44 @@
+[
+  {
+    "path": "/",
+    "title": "Ashlyn Baum · Product leader, founder, engineer",
+    "description": "I build products people love, and the teams that ship them. Product leader in Austin, TX, helping teams rethink how they build with AI.",
+    "image": "/og/og-default.png",
+    "imageAlt": "Ashlyn Baum: I build products people love, and the teams that ship them."
+  },
+  {
+    "path": "/work/valleyai/",
+    "title": "A code factory that ships 50x faster · Ashlyn Baum",
+    "description": "How three people and a code factory now ship what used to take a full product team.",
+    "image": "/og/og-valleyai.png",
+    "imageAlt": "Valley AI case study: a code factory that ships 50x faster."
+  },
+  {
+    "path": "/work/freshpaint/",
+    "title": "From a feature request to a product strategy · Ashlyn Baum",
+    "description": "How a single feature request became Freshpaint’s AI product strategy, with 1 in 6 customers using it within two weeks.",
+    "image": "/og/og-freshpaint.png",
+    "imageAlt": "Freshpaint case study: 1 in 6 customers using it within two weeks."
+  },
+  {
+    "path": "/work/onesignal/",
+    "title": "Turning a new channel into a growth driver · Ashlyn Baum",
+    "description": "How email became a growth driver at OneSignal: 6x email revenue within a year.",
+    "image": "/og/og-onesignal.png",
+    "imageAlt": "OneSignal case study: 6x email revenue within a year."
+  },
+  {
+    "path": "/work/accreditron/",
+    "title": "From problem to customer · Ashlyn Baum",
+    "description": "Founding Traject and building Accreditron, a GovTech product taken from first interview to acquisition by Bamboo Creative.",
+    "image": "/og/og-accreditron.png",
+    "imageAlt": "Traject case study: from problem to customer, 0 to 1 in GovTech."
+  },
+  {
+    "path": "/work/frenchvocab/",
+    "title": "A French lesson that makes itself · Ashlyn Baum",
+    "description": "An AI pipeline that writes, checks and posts a French vocab lesson to TikTok every day, for about 6¢ a video.",
+    "image": "/og/og-frenchvocab.png",
+    "imageAlt": "How it’s made: a French lesson that makes itself, posted daily."
+  }
+]
