@@ -60,7 +60,7 @@
         "I still build. Most evenings that means shipping something small with AI tools, just to see if it works."
       ]
     },
-    "casesHeading": "Case studies",
+    "casesHeading": "Selected work",
     "labHeading": "The lab",
     "testimonials": {
       "heading": "What people say",
@@ -85,11 +85,52 @@
     "shareLinks": "?for=ai | growth | martech | regulated | 0to1 (health → regulated) preselects a fit role"
   },
   "fitRoles": {
+    "lead": {
+      "color": "#E7C56A",
+      "label": "Product leadership",
+      "rolesAction": "View leadership roles",
+      "line": "Led multi-team product portfolios and built product organizations.",
+      "hi": [
+        "OneSignal",
+        "Freshpaint",
+        "Flux Federation",
+        "Forsyth Barr",
+        "Traject / Accreditron"
+      ],
+      "url": "ashlyn.app/?for=leadership",
+      "caseId": "onesignal",
+      "proof": [
+        "4",
+        "2→15"
+      ],
+      "caption": "I’m Ashlyn. I lead product across teams, from a four-team portfolio to a product org I grew myself.",
+      "kicker": "If you need someone to lead the product work",
+      "head": "I set the direction and stay close enough to ship it.",
+      "need": "You need product leadership that can run more than one team.",
+      "case": "Turning a new channel into a growth driver",
+      "pts": [
+        {
+          "n": "4",
+          "what": "engineering teams on OneSignal Email, and a four-team enterprise portfolio at Flux Federation.",
+          "where": "OneSignal · Flux Federation"
+        },
+        {
+          "n": "2",
+          "what": "engineering teams at Freshpaint, shipping AI products across strategy, design and engineering.",
+          "where": "Freshpaint"
+        },
+        {
+          "n": "2→15",
+          "what": "product team built in nine months while launching Forsyth Barr’s first consumer product.",
+          "where": "Forsyth Barr"
+        }
+      ]
+    },
     "agents": {
       "color": "#C6FF3D",
       "label": "AI & agents",
       "rolesAction": "View AI roles",
-      "line": "Built Freshpaint’s AI marketing analysis and recommendations product, with agents that act on its advice: 40% adoption in one quarter.",
+      "line": "Built Freshpaint’s AI marketing analysis and recommendations product, with agents that act on its advice: 1 in 6 customers within two weeks.",
       "hi": [
         "Freshpaint",
         "Valley AI",
@@ -98,9 +139,9 @@
       "url": "ashlyn.app/?for=ai",
       "caseId": "freshpaint",
       "proof": [
-        "40%"
+        "1 in 6"
       ],
-      "caption": "I’m Ashlyn. I take AI from demo to daily habit: 40% adoption in one quarter at Freshpaint.",
+      "caption": "I’m Ashlyn. I take AI from demo to daily habit: 1 in 6 Freshpaint customers within two weeks.",
       "kicker": "If you’re putting AI in front of customers",
       "head": "I take AI from demo to daily habit.",
       "need": "You need AI that customers rely on every day, not another demo.",
@@ -166,7 +207,7 @@
       "color": "#2EE6C5",
       "label": "Martech",
       "rolesAction": "View Martech roles",
-      "line": "Built the tools marketers run on: OneSignal Email grew 6x in a year; Freshpaint’s AI recommendations product reached 40% adoption in a quarter.",
+      "line": "Built the tools marketers run on: OneSignal Email grew 6x in a year; 1 in 6 Freshpaint customers used the AI recommendations product within two weeks.",
       "hi": [
         "OneSignal",
         "Freshpaint"
@@ -175,7 +216,7 @@
       "caseId": "onesignal",
       "proof": [
         "6x",
-        "40%"
+        "1 in 6"
       ],
       "caption": "I’m Ashlyn. I build products marketers depend on, from messaging to data and attribution.",
       "kicker": "If your customers are marketers",
@@ -215,7 +256,7 @@
       "url": "ashlyn.app/?for=regulated",
       "caseId": "freshpaint",
       "proof": [
-        "40%",
+        "1 in 6",
         "26x",
         "2→15"
       ],
@@ -296,7 +337,7 @@
       "c": "#FF5C39",
       "name": "Freshpaint",
       "role": "Principal PM, AI · 2024–26",
-      "desc": "Led AI product strategy and development across two engineering teams. Shipped six AI products in eight weeks, with one reaching 17% customer adoption within two weeks."
+      "desc": "Led AI product strategy and development across two engineering teams. Shipped six AI products in eight weeks, with one reaching 1 in 6 customers within two weeks."
     },
     {
       "c": "#3D7BFF",
@@ -390,7 +431,7 @@
       "color": "#C6FF3D",
       "context": "Hundreds of hours with healthcare marketers surfaced the same privacy, measurement and performance problems.",
       "did": "Led an AI product that analyzes marketing data, recommends what to do next, and runs agents to act on it.",
-      "result": "40% customer adoption in one quarter, and millions in retained accounts."
+      "result": "1 in 6 customers (45 of 270) using it within two weeks of launch."
     },
     {
       "id": "onesignal",
@@ -546,7 +587,7 @@
       "results": [
         {
           "n": "50x",
-          "what": "faster shipping. The factory ships code 24 hours a day without a person, unless it is blocked."
+          "what": "faster shipping. A full product team used to ship one change in the time three people and the factory now ship fifty. The factory ships code 24 hours a day without a person, unless it is blocked."
         },
         {
           "n": "1,500+",
@@ -631,6 +672,10 @@
       ],
       "results": [
         {
+          "n": "1 in 6",
+          "what": "customers (45 of 270) using it within two weeks of launch."
+        },
+        {
           "n": "On stage",
           "what": "a live demo for 40–60 strategic customers, with 3 customers on stage testing it live for the first time."
         },
@@ -669,22 +714,39 @@
       "heroSlot": "OneSignal Email: product screenshot",
       "heroImg": "/assets/work/onesignal.jpg",
       "heroAlt": "OneSignal Email composer, with subject, preheader, and drag-and-drop content blocks",
-      "problem": "Email was an emerging product on a platform sending 14B messages a day, mostly push. It needed to earn its place.",
+      "problem": "Email was an emerging product on a platform sending 14B messages a day, mostly push. It needed to earn its place. The work sat across four engineering teams, about 20 engineers, and the channel had to become a real revenue line without losing trust in the inbox.",
       "did": [
         {
           "n": "01",
           "h": "Set priorities across four teams",
-          "p": "Turned a broad channel into a focused roadmap the teams could ship against."
+          "p": "Turned a broad channel into a focused roadmap the four teams could ship against, covering onboarding, deliverability and the platform work underneath."
         },
         {
           "n": "02",
           "h": "Fixed the first mile",
-          "p": "Launched onboarding so new customers could start sending email quickly."
+          "p": "Launched onboarding so new customers could start sending email quickly, including DNS setup."
         },
         {
           "n": "03",
           "h": "Earned trust in the inbox",
-          "p": "Shipped deliverability and platform capabilities that made email dependable at scale."
+          "p": "Shipped deliverability controls at scale: abuse controls and rotating IP pools for billions of messages a day."
+        }
+      ],
+      "calls": [
+        {
+          "k": "Scope",
+          "h": "One roadmap for four teams",
+          "p": "Email only worked if onboarding, deliverability and the sending platform moved together. I set priorities across the four teams instead of letting each team optimize its own slice."
+        },
+        {
+          "k": "Teams",
+          "h": "Channel teams, not a siloed platform team",
+          "p": "The org moved from a siloed platform team to end-to-end channel teams. I drove that restructure and then managed the teams."
+        },
+        {
+          "k": "Trust",
+          "h": "Growth that kept the inbox",
+          "p": "Revenue only counted if customers could still reach the inbox. Deliverability shipped as product work, not as a cleanup after growth."
         }
       ],
       "results": [
@@ -1272,11 +1334,10 @@
   "heroCallouts": {
     "Now": {
       "text": "Now: helping product teams rethink how they build with AI",
-      "cta": "See the work",
       "go": null
     },
     "Proof": {
-      "text": "40% of customers adopted my AI product in its first quarter",
+      "text": "1 in 6 customers used my AI product within two weeks of launch",
       "cta": "How"
     },
     "Case": {
@@ -1381,8 +1442,8 @@
     "summary": "Product leader with 13+ years across YC-backed startups, established technology companies and a company I founded and sold. I take AI from demo to daily habit, turn new channels into revenue, and stay hands-on enough to prototype the first version myself.",
     "highlights": [
       {
-        "n": "40%",
-        "what": "of customers adopted the AI product in its first quarter",
+        "n": "1 in 6",
+        "what": "customers used the AI product within two weeks of launch",
         "where": "Freshpaint",
         "c": "#C6FF3D"
       },
@@ -1413,7 +1474,7 @@
       "Freshpaint": [
         "Spotted churn to competitors and pitched an AI product suite to the CEO and CTO; led it from idea to launch.",
         "Rebuilt how the team ships around AI tooling, launching 6 full products in 8 weeks.",
-        "Built an AI marketing analysis and recommendations product, with agents that act on its advice: 40% customer adoption in one quarter.",
+        "Built an AI marketing analysis and recommendations product, with agents that act on its advice: 1 in 6 customers within two weeks.",
         "Ran a 20-customer early access program; early users saved ~500 hours of manual persona analysis.",
         "Kept it HIPAA-compliant for healthcare marketers, bringing legal in on data and pixel compliance early."
       ],
@@ -1495,7 +1556,7 @@
     "caseStudyHint": "  · case study →",
     "readCase": "Read the case study →",
     "casesLabel": "Four projects, start to finish",
-    "labLabel": "Side projects, mostly for fun",
+    "labLabel": "Built, written, and shared",
     "context": "Context",
     "did": "What I did",
     "result": "Result",
@@ -1505,6 +1566,7 @@
     "laptopTimer": "00:42",
     "you": "You",
     "bookCall": "Book 20 min",
+    "bookCallLabel": "Book a call ↗",
     "bookCallHref": "https://calendar.app.google/DH2QwGQzj7zSkGLw6",
     "emailLabel": "Email ↵",
     "linkedinLabel": "LinkedIn ↗",
@@ -1541,16 +1603,17 @@
     "evalFail": "On a fail"
   },
   "fitQuestion": {
-    "title": "What are you hiring for?",
-    "line": "Hands-on IC or people manager, whichever the team needs. At my best in small startups, side by side with engineering.",
+    "title": "What do you need help with?",
+    "line": "Hands-on IC or people manager, whichever the team needs. I work side by side with engineering.",
     "order": [
+      "lead",
       "agents",
       "growth",
       "martech",
       "regulated",
       "zero"
     ],
-    "default": "agents"
+      "default": "lead"
   },
   "homeCases": [
     {
@@ -1611,10 +1674,9 @@
     "caption": "Paris, proof I leave the laptop sometimes",
     "title": "Hi, I’m Ashlyn.",
     "paragraphs": [
-      "I’m a product leader, former founder and software engineer based in Austin, Texas. I’ve spent 13+ years figuring out what’s worth building, how to build it well and how to bring teams along for the ride.",
-      "I’ve built businesses from scratch, scaled products and led teams through different stages of growth. I’m happiest working across strategy, design and engineering, turning ambitious ideas into things people actually use.",
-      "Right now, I’m fascinated by how AI is changing not just what we build, but how we build it.",
-      "I still build. Give me an interesting problem and I’ll probably have a prototype by tomorrow."
+      "I’m a product leader, former founder and software engineer in Austin. I’ve spent 13+ years figuring out what’s worth building and helping teams ship it.",
+      "I’ve founded companies, scaled products and led teams through growth. I work across strategy, design and engineering.",
+      "Right now I’m focused on how AI changes what we build and how we build it. Give me an interesting problem and I’ll probably have a prototype by tomorrow."
     ],
     "facts": [
       {

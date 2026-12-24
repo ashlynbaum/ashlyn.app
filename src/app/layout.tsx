@@ -34,6 +34,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://ashlyn.app"),
   title: site.ui.metaTitle,
   description: site.ui.metaDescription,
+  alternates: { canonical: "/" },
   openGraph: {
     title: site.ui.metaTitle,
     description: site.ui.metaDescription,
