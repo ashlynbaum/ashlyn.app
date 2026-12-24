@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { BackLink } from "@/components/BackLink";
 import { GuideReader } from "@/components/GuideReader";
+import { shareFor } from "@/lib/share";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = shareFor("/lab/design-research/", {
   title: "Design Research, a six-minute guide · ashlyn.app",
   description: "Traject’s conference guide to interviews, workshops and usability testing.",
-};
+});
 
 export default function DesignResearchPage() {
   return (

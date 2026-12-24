@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { HandbookShell } from "@/components/HandbookArticle";
+import { shareFor } from "@/lib/share";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = shareFor("/handbook/", {
   title: "Product Development Handbook · ashlyn.app",
   description: "The pre-AI Product Development Handbook. A new edition, for teams working after AI, is coming soon.",
-};
+});
 
 export default function HandbookHomePage() {
   return (

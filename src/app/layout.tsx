@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Martian_Mono, Newsreader, Schibsted_Grotesk } from "next/font/google";
 import { HomeReturn } from "@/components/HomeReturn";
-import { homeShare } from "@/lib/share";
+import { shareFor } from "@/lib/share";
 import "./globals.css";
 
 const schibsted = Schibsted_Grotesk({
@@ -32,7 +32,15 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ashlyn.app"),
-  ...homeShare,
+  ...shareFor("/"),
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+    ],
+    apple: "/apple-touch-icon.png",
+  },
+  manifest: "/site.webmanifest",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
