@@ -100,6 +100,7 @@ export function HomeClient() {
   const [menu, setMenu] = useState(false);
   const menuOpen = menu && mobile;
   const [contactInView, setContactInView] = useState(false);
+  const [workReached, setWorkReached] = useState(false);
   const [stageFlags, setStageFlags] = useState<StageFlags>({
     heroActive: true,
     workActive: false,
@@ -386,6 +387,21 @@ export function HomeClient() {
   }, []);
 
   useEffect(() => {
+    const work = document.getElementById("work");
+    if (!work) return;
+    const update = () => {
+      setWorkReached(work.getBoundingClientRect().top < window.innerHeight - 72);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+
+  useEffect(() => {
     return () => {
       if (fadeTimer.current) window.clearTimeout(fadeTimer.current);
     };
@@ -549,14 +565,14 @@ export function HomeClient() {
     emailTimer.current = window.setTimeout(() => setEmailCopied(false), 1800);
   };
 
-  // The booking bubble stays fixed once it appears. Hide it over the contact
-  // section (which has its own email CTA) and while the mobile menu is open.
-  const pipVisible = stageFlags.pipActive && !contactInView && !menuOpen;
+  // Keep the booking bubble off the role selector. Show it once Selected work
+  // is on screen, and hide it over Contact and while the mobile menu is open.
+  const pipVisible = stageFlags.pipActive && workReached && !contactInView && !menuOpen;
 
   const selected = highlightRole ? site.fitRoles[highlightRole] : null;
   const viewRoles = () => {
     setHighlightRole(fitRole);
-    scrollToSection("work");
+    scrollToSection("career");
   };
   const callout = site.heroCallouts.Now;
   const headline = site.copy.hero.headline.original;
@@ -721,12 +737,9 @@ export function HomeClient() {
                 <span>{accent}</span>
                 {after}
               </h1>
-              <div className="pill" style={{ pointerEvents: stageFlags.heroActive ? "auto" : "none" }}>
+              <div className="pill">
                 <span className="pill-dot" aria-hidden="true" />
                 <span>{callout.text}</span>
-                <a href="#work" className="pill-cta" onClick={(e) => onNavAnchor(e, "work")}>
-                  {callout.cta}
-                </a>
               </div>
             </div>
 
@@ -822,6 +835,7 @@ export function HomeClient() {
         href={site.ui.bookCallHref}
         target="_blank"
         rel="noopener noreferrer"
+        aria-label={site.ui.bookCall}
         inert={!pipVisible}
         style={{
           opacity: 0,
@@ -832,20 +846,19 @@ export function HomeClient() {
         <span className="pip-face">
           <img src="/assets/avatar-face.png" alt="" width={400} height={400} loading="lazy" decoding="async" aria-hidden="true" />
         </span>
-        {mobile ? (
-          <span className="pip-label-mobile">
-            {site.ui.pipMobile} <span className="pip-arrow">→</span>
-          </span>
-        ) : (
-          <span className="pip-label-desktop">
-            <span className="pip-title">{site.copy.laptopCall.pip.title}</span>
-            <span className="pip-link">{site.copy.laptopCall.pip.link}</span>
-          </span>
-        )}
+        <span className="sr-only">{site.ui.bookCall}</span>
       </a>
 
       <main id="main-content">
-        <section className="section" id="work" aria-labelledby="work-heading">
+        <section className="cases-block" id="work" aria-labelledby="cases-heading">
+          <div className="block-head">
+            <h2 id="cases-heading">{site.copy.casesHeading}</h2>
+            <span className="section-label desktop-only">{site.ui.casesLabel}</span>
+          </div>
+          <HomeCases />
+        </section>
+
+        <section className="section" id="career" aria-labelledby="work-heading">
           <div className="work-head">
             <h2 id="work-heading" className="section-label section-label-heading">
               {site.copy.workHeading}
@@ -963,14 +976,6 @@ export function HomeClient() {
           <AboutStory />
         </section>
 
-        <section className="cases-block" aria-labelledby="cases-heading">
-          <div className="block-head">
-            <h2 id="cases-heading">{site.copy.casesHeading}</h2>
-            <span className="section-label desktop-only">{site.ui.casesLabel}</span>
-          </div>
-          <HomeCases />
-        </section>
-
         <section className="lab-block" id="lab" aria-labelledby="lab-heading">
           <div className="block-head lab-head">
             <h2 id="lab-heading">{site.copy.labHeading}</h2>
@@ -1006,6 +1011,16 @@ export function HomeClient() {
             >
               <KeyLabel label={site.ui.linkedinLabel} />
               <span className="mobile-only">{site.ui.linkedinShort}</span>
+            </a>
+            <a
+              className="keycap"
+              href={site.ui.bookCallHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ "--glow": "#C6FF3D80" } as React.CSSProperties}
+            >
+              <KeyLabel label={site.ui.bookCallLabel} />
+              <span className="mobile-only">{site.ui.bookCall}</span>
             </a>
             <a
               className="keycap"

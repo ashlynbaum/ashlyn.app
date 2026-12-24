@@ -1,6 +1,6 @@
 import siteJson from "../../content/site.json";
 
-export type FitRoleId = "agents" | "growth" | "martech" | "regulated" | "zero";
+export type FitRoleId = "lead" | "agents" | "growth" | "martech" | "regulated" | "zero";
 
 export type ProofPoint = {
   n: string;
@@ -125,6 +125,7 @@ export const caseTabIds = caseIds.filter((id) => {
 });
 
 export const forParam: Record<string, FitRoleId> = {
+  leadership: "lead",
   ai: "agents",
   growth: "growth",
   martech: "martech",
