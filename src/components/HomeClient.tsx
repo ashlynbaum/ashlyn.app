@@ -721,12 +721,9 @@ export function HomeClient() {
                 <span>{accent}</span>
                 {after}
               </h1>
-              <div className="pill" style={{ pointerEvents: stageFlags.heroActive ? "auto" : "none" }}>
+              <div className="pill">
                 <span className="pill-dot" aria-hidden="true" />
                 <span>{callout.text}</span>
-                <a href="#work" className="pill-cta" onClick={(e) => onNavAnchor(e, "work")}>
-                  {callout.cta}
-                </a>
               </div>
             </div>
 
