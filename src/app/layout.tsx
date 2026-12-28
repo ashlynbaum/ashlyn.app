@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Martian_Mono, Newsreader, Schibsted_Grotesk } from "next/font/google";
 import { HomeReturn } from "@/components/HomeReturn";
 import { shareFor } from "@/lib/share";
+import { site } from "@/lib/site";
 import "./globals.css";
 
 const schibsted = Schibsted_Grotesk({
@@ -46,11 +47,33 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${schibsted.variable} ${martian.variable} ${newsreader.variable}`}>
-      <head>
-        <link rel="preload" as="image" href="/assets/desk-top.jpg" />
-        <link rel="preload" as="image" href="/assets/desk-front.jpg" />
-      </head>
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Person",
+              name: site.ui.brand,
+              url: "https://ashlyn.app",
+              jobTitle: "Product leader",
+              description: site.ui.metaDescription,
+              email: `mailto:${site.ui.emailDisplay}`,
+              address: {
+                "@type": "PostalAddress",
+                addressLocality: "Austin",
+                addressRegion: "TX",
+                addressCountry: "US",
+              },
+              worksFor: {
+                "@type": "Organization",
+                name: "Valley AI",
+                url: "https://valleyai.pro",
+              },
+              sameAs: [site.copy.contact.links.linkedin, site.copy.contact.links.github],
+            }),
+          }}
+        />
         <HomeReturn />
         {children}
       </body>

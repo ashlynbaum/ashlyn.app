@@ -32,9 +32,17 @@ function visualAlt(item: HomeCase) {
 
 function CaseVisual({ item }: { item: HomeCase }) {
   const src = typeof item.visual === "string" ? item.visual : item.visual[0];
+  const alt = visualAlt(item);
+  const imageProps = {
+    src,
+    width: item.visualWidth,
+    height: item.visualHeight,
+    loading: "lazy",
+    decoding: "async",
+  } as const;
   const art = "visualStyle" in item && item.visualStyle === "art";
   if (art) {
-    return <img className={`home-case-art home-case-art-${item.id}`} src={src} alt={visualAlt(item)} />;
+    return <img className={`home-case-art home-case-art-${item.id}`} alt={alt} {...imageProps} />;
   }
   return (
     <span className={`home-case-shot home-case-shot-${item.id}`}>
@@ -43,7 +51,7 @@ function CaseVisual({ item }: { item: HomeCase }) {
         <span />
         <span />
       </span>
-      <img src={src} alt={visualAlt(item)} />
+      <img alt={alt} {...imageProps} />
     </span>
   );
 }

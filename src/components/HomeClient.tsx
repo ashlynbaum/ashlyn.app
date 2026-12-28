@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
+import { preload } from "react-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Avatar } from "@/components/Avatar";
@@ -28,6 +29,8 @@ import { forParam, site, splitRole, type FitRoleId } from "@/lib/site";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const deskTop = "/assets/desk-top.jpg";
+const deskFront = "/assets/desk-front.jpg";
 
 function subscribeSearch(onStoreChange: () => void) {
   window.addEventListener("popstate", onStoreChange);
@@ -85,6 +88,9 @@ function KeyLabel({ label }: { label: string }) {
 }
 
 export function HomeClient() {
+  preload(deskTop, { as: "image" });
+  preload(deskFront, { as: "image" });
+
   const mobile = useMedia("(max-width: 767px)");
   const reduce = useMedia("(prefers-reduced-motion: reduce)");
   const [view, setView] = useState({ w: 1440, h: 900 });
@@ -394,6 +400,7 @@ export function HomeClient() {
   useEffect(() => {
     let frame = 0;
     const save = () => {
+      if (window.location.pathname !== "/") return;
       if (sessionStorage.getItem("ashlyn-return-home") === "1" && window.scrollY < 2) return;
       sessionStorage.setItem("ashlyn-home-scroll", String(Math.round(window.scrollY)));
     };
@@ -556,7 +563,7 @@ export function HomeClient() {
   const selected = highlightRole ? site.fitRoles[highlightRole] : null;
   const viewRoles = () => {
     setHighlightRole(fitRole);
-    scrollToSection("work");
+    scrollToSection("career");
   };
   const callout = site.heroCallouts.Now;
   const headline = site.copy.hero.headline.original;
@@ -564,7 +571,7 @@ export function HomeClient() {
   const [before, after] = headline.split(accent);
 
   const stageHeight = `calc(100vh + ${scrollSpan}px)`;
-  const navItems = site.copy.nav.slice(0, 4);
+  const navItems = site.copy.nav;
 
   return (
     <div className="page">
@@ -577,7 +584,7 @@ export function HomeClient() {
           <div ref={camRef} className="cam-wrap">
             <img
               className="desk-video"
-              src="/assets/desk-top.jpg"
+              src={deskTop}
               alt=""
               width={1920}
               height={1080}
@@ -591,7 +598,7 @@ export function HomeClient() {
                 muted
                 playsInline
                 preload="auto"
-                poster="/assets/desk-top.jpg"
+                poster={deskTop}
                 disablePictureInPicture
                 aria-label={site.ui.deskFrontAlt}
                 onLoadedMetadata={() => applyMotion(progressRef.current)}
@@ -603,7 +610,7 @@ export function HomeClient() {
             <img
               ref={stillRef}
               className="desk-video desk-still"
-              src="/assets/desk-front.jpg"
+              src={deskFront}
               alt={site.ui.deskFrontAlt}
               width={3840}
               height={2160}
@@ -724,6 +731,11 @@ export function HomeClient() {
               <div className="pill">
                 <span className="pill-dot" aria-hidden="true" />
                 <span>{callout.text}</span>
+                {"cta" in callout && typeof callout.cta === "string" ? (
+                  <a href="#work" className="pill-cta" onClick={(e) => onNavAnchor(e, "work")}>
+                    {callout.cta}
+                  </a>
+                ) : null}
               </div>
             </div>
 
@@ -764,14 +776,11 @@ export function HomeClient() {
                 </button>
               ) : (
                 <nav aria-label="Primary">
-                  {navItems.map((label) => {
-                    const id = label.toLowerCase();
-                    return (
-                      <a key={label} className="nav-btn" href={`#${id}`} onClick={(e) => onNavAnchor(e, id)}>
-                        {label}
-                      </a>
-                    );
-                  })}
+                  {navItems.map((item) => (
+                    <a key={item.id} className="nav-btn" href={`#${item.id}`} onClick={(e) => onNavAnchor(e, item.id)}>
+                      {item.label}
+                    </a>
+                  ))}
                 </nav>
               )}
             </header>
@@ -800,14 +809,11 @@ export function HomeClient() {
                 >
                   {site.ui.closeMenu}
                 </button>
-                {navItems.map((label) => {
-                  const id = label.toLowerCase();
-                  return (
-                    <a key={label} className="menu-link" href={`#${id}`} onClick={(e) => onNavAnchor(e, id)}>
-                      {label}
-                    </a>
-                  );
-                })}
+                {navItems.map((item) => (
+                  <a key={item.id} className="menu-link" href={`#${item.id}`} onClick={(e) => onNavAnchor(e, item.id)}>
+                    {item.label}
+                  </a>
+                ))}
               </nav>
             )}
         </div>
@@ -819,6 +825,7 @@ export function HomeClient() {
         href={site.ui.bookCallHref}
         target="_blank"
         rel="noopener noreferrer"
+        aria-label={site.ui.pipMobile}
         inert={!pipVisible}
         style={{
           opacity: 0,
@@ -842,11 +849,17 @@ export function HomeClient() {
       </a>
 
       <main id="main-content">
-        <section className="section" id="work" aria-labelledby="work-heading">
+        <section className="cases-block" id="work" aria-labelledby="cases-heading">
+          <div className="block-head">
+            <h2 id="cases-heading">{site.copy.casesHeading}</h2>
+            <span className="section-label desktop-only">{site.ui.casesLabel}</span>
+          </div>
+          <HomeCases />
+        </section>
+
+        <section className="section" id="career" aria-labelledby="work-heading">
           <div className="work-head">
-            <h2 id="work-heading" className="section-label section-label-heading">
-              {site.copy.workHeading}
-            </h2>
+            <h2 id="work-heading">{site.copy.workHeading}</h2>
             {selected && (
               <span className="work-note" style={{ color: selected.color }}>
                 <span className="work-note-desktop">
@@ -960,14 +973,6 @@ export function HomeClient() {
           <AboutStory />
         </section>
 
-        <section className="cases-block" aria-labelledby="cases-heading">
-          <div className="block-head">
-            <h2 id="cases-heading">{site.copy.casesHeading}</h2>
-            <span className="section-label desktop-only">{site.ui.casesLabel}</span>
-          </div>
-          <HomeCases />
-        </section>
-
         <section className="lab-block" id="lab" aria-labelledby="lab-heading">
           <div className="block-head lab-head">
             <h2 id="lab-heading">{site.copy.labHeading}</h2>
@@ -986,6 +991,16 @@ export function HomeClient() {
             {site.copy.contact.statusFollow}
           </p>
           <div className="contact-keys">
+            <a
+              className="keycap"
+              href={site.ui.bookCallHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ "--glow": "#2EE6C580" } as React.CSSProperties}
+            >
+              <KeyLabel label={site.ui.bookCallLabel} />
+              <span className="mobile-only">{site.ui.bookCall}</span>
+            </a>
             <a
               className="keycap"
               href={site.copy.contact.links.email}

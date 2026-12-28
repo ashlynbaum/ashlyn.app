@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 
+export const guidePageSize = { width: 759, height: 1075 };
+
 const pages = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => `/assets/lab/design-research-guide/page-${n}.jpg`);
 const alts = [
   "Cover",
@@ -88,7 +90,7 @@ export function GuideModal({ open, onClose }: { open: boolean; onClose: () => vo
           <button className="guide-modal-nav" type="button" aria-label="Previous page" disabled={page === 0} onClick={() => setPage((current) => Math.max(0, current - 1))}>
             ←
           </button>
-          <img className="guide-modal-page" src={pages[page]} alt={`${alts[page]}`} />
+          <img className="guide-modal-page" src={pages[page]} alt={alts[page]} {...guidePageSize} decoding="async" />
           <button
             className="guide-modal-nav"
             type="button"
@@ -109,7 +111,7 @@ export function GuideModal({ open, onClose }: { open: boolean; onClose: () => vo
               aria-current={index === page ? "true" : undefined}
               onClick={() => setPage(index)}
             >
-              <img src={src} alt="" />
+              <img src={src} alt="" {...guidePageSize} loading="lazy" decoding="async" />
             </button>
           ))}
         </div>
