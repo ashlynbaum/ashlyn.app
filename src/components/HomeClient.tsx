@@ -859,9 +859,7 @@ export function HomeClient() {
 
         <section className="section" id="career" aria-labelledby="work-heading">
           <div className="work-head">
-            <h2 id="work-heading" className="section-label section-label-heading">
-              {site.copy.workHeading}
-            </h2>
+            <h2 id="work-heading">{site.copy.workHeading}</h2>
             {selected && (
               <span className="work-note" style={{ color: selected.color }}>
                 <span className="work-note-desktop">
