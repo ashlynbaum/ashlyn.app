@@ -55,9 +55,10 @@ export function Avatar({ reduce, shouldLoad, paused }: AvatarProps) {
     let renderer: import("three").WebGLRenderer | null = null;
 
     const start = async () => {
-      const [THREE, { GLTFLoader }] = await Promise.all([
+      const [THREE, { GLTFLoader }, { MeshoptDecoder }] = await Promise.all([
         import("three"),
         import("three/examples/jsm/loaders/GLTFLoader.js"),
+        import("three/examples/jsm/libs/meshopt_decoder.module.js"),
       ]);
       if (disposed || !canvasRef.current) return;
 
@@ -148,7 +149,7 @@ export function Avatar({ reduce, shouldLoad, paused }: AvatarProps) {
       );
       observer.observe(canvas);
 
-      new GLTFLoader().load(
+      new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(
         "/assets/avatar.glb",
         (gltf) => {
           if (disposed) return;

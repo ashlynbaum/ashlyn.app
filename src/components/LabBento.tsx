@@ -2,7 +2,7 @@
 
 import { animated, to, useSpring } from "@react-spring/web";
 import { useCallback, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent, type RefObject } from "react";
-import { GuideModal } from "@/components/GuideModal";
+import { GuideModal, guidePageSize } from "@/components/GuideModal";
 import { site } from "@/lib/site";
 
 type LabItem = (typeof site.lab)[number];
@@ -103,6 +103,10 @@ function Visual({ item }: { item: LabItem }) {
             className={index === 1 ? "lab-phone-shot lab-phone-shot-mid" : "lab-phone-shot lab-phone-shot-side"}
             src={src}
             alt={index === 0 ? "Nowthen claim screen" : index === 1 ? "Nowthen Today screen" : "Nowthen mosaic screen"}
+            width={620}
+            height={1260}
+            loading="lazy"
+            decoding="async"
             style={{ transform: index === 0 ? "translateY(6px) rotate(-5deg)" : index === 2 ? "translateY(6px) rotate(5deg)" : undefined }}
           />
         ))}
@@ -118,6 +122,10 @@ function Visual({ item }: { item: LabItem }) {
             className={`c${index + 1}`}
             src={src}
             alt={index === item.images!.length - 1 ? "Minimum Viable Ceremonies cards: Retrospective, Hackathon and The Void" : ""}
+            width={205}
+            height={src === "/assets/lab/mvc-void.png" ? 280 : 281}
+            loading="lazy"
+            decoding="async"
           />
         ))}
       </span>
@@ -132,7 +140,14 @@ function Visual({ item }: { item: LabItem }) {
           <span />
           <span className="lab-browser-url">whencaniquitmyjob.com</span>
         </span>
-        <img src={item.image} alt="When Can I Quit My Job: comparing the Cruise scenario, with years to coast, years to quit and retirement net worth" />
+        <img
+          src={item.image}
+          alt="When Can I Quit My Job: comparing the Cruise scenario, with years to coast, years to quit and retirement net worth"
+          width={1200}
+          height={736}
+          loading="lazy"
+          decoding="async"
+        />
       </span>
     );
   }
@@ -142,6 +157,10 @@ function Visual({ item }: { item: LabItem }) {
         className="lab-phone-shot lab-phone-shot-lg"
         src={item.image}
         alt="A French vocab video on TikTok: a macaron with the caption un macaron, a macaron"
+        width={620}
+        height={1260}
+        loading="lazy"
+        decoding="async"
         style={{ transform: "rotate(3deg)" }}
       />
     );
@@ -149,9 +168,9 @@ function Visual({ item }: { item: LabItem }) {
   if (item.name === "Design Research, a six-minute guide" && "image" in item && item.image) {
     return (
       <span className="dr">
-        <img className="pg pg1" src="/assets/lab/design-research-guide/page-7.jpg" alt="" />
-        <img className="pg pg2" src="/assets/lab/design-research-guide/page-3.jpg" alt="" />
-        <img className="cv" src={item.image} alt="Cover of Traject’s Design Research guide" />
+        <img className="pg pg1" src="/assets/lab/design-research-guide/page-7.jpg" alt="" {...guidePageSize} loading="lazy" decoding="async" />
+        <img className="pg pg2" src="/assets/lab/design-research-guide/page-3.jpg" alt="" {...guidePageSize} loading="lazy" decoding="async" />
+        <img className="cv" src={item.image} alt="Cover of Traject’s Design Research guide" width={642} height={910} loading="lazy" decoding="async" />
         <span className="dl">PDF · 8 pages ↓</span>
       </span>
     );

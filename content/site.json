@@ -1,11 +1,26 @@
 {
   "copy": {
     "nav": [
-      "Work",
-      "Lab",
-      "About",
-      "Contact",
-      "Résumé"
+      {
+        "label": "Selected work",
+        "id": "work"
+      },
+      {
+        "label": "Career",
+        "id": "career"
+      },
+      {
+        "label": "About",
+        "id": "about"
+      },
+      {
+        "label": "Lab",
+        "id": "lab"
+      },
+      {
+        "label": "Contact",
+        "id": "contact"
+      }
     ],
     "hero": {
       "eyebrow": "Product leader, founder, engineer",
@@ -39,7 +54,7 @@
           "text": "A former engineer, I prototype with AI tools and ship with the team, not just hand over specs."
         }
       ],
-      "cardsLabel": "What are you hiring for?",
+      "cardsLabel": "What are you building?",
       "cardCta": "See the proof →",
       "overviewCaption": "I’m Ashlyn Baum, a product leader with 13+ years across startups and established technology companies, including two YC-backed teams."
     },
@@ -60,7 +75,7 @@
         "I still build. Most evenings that means shipping something small with AI tools, just to see if it works."
       ]
     },
-    "casesHeading": "Case studies",
+    "casesHeading": "Selected work",
     "labHeading": "The lab",
     "testimonials": {
       "heading": "What people say",
@@ -88,7 +103,7 @@
     "agents": {
       "color": "#C6FF3D",
       "label": "AI & agents",
-      "rolesAction": "View AI roles",
+      "rolesAction": "See relevant experience",
       "line": "Built Freshpaint’s AI marketing analysis and recommendations product, with agents that act on its advice: 40% adoption in one quarter.",
       "hi": [
         "Freshpaint",
@@ -126,7 +141,7 @@
     "growth": {
       "color": "#FF5C39",
       "label": "Growth",
-      "rolesAction": "View Growth roles",
+      "rolesAction": "See relevant experience",
       "line": "Grew OneSignal Email 4x in six months and 6x in a year; drove 26x revenue at Gig Wage through experimentation.",
       "hi": [
         "OneSignal",
@@ -165,7 +180,7 @@
     "martech": {
       "color": "#2EE6C5",
       "label": "Martech",
-      "rolesAction": "View Martech roles",
+      "rolesAction": "See relevant experience",
       "line": "Built the tools marketers run on: OneSignal Email grew 6x in a year; Freshpaint’s AI recommendations product reached 40% adoption in a quarter.",
       "hi": [
         "OneSignal",
@@ -203,7 +218,7 @@
     "regulated": {
       "color": "#B07CFF",
       "label": "Regulated",
-      "rolesAction": "View regulated roles",
+      "rolesAction": "See relevant experience",
       "line": "Healthcare, fintech and energy: shipping fast where compliance is strict.",
       "hi": [
         "Freshpaint",
@@ -245,7 +260,7 @@
     "zero": {
       "color": "#3D7BFF",
       "label": "0→1",
-      "rolesAction": "View 0→1 roles",
+      "rolesAction": "See relevant experience",
       "line": "Founded Accreditron and took it from first interviews to acquisition; launched Forsyth Barr’s first consumer product.",
       "hi": [
         "Traject / Accreditron",
@@ -630,6 +645,10 @@
         }
       ],
       "results": [
+        {
+          "n": "40%",
+          "what": "of customers were using the AI analysis and recommendations product within its first quarter; 1 in 6 had adopted within two weeks of launch."
+        },
         {
           "n": "On stage",
           "what": "a live demo for 40–60 strategic customers, with 3 customers on stage testing it live for the first time."
@@ -1272,7 +1291,6 @@
   "heroCallouts": {
     "Now": {
       "text": "Now: helping product teams rethink how they build with AI",
-      "cta": "See the work",
       "go": null
     },
     "Proof": {
@@ -1495,7 +1513,7 @@
     "caseStudyHint": "  · case study →",
     "readCase": "Read the case study →",
     "casesLabel": "Four projects, start to finish",
-    "labLabel": "Side projects, mostly for fun",
+    "labLabel": "Things I build, write and experiment with",
     "context": "Context",
     "did": "What I did",
     "result": "Result",
@@ -1505,6 +1523,7 @@
     "laptopTimer": "00:42",
     "you": "You",
     "bookCall": "Book 20 min",
+    "bookCallLabel": "Book 20 min ↗",
     "bookCallHref": "https://calendar.app.google/DH2QwGQzj7zSkGLw6",
     "emailLabel": "Email ↵",
     "linkedinLabel": "LinkedIn ↗",
@@ -1541,8 +1560,8 @@
     "evalFail": "On a fail"
   },
   "fitQuestion": {
-    "title": "What are you hiring for?",
-    "line": "Hands-on IC or people manager, whichever the team needs. At my best in small startups, side by side with engineering.",
+    "title": "What are you building?",
+    "line": "I’m at my best tackling complex product challenges, working closely with engineering and helping teams go from strategy to delivery.",
     "order": [
       "agents",
       "growth",
@@ -1554,29 +1573,33 @@
   },
   "homeCases": [
     {
-      "id": "valleyai",
-      "where": "Valley AI · Navable",
-      "title": "A code factory that ships 50x faster",
-      "n": "50x",
-      "color": "#2EE6C5",
-      "visual": "/assets/cases/valleyai-factory-50x.png",
-      "span": 6,
-      "msg": "Faster shipping, with a team of three.",
-      "sub": "A code factory for a whole new product.",
-      "style": "message",
-      "visualStyle": "art"
-    },
-    {
       "id": "freshpaint",
       "where": "Freshpaint · AI products",
       "title": "From a feature request to a product strategy",
       "n": "1 in 6",
       "color": "#C6FF3D",
       "visual": "/assets/cases/freshpaint-ai.jpg",
+      "visualWidth": 1600,
+      "visualHeight": 1136,
       "span": 6,
       "msg": "customers adopting within two weeks.",
       "sub": "A feature request became a CRO product for healthcare.",
       "style": "message"
+    },
+    {
+      "id": "valleyai",
+      "where": "Valley AI · Navable",
+      "title": "A code factory that ships 50x faster",
+      "n": "50x",
+      "color": "#2EE6C5",
+      "visual": "/assets/cases/valleyai-factory-50x.png",
+      "visualWidth": 1600,
+      "visualHeight": 840,
+      "span": 6,
+      "msg": "Faster shipping, with a team of three.",
+      "sub": "A code factory for a whole new product.",
+      "style": "message",
+      "visualStyle": "art"
     },
     {
       "id": "onesignal",
@@ -1585,6 +1608,8 @@
       "n": "6x",
       "color": "#FF5C39",
       "visual": "/assets/cases/onesignal-warmup-click.jpg",
+      "visualWidth": 725,
+      "visualHeight": 444,
       "span": 6,
       "style": "message",
       "msg": "revenue within a year.",
@@ -1598,6 +1623,8 @@
       "n": "0-1 GovTech",
       "color": "#3D7BFF",
       "visual": "/assets/cases/accreditron-audit-flow.png",
+      "visualWidth": 1280,
+      "visualHeight": 880,
       "span": 6,
       "style": "message",
       "msg": "from problem to customer",
@@ -1611,8 +1638,8 @@
     "caption": "Paris, proof I leave the laptop sometimes",
     "title": "Hi, I’m Ashlyn.",
     "paragraphs": [
-      "I’m a product leader, former founder and software engineer based in Austin, Texas. I’ve spent 13+ years figuring out what’s worth building, how to build it well and how to bring teams along for the ride.",
-      "I’ve built businesses from scratch, scaled products and led teams through different stages of growth. I’m happiest working across strategy, design and engineering, turning ambitious ideas into things people actually use.",
+      "I’m a product leader, former founder and software engineer based in Austin, Texas. I’ve spent 13+ years figuring out what’s worth building, how to build it well and how to lead teams from idea to impact.",
+      "I love working across strategy, design, engineering and delivery.",
       "Right now, I’m fascinated by how AI is changing not just what we build, but how we build it.",
       "I still build. Give me an interesting problem and I’ll probably have a prototype by tomorrow."
     ],
@@ -1627,7 +1654,7 @@
       },
       {
         "n": "1",
-        "label": "company acquired"
+        "label": "acquisition"
       }
     ],
     "now": "Building with AI in Austin, TX. Open to full-time product leadership roles and select fractional engagements."
